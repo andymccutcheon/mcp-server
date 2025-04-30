@@ -1,0 +1,13 @@
+# System files
+.DS_Store
+.env
+*.pyc
+__pycache__/
+
+# Editor files
+.vscode/
+.idea/
+
+# Dependencies
+node_modules/
+venv/
