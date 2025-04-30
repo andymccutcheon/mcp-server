@@ -4,7 +4,6 @@ package_provider: pip
 minimum_databricks_runtime: 13.0
 spark_version: 13.3.x-cpu-ml-scala2.12
 instance_configuration:
-  instance_profile_arn: arn:aws:iam::111122223333:instance-profile/databricks-app
   docker_image:
     url: public.ecr.aws/databricks/standard-runtime:13.3-LTS
   num_instances: 1
