@@ -1,0 +1,63 @@
+{
+  "heroSection": {
+    "title": "Marketing AI Hub",
+    "subtitle": "Empowering Square's marketing team with cutting-edge AI tools and insights"
+  },
+  "searchPlaceholder": "Search for AI tools, resources, or documentation...",
+  "categoryLinks": [
+    {
+      "key": "Live Prototypes",
+      "icon": "🧪",
+      "title": "Prototypes & MVPs",
+      "description": "Experimental tools and early-stage solutions"
+    },
+    {
+      "key": "Internal Infrastructure",
+      "icon": "⚙️",
+      "title": "Infrastructure",
+      "description": "Backend systems powering our AI ecosystem"
+    },
+    {
+      "key": "Production Apps",
+      "icon": "🚀",
+      "title": "Production Apps",
+      "description": "Fully deployed tools ready for use"
+    },
+    {
+      "key": "AIDA-Supported Apps",
+      "icon": "🌐",
+      "title": "AIDA-Supported",
+      "description": "Cross-organizational initiatives"
+    },
+    {
+      "key": "Education",
+      "icon": "📚",
+      "title": "Education",
+      "description": "Training and certification programs"
+    },
+    {
+      "key": "AI Research Feed",
+      "icon": "🔬",
+      "title": "Research Feed",
+      "description": "Latest AI developments and insights"
+    }
+  ],
+  "aiRecommendations": [
+    {
+      "icon": "🎯",
+      "title": "Based on your recent activity",
+      "description": "Try the **AudiencePond** for advanced customer segmentation",
+      "buttonText": "Explore Tool →",
+      "action": "Live Prototypes",
+      "backgroundColor": "bg-gradient-to-r from-blue-50 to-indigo-50 border border-blue-200"
+    },
+    {
+      "icon": "💡",
+      "title": "Trending in your department",
+      "description": "**Picasso** is seeing increased adoption for content generation",
+      "buttonText": "Learn More →",
+      "action": "Live Prototypes",
+      "backgroundColor": "bg-gradient-to-r from-purple-50 to-pink-50 border border-purple-200"
+    }
+  ]
+} 

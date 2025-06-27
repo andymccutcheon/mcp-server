@@ -1,0 +1,50 @@
+[
+  {
+    "title": "SallyGPT",
+    "description": "Instantly evaluate and elevate your prompts with actionable feedback, clarity scores, and AI-driven rewrites.",
+    "icon": "https://commsplat-prod-c.squarecdn.com/153e7173-e294-41f6-9ac3-8076ba3edd27.png",
+    "link": "https://script.google.com/a/macros/squareup.com/s/AKfycbwE7Ii5NdMUdAj9WAFVAVmotxSg_zHyOGB8x-lI4gk2VcJvTQUGmuG9x2YIGBgtxlj8SQ/exec"
+  },
+  {
+    "title": "Picasso",
+    "description": "Generate on-brand, campaign-ready copy in seconds with AI-powered content tailored for Square marketers.",
+    "icon": "https://commsplat-prod-c.squarecdn.com/6fbc5412-6f2e-4c1a-b13c-871a970c5aa6.jpeg",
+    "link": "https://picasso-2736046192934091.aws.databricksapps.com/"
+  },
+  {
+    "title": "Streamlink",
+    "description": "Access all of Square Marketing's internal AI assistants from one streamlined hub—your gateway to smarter workflows.",
+    "icon": "https://ih1.redbubble.net/image.3686010618.6880/flat,750x,075,f-pad,750x1000,f8f8f8.u2.jpg",
+    "link": "https://script.google.com/a/macros/squareup.com/s/AKfycbyMX564Oui4umXshKTu703eMm3qgc09TZ5WzL06cnDGxLm1sx26NVHDABmB339TgcFS/exec"
+  },
+  {
+    "title": "messageCraft",
+    "description": "Turn rough ideas into polished Slack messages, emails, or docs with AI-guided refinement in a click.",
+    "icon": "https://commsplat-prod-c.squarecdn.com/a9ad3fcf-a37d-4465-9dd9-4130123cb817.png",
+    "link": "https://script.google.com/a/macros/squareup.com/s/AKfycbxVcsVQYBYJCRROiBgeAXGK-ZwC7fHRI_hHmOn13R6ReoNsczFw8XSGVOuqzj08BxQP/exec"
+  },
+  {
+    "title": "LFC Templates",
+    "description": "Preview and customize Lifecycle content instantly—one click delivers accurate, on-brand email layouts.",
+    "icon": "https://commsplat-prod-c.squarecdn.com/e1f2f89a-81af-43d7-b831-b5654d3b3fd1.jpg",
+    "link": "https://script.google.com/a/macros/squareup.com/s/AKfycbzIO3q0ZRWjI-J1ucQ2YN6i8rMKcMJ5h6MLiU7MWNiCs4RDahdvmtNZcsQzQu0zA_5m/exec"
+  },
+  {
+    "title": "AndyGPT",
+    "description": "Collaborate with AndyGPT to transform your campaign concepts into Picasso-ready prompts for flawless AI content.",
+    "icon": "https://commsplat-prod-c.squarecdn.com/8416225c-bf2f-4da9-8ad3-0d53cc7f1b98.png",
+    "link": "https://script.google.com/a/macros/squareup.com/s/AKfycbw9PIsmQBPl4aOT2ZQUTbgSYO5QxkVoM7zbXfzQ9lb1i7yot6nxqlDIBSByqoP6FUDpWA/exec"
+  },
+  {
+    "title": "AudiencePrompt",
+    "description": "Convert high-level audience goals into precise, ready-to-run SQL queries with AI that understands your data.",
+    "icon": "https://commsplat-prod-c.squarecdn.com/e95441f3-0e4b-4976-8137-ddcb100c30b5.jpg",
+    "link": "https://script.google.com/a/macros/squareup.com/s/AKfycbxZ_V8kXfPY-WRZcDGUVzcbX84Ya2BQlQS6R7Eq-eBRuCxOWIPq0weRuS-cUaB5Yd_P0A/exec"
+  },
+  {
+    "title": "AudiencePond",
+    "description": "Build audience segments visually—drag, drop, and dive in without writing a single line of SQL.",
+    "icon": "https://commsplat-prod-c.squarecdn.com/05159bc1-35a5-4309-9553-05cbf87335de.png",
+    "link": "https://audiencepond-2736046192934091.aws.databricksapps.com/"
+  }
+] 

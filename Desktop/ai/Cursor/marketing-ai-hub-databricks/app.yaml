@@ -1,0 +1,21 @@
+# app.yaml
+command:
+  - python
+  - -c
+  - |
+      import os, subprocess
+      # Read the $PORT env var (defaulting to 8080 if unset)
+      port = int(os.getenv("PORT", "8080"))
+      # Launch Gunicorn, binding to the resolved port
+      subprocess.run(
+          ["gunicorn", "-b", f"0.0.0.0:{port}", "app:app"],
+          check=True
+      )
+
+env:
+  - name: ENV
+    value: "production"
+  - name: APP_NAME
+    value: "Marketing AI Hub"
+  - name: DEBUG
+    value: "false" 

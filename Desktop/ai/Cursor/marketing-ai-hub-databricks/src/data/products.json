@@ -1,0 +1,214 @@
+{
+  "prototypes": {
+    "title": "Live Prototypes",
+    "description": "Early-stage tools and experimental solutions using App Script, Databricks, and other rapid development platforms.",
+    "products": [
+      {
+        "title": "SallyGPT",
+        "goLink": "go/sallygpt",
+        "description": "Instantly evaluate and elevate your prompts with actionable feedback, clarity scores, and AI-driven rewrites.",
+        "icon": "https://commsplat-prod-c.squarecdn.com/153e7173-e294-41f6-9ac3-8076ba3edd27.png",
+        "link": "https://script.google.com/a/macros/squareup.com/s/AKfycbwE7Ii5NdMUdAj9WAFVAVmotxSg_zHyOGB8x-lI4gk2VcJvTQUGmuG9x2YIGBgtxlj8SQ/exec",
+        "tech": "Google Apps Script, OpenAI API",
+        "badge": "Live",
+        "badgeType": "prototype"
+      },
+      {
+        "title": "Picasso",
+        "goLink": "go/picasso",
+        "description": "Generate on-brand, campaign-ready copy in seconds with AI-powered content tailored for Square marketers.",
+        "icon": "https://commsplat-prod-c.squarecdn.com/074e75a7-3dc8-4827-9123-75ed89af03ce.png",
+        "link": "https://script.google.com/a/macros/squareup.com/s/AKfycbwdIUEg2lDUQfPtxOpM3F3Bk7fPfOtgUYaB9bJ1sQRVoR1GnpJbCpWyiPYWODPSU0Ye6g/exec",
+        "tech": "Google Apps Script, OpenAI API",
+        "badge": "Live",
+        "badgeType": "prototype"
+      },
+      {
+		"title": "Streamlink",
+		"goLink": "go/streamlink",
+		"description": "Access all of Square Marketing’s internal AI assistants from one streamlined hub—your gateway to smarter workflows.",
+		"icon": "https://commsplat-prod-c.squarecdn.com/2df65cef-7e38-4eba-81da-8068718f1b66.png",
+		"link": "https://script.google.com/a/macros/squareup.com/s/AKfycbyMX564Oui4umXshKTu703eMm3qgc09TZ5WzL06cnDGxLm1sx26NVHDABmB339TgcFS/exec",
+		"tech": "Google Apps Script, OpenAI API",
+		"badge": "",
+		"badgeType": ""
+	},
+	{
+		"title": "messageCraft",
+		"goLink": "go/messagecraft",
+		"description": "Turn rough ideas into polished Slack messages, emails, or docs with AI-guided refinement in a click.",
+		"icon": "https://commsplat-prod-c.squarecdn.com/ea72e2cc-c800-4095-853d-3b6d92415531.png",
+		"link": "https://script.google.com/a/macros/squareup.com/s/AKfycbxVcsVQYBYJCRROiBgeAXGK-ZwC7fHRI_hHmOn13R6ReoNsczFw8XSGVOuqzj08BxQP/exec",
+		"tech": "Google Apps Script, OpenAI API",
+		"badge": "",
+		"badgeType": ""
+	},
+	{
+		"title": "LFC Templates",
+		"goLink": "go/lfctemplates",
+		"description": "Preview and customize Lifecycle content instantly—one click delivers accurate, on-brand email layouts.",
+		"icon": "https://commsplat-prod-c.squarecdn.com/30715aec-5e5f-46c7-b410-48de7d874f6e.png",
+		"link": "https://script.google.com/a/macros/squareup.com/s/AKfycbzIO3q0ZRWjI-J1ucQ2YN6i8rMKcMJ5h6MLiU7MWNiCs4RDahdvmtNZcsQzQu0zA_5m/exec",
+		"tech": "Google Apps Script, OpenAI API",
+		"badge": "",
+		"badgeType": ""
+	},
+	{
+		"title": "AndyGPT",
+		"goLink": "go/andygpt",
+		"description": "Collaborate with AndyGPT to transform your campaign concepts into Picasso-ready prompts for flawless AI content.",
+		"icon": "https://commsplat-prod-c.squarecdn.com/8416225c-bf2f-4da9-8ad3-0d53cc7f1b98.png",
+		"link": "https://script.google.com/a/macros/squareup.com/s/AKfycbw9PIsmQBPl4aOT2ZQUTbgSYO5QxkVoM7zbXfzQ9lb1i7yot6nxqlDIBSByqoP6FUDpWA/exec",
+		"tech": "Google Apps Script, OpenAI API",
+		"badge": "",
+		"badgeType": ""
+	},
+	{
+		"title": "AudiencePrompt",
+		"goLink": "go/audienceprompt",
+		"description": "Convert high-level audience goals into precise, ready-to-run SQL queries with AI that understands your data.",
+		"icon": "https://commsplat-prod-c.squarecdn.com/cc1450b7-f3f5-4761-9991-1f50800733ed.png",
+		"link": "https://script.google.com/a/macros/squareup.com/s/AKfycbxZ_V8kXfPY-WRZcDGUVzcbX84Ya2BQlQS6R7Eq-eBRuCxOWIPq0weRuS-cUaB5Yd_P0A/exec",
+		"tech": "Google Apps Script, OpenAI API",
+		"badge": "",
+		"badgeType": ""
+	},
+	{
+		"title": "AudiencePond",
+		"goLink": "go/audiencepond",
+		"description": "Build audience segments visually—drag, drop, and dive in without writing a single line of SQL.",
+		"icon": "https://commsplat-prod-c.squarecdn.com/c290c765-54f7-4856-80e2-2c87c561ed61.png",
+		"link": "https://audiencepond-2736046192934091.aws.databricksapps.com/",
+		"tech": "Databricks, OpenAI API",
+		"badge": "",
+		"badgeType": ""
+	}
+    ]
+  },
+  "infrastructure": {
+    "title": "Internal Infrastructure",
+    "description": "Backend systems and integrations that power our Marketing AI ecosystem.",
+    "products": [
+      {
+        "title": "AI Model Registry",
+        "description": "Centralized repository for managing and versioning AI models across all marketing applications.",
+        "icon": "https://via.placeholder.com/64/6b7280/ffffff?text=🗂️",
+        "link": "",
+        "tech": "MLflow, Docker, Kubernetes",
+        "badge": "System",
+        "badgeType": "infrastructure"
+      },
+      {
+        "title": "Data Pipeline Hub",
+        "description": "Automated data processing and ETL workflows for marketing analytics and AI training.",
+        "icon": "https://via.placeholder.com/64/6b7280/ffffff?text=🔄",
+        "link": "",
+        "tech": "Apache Airflow, BigQuery, Databricks",
+        "badge": "Pipeline",
+        "badgeType": "infrastructure"
+      },
+      {
+        "title": "Authentication Gateway",
+        "description": "Secure authentication and authorization system for all marketing AI tools.",
+        "icon": "https://via.placeholder.com/64/6b7280/ffffff?text=🔐",
+        "link": "",
+        "tech": "OAuth 2.0, JWT, Node.js",
+        "badge": "Security",
+        "badgeType": "infrastructure"
+      },
+      {
+        "title": "API Gateway",
+        "description": "Unified API management and routing for all marketing AI services and endpoints.",
+        "icon": "https://via.placeholder.com/64/6b7280/ffffff?text=🌐",
+        "link": "",
+        "tech": "Kong, Redis, GraphQL",
+        "badge": "Gateway",
+        "badgeType": "infrastructure"
+      }
+    ]
+  },
+  "production": {
+    "title": "Production Apps",
+    "description": "Fully deployed tools and vendor integrations actively used in production environments.",
+    "products": [
+      {
+        "title": "HubSpot AI Integration",
+        "description": "Production integration bringing AI-powered insights directly into HubSpot workflows.",
+        "icon": "https://via.placeholder.com/64/22c55e/ffffff?text=🎯",
+        "link": "https://app.hubspot.com/integrations/ai-marketing",
+        "tech": "HubSpot API, Node.js, MongoDB",
+        "badge": "Live",
+        "badgeType": "production"
+      },
+      {
+        "title": "Smart Email Assistant",
+        "description": "Production-ready email personalization engine with real-time AI recommendations.",
+        "icon": "https://via.placeholder.com/64/22c55e/ffffff?text=📧",
+        "link": "https://email.squareup.com/ai-assistant",
+        "tech": "React, Python, TensorFlow",
+        "badge": "Production",
+        "badgeType": "production"
+      },
+      {
+        "title": "Campaign Optimizer Pro",
+        "description": "Advanced campaign optimization platform with automated A/B testing and performance tuning.",
+        "icon": "https://via.placeholder.com/64/22c55e/ffffff?text=📈",
+        "link": "https://campaigns.squareup.com/optimizer",
+        "tech": "Vue.js, FastAPI, PostgreSQL",
+        "badge": "Enterprise",
+        "badgeType": "production"
+      },
+      {
+        "title": "Content Intelligence Suite",
+        "description": "Comprehensive content analysis and optimization platform for all marketing channels.",
+        "icon": "https://via.placeholder.com/64/22c55e/ffffff?text=📝",
+        "link": "https://content.squareup.com/intelligence",
+        "tech": "Angular, Django, Elasticsearch",
+        "badge": "Production",
+        "badgeType": "production"
+      }
+    ]
+  },
+  "aida": {
+    "title": "AIDA-Supported Apps",
+    "description": "Cross-organizational and Block-wide initiatives supported by our AI development team.",
+    "products": [
+      {
+        "title": "Block AI Governance Platform",
+        "description": "Cross-org platform for AI ethics, compliance, and governance across all Block companies.",
+        "icon": "https://via.placeholder.com/64/3b82f6/ffffff?text=⚖️",
+        "link": "https://ai-governance.block.xyz",
+        "tech": "React, Spring Boot, Cassandra",
+        "badge": "Block-wide",
+        "badgeType": "aida"
+      },
+      {
+        "title": "Universal AI Analytics",
+        "description": "Centralized analytics platform providing AI insights across Square, Cash App, and other Block properties.",
+        "icon": "https://via.placeholder.com/64/3b82f6/ffffff?text=📊",
+        "link": "https://analytics.block.xyz/ai",
+        "tech": "Looker, BigQuery, Kubernetes",
+        "badge": "Cross-org",
+        "badgeType": "aida"
+      },
+      {
+        "title": "AI Training Hub",
+        "description": "Block-wide AI education and certification platform for all employees.",
+        "icon": "https://via.placeholder.com/64/3b82f6/ffffff?text=🎓",
+        "link": "https://training.block.xyz/ai",
+        "tech": "LMS, React, Node.js",
+        "badge": "Education",
+        "badgeType": "aida"
+      },
+      {
+        "title": "Cross-Platform AI SDK",
+        "description": "Unified SDK enabling AI capabilities across all Block products and services.",
+        "icon": "https://via.placeholder.com/64/3b82f6/ffffff?text=🔧",
+        "link": "https://developers.block.xyz/ai-sdk",
+        "tech": "TypeScript, Python, Java",
+        "badge": "SDK",
+        "badgeType": "aida"
+      }
+    ]
+  }
+} 

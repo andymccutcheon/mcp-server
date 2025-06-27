@@ -1,0 +1,100 @@
+{
+  "pageHeader": {
+    "title": "AI Requests & Intake",
+    "description": "Submit requests for new AI tools, report issues, and track the development status of community-driven initiatives."
+  },
+  "stats": [
+    {
+      "value": 23,
+      "label": "Open Requests",
+      "color": "text-brand-blue"
+    },
+    {
+      "value": 8,
+      "label": "In Progress",
+      "color": "text-brand-yellow"
+    },
+    {
+      "value": 15,
+      "label": "Completed",
+      "color": "text-green-600"
+    },
+    {
+      "value": 3.2,
+      "label": "Avg. Response Time (days)",
+      "color": "text-square-gray-dark"
+    }
+  ],
+  "recentRequests": [
+    {
+      "id": "REQ-2024-013",
+      "status": "Open",
+      "statusColor": "bg-blue-100 text-blue-800",
+      "submitter": "Jessica Chen",
+      "date": "2 days ago",
+      "title": "Social Media Content Scheduler with AI Optimization",
+      "description": "Request for an AI-powered social media scheduling tool that can optimize posting times, suggest content improvements, and maintain brand voice consistency.",
+      "priority": "🔥 High priority",
+      "category": "• New tool request"
+    },
+    {
+      "id": "REQ-2024-012",
+      "status": "In Progress",
+      "statusColor": "bg-yellow-100 text-yellow-800",
+      "submitter": "Mike Rodriguez",
+      "date": "1 week ago",
+      "title": "Batch Image Processing Tool",
+      "description": "Need an AI tool that can process multiple product images at once for consistent styling, background removal, and brand compliance checking.",
+      "priority": "🔄 Development started",
+      "timeline": "• Estimated completion: Q2 2024"
+    },
+    {
+      "id": "REQ-2024-011",
+      "status": "Completed",
+      "statusColor": "bg-green-100 text-green-800",
+      "submitter": "Alex Thompson",
+      "date": "2 weeks ago",
+      "title": "Prompt Template Library",
+      "description": "Central repository of tested prompt templates for common marketing tasks like email copy, ad headlines, and product descriptions.",
+      "priority": "✅ Deployed",
+      "timeline": "• Available in SallyGPT"
+    }
+  ],
+  "requestForm": {
+    "title": "Submit New Request",
+    "description": "Have an idea for a new AI tool or feature? Let us know what you need and we'll evaluate it for development.",
+    "fields": [
+      {
+        "label": "Request Type",
+        "type": "select",
+        "options": ["New Tool", "Feature Enhancement", "Bug Report", "Integration Request"],
+        "required": true
+      },
+      {
+        "label": "Title",
+        "type": "text",
+        "placeholder": "Brief, descriptive title for your request",
+        "required": true
+      },
+      {
+        "label": "Description",
+        "type": "textarea",
+        "placeholder": "Detailed description of what you need, including use cases and expected outcomes",
+        "required": true
+      },
+      {
+        "label": "Business Impact",
+        "type": "select",
+        "options": ["High - Critical for daily operations", "Medium - Would improve efficiency", "Low - Nice to have"],
+        "required": true
+      },
+      {
+        "label": "Timeline",
+        "type": "select",
+        "options": ["Urgent - Needed ASAP", "Soon - Within 1 month", "Eventually - When convenient"],
+        "required": false
+      }
+    ],
+    "submitButton": "Submit Request"
+  }
+} 

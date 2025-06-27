@@ -1,0 +1,81 @@
+{
+  "pageHeader": {
+    "title": "Education & Training",
+    "description": "Build your AI expertise with curated learning resources, training materials, and best practices for marketing teams."
+  },
+  "quickActions": [
+    {
+      "icon": "🎓",
+      "title": "AI Fundamentals",
+      "description": "Learn the basics of AI and machine learning for marketing applications.",
+      "buttonText": "Start Learning →",
+      "link": ""
+    },
+    {
+      "icon": "📚",
+      "title": "Tool Documentation",
+      "description": "Comprehensive guides and tutorials for each AI tool in our platform.",
+      "buttonText": "Browse Docs →",
+      "link": ""
+    },
+    {
+      "icon": "🎯",
+      "title": "Best Practices",
+      "description": "Proven strategies and guidelines for effective AI-powered marketing.",
+      "buttonText": "View Guide →",
+      "link": ""
+    }
+  ],
+  "learningPaths": [
+    {
+      "level": "Beginner",
+      "levelColor": "bg-brand-blue-light text-brand-blue",
+      "title": "Getting Started with AI Marketing",
+      "description": "A comprehensive introduction to AI tools and techniques for marketing professionals.",
+      "modules": 5,
+      "duration": "2-3 hours",
+      "completions": 47,
+      "buttonText": "Start Path"
+    },
+    {
+      "level": "Intermediate",
+      "levelColor": "bg-brand-yellow text-square-black",
+      "title": "Advanced Campaign Optimization",
+      "description": "Master advanced AI techniques for campaign performance optimization and audience targeting.",
+      "modules": 8,
+      "duration": "4-5 hours",
+      "completions": 23,
+      "buttonText": "Start Path"
+    }
+  ],
+  "recentResources": [
+    {
+      "icon": "📄",
+      "iconColor": "text-brand-blue",
+      "title": "AI Ethics in Marketing Guide",
+      "description": "Updated guidelines for responsible AI use in marketing campaigns.",
+      "dateAdded": "Added 2 days ago"
+    },
+    {
+      "icon": "🎥",
+      "iconColor": "text-brand-blue",
+      "title": "SallyGPT Advanced Features",
+      "description": "Video tutorial covering the latest SallyGPT capabilities and use cases.",
+      "dateAdded": "Added 1 week ago"
+    },
+    {
+      "icon": "📋",
+      "iconColor": "text-brand-blue",
+      "title": "Prompt Engineering Checklist",
+      "description": "Essential checklist for writing effective AI prompts and queries.",
+      "dateAdded": "Added 2 weeks ago"
+    },
+    {
+      "icon": "🔗",
+      "iconColor": "text-brand-blue",
+      "title": "API Integration Examples",
+      "description": "Code examples and templates for integrating AI tools with existing workflows.",
+      "dateAdded": "Added 3 weeks ago"
+    }
+  ]
+} 

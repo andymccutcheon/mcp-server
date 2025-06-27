@@ -1,0 +1,109 @@
+{
+  "pageHeader": {
+    "title": "AI Roadmap",
+    "description": "Our strategic plan for AI tool development, upcoming features, and long-term vision for the Marketing AI Hub."
+  },
+  "roadmapQuarters": [
+    {
+      "quarter": "Q1 2024",
+      "status": "Completed",
+      "statusColor": "bg-green-600",
+      "projects": [
+        {
+          "icon": "🚀",
+          "title": "Live Prototypes Platform",
+          "description": "Launch of our prototype testing environment with SallyGPT, Picasso, and initial tool suite for rapid experimentation.",
+          "progress": 100,
+          "status": "Completed"
+        },
+        {
+          "icon": "🔗",
+          "title": "API Integration Framework",
+          "description": "Core infrastructure for connecting AI tools with existing marketing workflows and third-party platforms.",
+          "progress": 100,
+          "status": "Completed"
+        }
+      ]
+    },
+    {
+      "quarter": "Q2 2024",
+      "status": "Planned",
+      "statusColor": "bg-brand-yellow",
+      "projects": [
+        {
+          "icon": "🎯",
+          "title": "Advanced Personalization Engine",
+          "description": "Machine learning-powered personalization for email campaigns, ad targeting, and content recommendations.",
+          "progress": 0,
+          "status": "Discovery phase"
+        },
+        {
+          "icon": "📊",
+          "title": "Analytics & Insights Dashboard",
+          "description": "Comprehensive analytics platform for tracking AI tool usage, performance metrics, and ROI measurement.",
+          "progress": 0,
+          "status": "Planning"
+        }
+      ]
+    },
+    {
+      "quarter": "Q3 2024",
+      "status": "Future",
+      "statusColor": "bg-square-gray-dark",
+      "projects": [
+        {
+          "icon": "🎨",
+          "title": "Creative Studio Integration",
+          "description": "Deep integration with design tools for AI-powered creative asset generation and brand compliance checking.",
+          "progress": 0,
+          "status": "Research"
+        },
+        {
+          "icon": "🤖",
+          "title": "Multi-Agent Workflow System",
+          "description": "Orchestrated AI agents that can handle complex marketing tasks through collaborative automation.",
+          "progress": 0,
+          "status": "Concept"
+        }
+      ]
+    },
+    {
+      "quarter": "Q4 2024",
+      "status": "Future",
+      "statusColor": "bg-square-gray-dark",
+      "projects": [
+        {
+          "icon": "🌐",
+          "title": "Cross-Platform Intelligence",
+          "description": "AI insights that span across all marketing channels and touchpoints for unified customer understanding.",
+          "progress": 0,
+          "status": "Vision"
+        },
+        {
+          "icon": "🛡️",
+          "title": "Advanced AI Governance",
+          "description": "Comprehensive governance framework for AI ethics, compliance, and risk management in marketing.",
+          "progress": 0,
+          "status": "Planning"
+        }
+      ]
+    }
+  ],
+  "communityRequests": [
+    {
+      "votes": 47,
+      "title": "Video Content Generator",
+      "description": "AI tool for generating short-form video content for social media campaigns."
+    },
+    {
+      "votes": 32,
+      "title": "A/B Test Optimizer",
+      "description": "Intelligent A/B testing with automated variant generation and statistical analysis."
+    },
+    {
+      "votes": 28,
+      "title": "Competitor Analysis Tool",
+      "description": "AI-powered competitive intelligence and market analysis for strategic planning."
+    }
+  ]
+} 

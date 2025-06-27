@@ -1,0 +1,97 @@
+{
+  "pageHeader": {
+    "title": "AI Launch Feed",
+    "description": "Stay informed about the latest AI tool launches, feature updates, and product announcements across the industry."
+  },
+  "stats": [
+    {
+      "value": 12,
+      "label": "New Launches This Month"
+    },
+    {
+      "value": 8,
+      "label": "Major Updates"
+    },
+    {
+      "value": 5,
+      "label": "Beta Programs"
+    },
+    {
+      "value": 23,
+      "label": "Upcoming Releases"
+    }
+  ],
+  "launches": [
+    {
+      "status": "New",
+      "statusColor": "bg-green-100 text-green-800",
+      "company": "OpenAI",
+      "date": "Today",
+      "title": "GPT-4 Turbo with Vision",
+      "description": "Enhanced multimodal capabilities for processing images alongside text, opening new possibilities for creative marketing content generation.",
+      "tags": ["Multimodal", "Content Generation"]
+    },
+    {
+      "status": "Updated",
+      "statusColor": "bg-blue-100 text-blue-800",
+      "company": "Anthropic",
+      "date": "2 days ago",
+      "title": "Claude 2.1 - Extended Context",
+      "description": "Massive context window expansion to 200K tokens, allowing for analysis of entire marketing campaigns and brand guidelines in a single conversation.",
+      "tags": ["Language Models", "Analysis"]
+    },
+    {
+      "status": "Beta",
+      "statusColor": "bg-yellow-100 text-yellow-800",
+      "company": "Google",
+      "date": "1 week ago",
+      "title": "Bard Advanced with Workspace Integration",
+      "description": "Deep integration with Google Workspace tools, enabling AI-powered collaboration directly within Docs, Sheets, and Slides for marketing teams.",
+      "tags": ["Productivity", "Integration"]
+    },
+    {
+      "status": "New",
+      "statusColor": "bg-green-100 text-green-800",
+      "company": "Adobe",
+      "date": "2 weeks ago",
+      "title": "Firefly 2.0 Commercial License",
+      "description": "Second generation of Adobe's generative AI with enhanced commercial licensing, specifically designed for marketing and advertising use cases.",
+      "tags": ["Creative", "Commercial"]
+    },
+    {
+      "status": "Updated",
+      "statusColor": "bg-blue-100 text-blue-800",
+      "company": "HubSpot",
+      "date": "3 weeks ago",
+      "title": "AI Campaign Assistant 3.0",
+      "description": "Major update to HubSpot's AI tools with advanced email personalization, A/B testing automation, and predictive lead scoring improvements.",
+      "tags": ["Marketing Automation", "Personalization"]
+    }
+  ],
+  "upcomingReleases": [
+    {
+      "quarter": "Q1 2024",
+      "company": "Microsoft",
+      "title": "Copilot for Marketing",
+      "description": "Integrated AI assistant for Microsoft Marketing Suite with campaign optimization and content generation."
+    },
+    {
+      "quarter": "Q1 2024",
+      "company": "Salesforce",
+      "title": "Einstein GPT 2.0",
+      "description": "Next-generation customer relationship AI with enhanced personalization and predictive capabilities."
+    },
+    {
+      "quarter": "Q2 2024",
+      "company": "Meta",
+      "title": "AI Creative Studio",
+      "description": "Advanced creative generation platform for Facebook and Instagram advertising campaigns."
+    },
+    {
+      "quarter": "TBD",
+      "company": "OpenAI",
+      "title": "GPT Store Marketplace",
+      "description": "Custom GPT sharing platform with specialized marketing and business-focused AI assistants."
+    }
+  ]
+} 

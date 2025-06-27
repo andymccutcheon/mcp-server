@@ -1,0 +1,207 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Coming Soon page animations */
+@keyframes blob {
+  0% {
+    transform: translate(0px, 0px) scale(1);
+  }
+  33% {
+    transform: translate(30px, -50px) scale(1.1);
+  }
+  66% {
+    transform: translate(-20px, 20px) scale(0.9);
+  }
+  100% {
+    transform: translate(0px, 0px) scale(1);
+  }
+}
+
+.animate-blob {
+  animation: blob 7s infinite;
+}
+
+.animation-delay-2000 {
+  animation-delay: 2s;
+}
+
+.animation-delay-4000 {
+  animation-delay: 4s;
+}
+
+@layer base {
+  body {
+    @apply bg-bg-color text-text-dark;
+    font-family: "SquareSansText-Regular", -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen', 'Ubuntu', 'Cantarell', 'Open Sans', 'Helvetica Neue', sans-serif;
+    font-weight: 300;
+    letter-spacing: -0.01em;
+  }
+  
+  /* G2-inspired typography enhancements */
+  h1, h2, h3, h4, h5, h6 {
+    @apply text-text-dark;
+    font-weight: 300;
+    letter-spacing: -0.02em;
+  }
+  
+  h1 { @apply text-6xl; }
+  h2 { @apply text-5xl; }
+  h3 { @apply text-4xl; }
+  h4 { @apply text-3xl; }
+  h5 { @apply text-2xl; }
+  h6 { @apply text-xl; }
+}
+
+@layer components {
+  /* G2-inspired Button components */
+  .btn-primary {
+    @apply bg-g2-true-black text-g2-pure-white border-none rounded-sm px-lg py-md text-sm font-light cursor-pointer transition-all duration-300 ease-out;
+    letter-spacing: 0.02em;
+  }
+  
+  .btn-primary:hover {
+    @apply bg-g2-charcoal scale-105;
+    transform: translateY(-1px) scale(1.02);
+  }
+  
+  .btn-secondary {
+    @apply bg-transparent text-g2-charcoal border border-card-border rounded-sm px-lg py-md text-sm font-light cursor-pointer transition-all duration-300 ease-out;
+    letter-spacing: 0.02em;
+  }
+  
+  .btn-secondary:hover {
+    @apply bg-g2-ultra-light border-g2-true-black;
+  }
+  
+  /* G2-inspired Card components */
+  .product-card {
+    @apply bg-card-bg border border-card-border rounded-sm p-xxl transition-all duration-300 ease-out cursor-pointer;
+    border-color: rgba(229, 229, 229, 0.6);
+  }
+  
+  .product-card:hover {
+    @apply -translate-y-1 shadow-lg;
+    border-color: rgba(229, 229, 229, 1);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.04);
+  }
+  
+  .product-card h4 {
+    @apply text-2xl font-light text-text-dark mb-md;
+    letter-spacing: -0.01em;
+    line-height: 1.3;
+  }
+  
+  .product-card p {
+    @apply text-text-light mb-lg;
+    line-height: 1.6;
+    font-weight: 300;
+  }
+  
+  /* G2-inspired Form components */
+  .search-input {
+    @apply px-lg py-md border border-card-border rounded-sm text-base bg-field-bg transition-all duration-300 ease-out font-light;
+    letter-spacing: -0.01em;
+  }
+  
+  .search-input:focus {
+    @apply outline-none border-g2-charcoal bg-g2-pure-white;
+    box-shadow: 0 0 0 1px rgba(15, 15, 15, 0.1);
+  }
+  
+  .search-input::placeholder {
+    @apply text-text-light;
+  }
+  
+  /* G2-inspired layout components */
+  .g2-section {
+    @apply py-xxl;
+    border-bottom: 1px solid theme('colors.divider');
+  }
+  
+  .g2-sidebar-accent {
+    @apply absolute left-0 top-0 w-px h-full bg-divider;
+  }
+  
+  .g2-heading-large {
+    @apply text-5xl font-light text-text-dark;
+    letter-spacing: -0.03em;
+    line-height: 1.1;
+  }
+  
+  .g2-text-secondary {
+    @apply text-text-light font-light;
+    line-height: 1.6;
+  }
+
+  /* Article prose styles for content rendering */
+  .prose {
+    @apply text-gray-700 leading-relaxed;
+    max-width: none;
+  }
+  
+  .prose h2 {
+    @apply text-2xl font-bold text-gray-900 mt-8 mb-4;
+  }
+  
+  .prose h3 {
+    @apply text-xl font-semibold text-gray-900 mt-6 mb-3;
+  }
+  
+  .prose h4 {
+    @apply text-lg font-semibold text-gray-900 mt-4 mb-2;
+  }
+  
+  .prose p {
+    @apply mb-4 leading-relaxed;
+  }
+  
+  .prose ul, .prose ol {
+    @apply mb-4 pl-6 space-y-2;
+  }
+  
+  .prose ul li {
+    @apply list-disc;
+  }
+  
+  .prose ol li {
+    @apply list-decimal;
+  }
+  
+  .prose a {
+    @apply text-blue-600 hover:text-blue-700 no-underline;
+  }
+  
+  .prose strong {
+    @apply font-semibold text-gray-900;
+  }
+  
+  .prose blockquote {
+    @apply bg-blue-50 border-l-4 border-blue-500 pl-4 py-2 italic text-gray-700;
+  }
+  
+  .prose cite {
+    @apply text-sm text-gray-500 not-italic block mt-2;
+  }
+
+  /* Line clamp utilities */
+  .line-clamp-2 {
+    overflow: hidden;
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+  }
+
+  .line-clamp-3 {
+    overflow: hidden;
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 3;
+  }
+
+  /* Custom text sizing for app page h3 elements */
+  .text-app-h3 {
+    font-size: 1.35em;
+    line-height: 1em;
+  }
+} 

@@ -1,0 +1,85 @@
+{
+  "pageHeader": {
+    "title": "AI Research Feed",
+    "description": "Stay informed about the latest AI research, developments, and insights that could impact marketing applications."
+  },
+  "filterTags": [
+    "All",
+    "Machine Learning",
+    "Natural Language",
+    "Computer Vision",
+    "Automation",
+    "Ethics",
+    "Industry Reports"
+  ],
+  "featuredResearch": [
+    {
+      "icon": "🧠",
+      "title": "The Future of AI in Marketing: 2024 Trends Report",
+      "company": "OpenAI Research",
+      "description": "Comprehensive analysis of emerging AI trends and their potential applications in marketing, from personalization to predictive analytics.",
+      "tags": ["Industry Reports", "Machine Learning"],
+      "date": "2 days ago",
+      "readTime": "12 min read",
+      "hasTools": true
+    },
+    {
+      "icon": "🎯",
+      "title": "Large Language Models for Customer Segmentation",
+      "company": "Anthropic",
+      "description": "Novel approaches to using LLMs for intelligent customer segmentation and persona development with improved accuracy and interpretability.",
+      "tags": ["Natural Language", "Machine Learning"],
+      "date": "1 week ago",
+      "readTime": "8 min read",
+      "hasTools": false
+    },
+    {
+      "icon": "⚡",
+      "title": "Intelligent Campaign Optimization: Reinforcement Learning for Ad Bidding",
+      "company": "Microsoft Research",
+      "description": "Novel reinforcement learning approaches for automated bid optimization that adapt to market conditions and campaign performance in real-time.",
+      "tags": ["Automation"],
+      "date": "1 week ago",
+      "readTime": "15 min read",
+      "hasTools": true
+    }
+  ],
+  "recentArticles": [
+    {
+      "icon": "🔍",
+      "title": "Bias Detection in Marketing AI: Best Practices and Tools",
+      "company": "MIT CSAIL",
+      "description": "Research-backed methodologies for identifying and mitigating bias in AI-powered marketing systems.",
+      "tags": ["Ethics", "Machine Learning"],
+      "date": "3 days ago",
+      "readTime": "10 min read"
+    },
+    {
+      "icon": "📊",
+      "title": "Multi-Modal AI for Creative Content Generation",
+      "company": "Google DeepMind",
+      "description": "Advances in combining text, image, and video understanding for automated creative content production.",
+      "tags": ["Computer Vision", "Natural Language"],
+      "date": "5 days ago",
+      "readTime": "7 min read"
+    },
+    {
+      "icon": "🎨",
+      "title": "Real-Time Personalization at Scale: Engineering Challenges",
+      "company": "Meta AI",
+      "description": "Technical insights into building systems that can personalize content for millions of users simultaneously.",
+      "tags": ["Automation", "Machine Learning"],
+      "date": "1 week ago",
+      "readTime": "9 min read"
+    },
+    {
+      "icon": "🔬",
+      "title": "Explainable AI for Marketing Decision Making",
+      "company": "Stanford HAI",
+      "description": "Methods for making AI marketing decisions more transparent and interpretable for business stakeholders.",
+      "tags": ["Ethics", "Industry Reports"],
+      "date": "2 weeks ago",
+      "readTime": "11 min read"
+    }
+  ]
+} 
