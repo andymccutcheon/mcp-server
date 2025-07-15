@@ -1,0 +1,194 @@
+{
+  "title": "SallyGPT: Enabling Prompt Fluency for Marketers",
+  "sections": [
+    {
+      "section_title": "Document Metadata",
+      "content": {
+        "metadata": [
+          {
+            "label": "Contributors",
+            "value": "Patrick Tangphao"
+          },
+          {
+            "label": "Last updated",
+            "value": "Apr 23, 2025"
+          }
+        ]
+      }
+    },
+    {
+      "section_title": "Dedication",
+      "content": {
+        "text": "This project is dedicated to Sally Zhang, whose leadership, precision, and deep care for the team have been instrumental in shaping Square Marketing's AI enablement journey. Sally has been the connective tissue across disciplines — turning ambiguity into action, building trust across functions, and always advocating for tools that truly empower marketers.\n\nSallyGPT isn't just a clever name — it's a nod to the spirit she brings to this work: thoughtful enablement, practical innovation, and a constant push to make AI approachable, useful, and real for the teams who need it most."
+      }
+    },
+    {
+      "section_title": "⚠️ Why does it say "SallyGPT (Unverified)" when I open it?",
+      "content": {
+        "explanation": "This message is expected the first time you use SallyGPT. Since it's built with Google Apps Script and hasn't completed Google's app verification process, you'll see a warning like this:",
+        "warning_message": "SallyGPT (Unverified)\n SallyGPT needs your permission to access your data on Google.",
+        "reassurance": "Don't worry — this is safe and normal.\n SallyGPT is a lightweight AI assistant created by the Square Marketing team to help you build prompt fluency, not collect your data.",
+        "details": {
+          "security_section": {
+            "title": "🔒 What's actually happening?",
+            "points": [
+              "The app asks for permission to read/write to Google services (like Docs or Sheets) only to deliver coaching directly in your workspace.",
+              "Your prompts are not stored, shared, or used to train any models.",
+              "You can click "Review Permissions" and safely proceed."
+            ]
+          }
+        }
+      }
+    },
+    {
+      "section_title": "💡 Reminder: What is SallyGPT?",
+      "content": {
+        "description": "SallyGPT is your real-time AI prompt coach — built for marketers, copywriters, and GTM teammates learning to wield AI more effectively. It scores and rewrites your prompts instantly so you get better outputs and build better habits over time.",
+        "support": "Still unsure? DM [@Patrick Tangphao] or ask in #sallygpt for support."
+      }
+    },
+    {
+      "section_title": "🎯 Vision",
+      "content": {
+        "text": "SallyGPT is Square Marketing's foundational step toward building org-wide AI fluency. It's a lightweight, GPT-4–powered assistant that teaches prompt literacy in real time — helping marketers write better prompts, get better outputs, and build confidence in their ability to wield AI.\n\nBy embedding coaching into the actual workflow, SallyGPT creates a culture of iteration, skill-building, and smart prompting that compounds over time."
+      }
+    },
+    {
+      "section_title": "👥 Who It's For",
+      "content": {
+        "target_users": [
+          "Marketers experimenting with AI but unsure what makes a "good" prompt",
+          "Creative ops and copywriters looking to improve first-draft quality",
+          "GTM team members doing trial-and-error prompting in ChatGPT",
+          "Anyone who's asked "Can someone look at this prompt for me?""
+        ]
+      }
+    },
+    {
+      "section_title": "🧠 What It Does",
+      "content": {
+        "comparison": {
+          "before_sallygpt": [
+            "Vague prompt, weak output",
+            "Unsure how to improve a prompt",
+            "Relying on AI-savvy teammates for help"
+          ],
+          "after_sallygpt": [
+            "Clearer input → better first drafts",
+            "Score + suggestions built in",
+            "Get coaching instantly in the same UI"
+          ]
+        },
+        "summary": "SallyGPT is not just a chatbot — it's a prompt coach. Each prompt is evaluated, scored, and improved in real time."
+      }
+    },
+    {
+      "section_title": "✨ Key Features",
+      "content": {
+        "features": [
+          {
+            "title": "1. ChatGPT-Like Interface",
+            "items": [
+              "GPT-4 responses appear instantly",
+              "Familiar chat layout with simple input"
+            ]
+          },
+          {
+            "title": "2. Real-Time Coaching",
+            "items": [
+              "Each prompt gets scored on Clarity, Context, and Specificity (1–5 scale)",
+              "Inline critique and best-practice tips",
+              "Suggested rewrites provided instantly"
+            ]
+          },
+          {
+            "title": "3. XP + Leveling System",
+            "items": [
+              "Earn XP for submitting prompts (stronger prompts = more XP)",
+              "Level up as you improve",
+              "Track your growth over time in the Profile panel"
+            ]
+          },
+          {
+            "title": "4. Badges",
+            "items": [
+              "Unlock badges for strong prompting habits (e.g., Clarity, Specificity)",
+              "Special achievements like First Prompt or Rewrite Wizard",
+              "View all badges (unlocked + locked) in the full badge gallery"
+            ]
+          },
+          {
+            "title": "5. Modes",
+            "items": [
+              "Beginner Mode = more guidance, foundational feedback",
+              "Advanced Mode = stricter standards, more XP for strong prompts"
+            ]
+          },
+          {
+            "title": "6. Reset & Retry",
+            "items": [
+              "Use "Reset All Data" in Settings to clear your XP, scores, and badges",
+              "Great for testing or starting over"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "section_title": "🔍 Common Questions",
+      "content": {
+        "faq": [
+          {
+            "question": "🧠 What makes a good prompt?",
+            "answer": {
+              "intro": "Good prompts are:",
+              "criteria": [
+                "Clear — what do you want?",
+                "Contextual — who is it for?",
+                "Specific — what format, tone, or constraints?"
+              ]
+            }
+          },
+          {
+            "question": "✍️ How do I start?",
+            "answer": "Just type your prompt and hit send. SallyGPT does the rest — GPT-4 will respond, and your prompt will be scored with tips and a rewrite suggestion."
+          },
+          {
+            "question": "🏅 What's the point of XP and badges?",
+            "answer": "They help you track progress and reward strong prompting. More XP = higher level. Badges show mastery in different skills."
+          },
+          {
+            "question": "📊 Will this train an AI model?",
+            "answer": "No. SallyGPT does not retain your prompts — it's for your skill building, not AI training."
+          },
+          {
+            "question": "🧽 Can I reset everything?",
+            "answer": "Yes. Go to ⚙️ Settings → Reset All Data."
+          }
+        ]
+      }
+    },
+    {
+      "section_title": "💬 Need Help?",
+      "content": {
+        "contact": "DM @Patrick Tangphao or drop feedback in #sallygpt"
+      }
+    },
+    {
+      "section_title": "🧪 Try These Prompts",
+      "content": {
+        "examples": [
+          "Write a subject line for a new feature launch targeting restaurants",
+          "Create 2 versions of landing page hero copy for sellers in Canada",
+          "Rewrite this vague brief to sound more actionable"
+        ]
+      }
+    },
+    {
+      "section_title": "🏁 Final Note",
+      "content": {
+        "text": "SallyGPT is designed to grow with you. It's not just here to help you get outputs — it's here to help you become fluent in prompt design, AI thinking, and creative leverage.\n\nLet's train the org not just to use AI — but to wield it well."
+      }
+    }
+  ]
+}

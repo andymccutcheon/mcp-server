@@ -1,0 +1,377 @@
+{
+  "title": "🧠 MessageCraft AI",
+  "metadata": {
+    "author": null,
+    "date": null,
+    "lastUpdated": null,
+    "contributors": null,
+    "links": []
+  },
+  "sections": [
+    {
+      "id": "tldr",
+      "title": "📌 TL;DR",
+      "type": "overview",
+      "content": {
+        "text": null,
+        "items": [
+          {
+            "title": "What is it?",
+            "description": "MessageCraft is an internal AI-powered writing assistant that turns rough notes, thoughts, or updates into polished, channel-appropriate communications — like Slack messages, professional emails, or Google Docs.",
+            "details": null,
+            "metadata": {}
+          },
+          {
+            "title": "What does it do?",
+            "description": "You paste unstructured content, select tone, audience, and output format(s), and click \"Process.\" MessageCraft returns styled, on-tone, ready-to-share outputs with optional emoji flair.",
+            "details": null,
+            "metadata": {}
+          },
+          {
+            "title": "Why should I care?",
+            "description": "You save time, sharpen your message, and scale the quality of team communication — whether updating partners, summarizing retros, or briefing execs.",
+            "details": null,
+            "metadata": {}
+          }
+        ],
+        "subsections": []
+      }
+    },
+    {
+      "id": "product-overview",
+      "title": "🧱 Product Overview",
+      "type": "metadata",
+      "content": {
+        "text": null,
+        "items": [
+          {
+            "title": "🏷 Name",
+            "description": "MessageCraft",
+            "details": null,
+            "metadata": {}
+          },
+          {
+            "title": "🎯 Purpose",
+            "description": "Empower marketers and cross-functional teams to turn raw ideas into structured, clear, and format-optimized content — with minimal effort and maximum polish.",
+            "details": null,
+            "metadata": {}
+          }
+        ],
+        "subsections": []
+      }
+    },
+    {
+      "id": "key-features",
+      "title": "✨ Key Features",
+      "type": "features",
+      "content": {
+        "text": null,
+        "items": [
+          {
+            "title": "Specialized output formats",
+            "description": "Slack, Email, and Google Doc options — each powered by a dedicated assistant trained for that channel.",
+            "details": null,
+            "metadata": {}
+          },
+          {
+            "title": "Tone customization",
+            "description": "Choose from Casual, Professional, or Executive styles.",
+            "details": null,
+            "metadata": {}
+          },
+          {
+            "title": "Audience alignment",
+            "description": "Tailor messaging for Internal, Cross-functional, or External recipients.",
+            "details": null,
+            "metadata": {}
+          },
+          {
+            "title": "Emoji-o-meter",
+            "description": "Adjustable slider controls emoji intensity from None to 🤪 Max.",
+            "details": null,
+            "metadata": {}
+          },
+          {
+            "title": "Custom Mode",
+            "description": "Power users can enable a toggle to append additional instructions (e.g., \"use British spelling\" or \"include a bulleted list\").",
+            "details": null,
+            "metadata": {}
+          },
+          {
+            "title": "One-click transformation",
+            "description": "Paste → Configure → Process → Done.",
+            "details": null,
+            "metadata": {}
+          },
+          {
+            "title": "Copy-to-clipboard",
+            "description": "Each format includes instant copy buttons for fast reuse.",
+            "details": null,
+            "metadata": {}
+          },
+          {
+            "title": "Structured summaries",
+            "description": "Future versions will include auto-generated overviews and highlights.",
+            "details": null,
+            "metadata": {
+              "status": "in development"
+            }
+          },
+          {
+            "title": "Suggestion Box",
+            "description": "Feedback form built into the UI for users to submit ideas, stored in a centralized Sheet.",
+            "details": null,
+            "metadata": {}
+          }
+        ],
+        "subsections": []
+      }
+    },
+    {
+      "id": "how-it-works",
+      "title": "🧑‍💻 How It Works",
+      "type": "steps",
+      "content": {
+        "text": null,
+        "items": [
+          {
+            "title": "Paste raw input",
+            "description": null,
+            "details": null,
+            "metadata": {}
+          },
+          {
+            "title": "Select format(s) (Slack, Email, Doc)",
+            "description": null,
+            "details": null,
+            "metadata": {}
+          },
+          {
+            "title": "Choose tone and audience",
+            "description": null,
+            "details": null,
+            "metadata": {}
+          },
+          {
+            "title": "(Optional) Adjust emoji intensity",
+            "description": null,
+            "details": null,
+            "metadata": {}
+          },
+          {
+            "title": "(Optional) Enable and customize \"Custom Mode\"",
+            "description": null,
+            "details": null,
+            "metadata": {}
+          },
+          {
+            "title": "Click \"Process Content\"",
+            "description": null,
+            "details": null,
+            "metadata": {}
+          },
+          {
+            "title": "Review and copy channel-specific output",
+            "description": null,
+            "details": null,
+            "metadata": {}
+          }
+        ],
+        "subsections": []
+      }
+    },
+    {
+      "id": "ux-design-principles",
+      "title": "🎨 UX Design Principles",
+      "type": "overview",
+      "content": {
+        "text": null,
+        "items": [
+          {
+            "title": "Minimal cognitive load",
+            "description": "Focus on the message, not formatting",
+            "details": null,
+            "metadata": {}
+          },
+          {
+            "title": "Tactile UI",
+            "description": "Toggle switches, sliders, and animations add delight",
+            "details": null,
+            "metadata": {}
+          },
+          {
+            "title": "Responsive layout",
+            "description": "Desktop-optimized, but mobile-friendly",
+            "details": null,
+            "metadata": {}
+          },
+          {
+            "title": "Fast feedback",
+            "description": "Loading states, disabled buttons, and toast messages create a responsive feel",
+            "details": null,
+            "metadata": {}
+          }
+        ],
+        "subsections": []
+      }
+    },
+    {
+      "id": "technical-architecture",
+      "title": "🛠️ Technical Architecture",
+      "type": "overview",
+      "content": {
+        "text": null,
+        "items": [
+          {
+            "title": "Frontend",
+            "description": "Google Apps Script + HTML/CSS + Vanilla JS (no frameworks)",
+            "details": null,
+            "metadata": {}
+          },
+          {
+            "title": "Backend",
+            "description": "Google Apps Script + OpenAI Assistants v2 API",
+            "details": null,
+            "metadata": {}
+          },
+          {
+            "title": "Assistant Logic",
+            "description": "Each format uses a dedicated assistant ID and a tailored instruction string",
+            "details": null,
+            "metadata": {}
+          },
+          {
+            "title": "Deployment",
+            "description": "Internal-only via Apps Script Web App",
+            "details": null,
+            "metadata": {}
+          },
+          {
+            "title": "Suggestion Box",
+            "description": "Submits data to a connected Google Sheet",
+            "details": null,
+            "metadata": {}
+          },
+          {
+            "title": "API Key",
+            "description": "Stored securely in ScriptProperties and never exposed to client",
+            "details": null,
+            "metadata": {}
+          }
+        ],
+        "subsections": []
+      }
+    },
+    {
+      "id": "use-cases",
+      "title": "📈 Use Cases",
+      "type": "overview",
+      "content": {
+        "text": null,
+        "items": [
+          {
+            "title": "Cross-functional updates turned into Slack messages",
+            "description": null,
+            "details": null,
+            "metadata": {}
+          },
+          {
+            "title": "Strategy drafts rewritten as clean Google Docs",
+            "description": null,
+            "details": null,
+            "metadata": {}
+          },
+          {
+            "title": "Project recaps emailed to internal stakeholders",
+            "description": null,
+            "details": null,
+            "metadata": {}
+          },
+          {
+            "title": "Launch retros formatted into channel-ready summaries",
+            "description": null,
+            "details": null,
+            "metadata": {}
+          },
+          {
+            "title": "Style experimentation (e.g., emoji-heavy casual Slack vs. exec-brief Email)",
+            "description": null,
+            "details": null,
+            "metadata": {}
+          }
+        ],
+        "subsections": []
+      }
+    },
+    {
+      "id": "security-data-handling",
+      "title": "🔐 Security & Data Handling",
+      "type": "overview",
+      "content": {
+        "text": null,
+        "items": [
+          {
+            "title": "Scoped access",
+            "description": "Only accessible via Square Workspace accounts",
+            "details": null,
+            "metadata": {}
+          },
+          {
+            "title": "No persistent storage",
+            "description": "Input and output are ephemeral",
+            "details": null,
+            "metadata": {}
+          },
+          {
+            "title": "API security",
+            "description": "Key never leaves backend; handled via Apps Script",
+            "details": null,
+            "metadata": {}
+          }
+        ],
+        "subsections": []
+      }
+    },
+    {
+      "id": "future-considerations",
+      "title": "🚧 Future Considerations",
+      "type": "overview",
+      "content": {
+        "text": null,
+        "items": [
+          {
+            "title": "Editable output previews (pre-copy)",
+            "description": null,
+            "details": null,
+            "metadata": {}
+          },
+          {
+            "title": "Summary + key point generation from all formats",
+            "description": null,
+            "details": null,
+            "metadata": {}
+          },
+          {
+            "title": "Output length control (short / medium / long)",
+            "description": null,
+            "details": null,
+            "metadata": {}
+          },
+          {
+            "title": "Feedback loop on tone accuracy",
+            "description": null,
+            "details": null,
+            "metadata": {}
+          },
+          {
+            "title": "Assistant fine-tuning based on internal usage data",
+            "description": null,
+            "details": null,
+            "metadata": {}
+          }
+        ],
+        "subsections": []
+      }
+    }
+  ]
+}

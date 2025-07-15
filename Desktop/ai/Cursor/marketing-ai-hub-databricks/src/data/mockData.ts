@@ -12,8 +12,8 @@ import productsData from './products.json';
  * - Streamlink: Hub for internal AI assistants
  * - messageCraft: Message refinement tool
  * - LFC Templates: Lifecycle content templates
- * - AndyGPT: Campaign concept transformer
- * - AudiencePrompt: SQL query generator
+ * - Metapod: One-click prompt perfection
+ * - SelmaGPT: Lifecycle marketing co-pilot
  * - AudiencePond: Visual audience segment builder
  */
 
@@ -33,9 +33,18 @@ const getIcon = (iconUrl: string, _title: string): string => {
   return iconUrl;
 };
 
+// Convert product name to slug
+const toSlug = (name: string): string => {
+  return name
+    .toLowerCase()
+    .replace(/[^\w\s-]/g, '') // Remove special characters
+    .replace(/\s+/g, '-')     // Replace spaces with hyphens
+    .replace(/-+/g, '-');     // Replace multiple hyphens with a single one
+};
+
 // Convert Live Prototypes from products.json
 const livePrototypes: Tool[] = productsData.prototypes.products.map((product, index) => ({
-  id: `prototype-${index + 1}`,
+  id: toSlug(product.title),
   name: product.title,
   description: product.description,
   icon: getIcon(product.icon, product.title),
@@ -63,12 +72,24 @@ const livePrototypes: Tool[] = productsData.prototypes.products.map((product, in
     situation: "You're juggling multiple AI tools and assistants across different platforms and losing track of what's available",
     motivation: "Access all of Square Marketing's internal AI assistants from one centralized, organized hub",
     outcome: "Streamline your AI workflows and discover the right tool for each task without switching between platforms"
+  } : index === 4 ? {
+    situation: "You need to quickly preview how Iterable email or in-app templates will look, but don't want to log into Iterable and navigate through individual campaigns",
+    motivation: "Preview any template instantly from one central location using just a Template ID or Campaign ID—no Iterable navigation required",
+    outcome: "Save time and streamline QA by viewing accurate template rendering, metadata, and performance links all in one efficient interface"
+  } : index === 5 ? {
+    situation: "You need to build audience segments visually but don't want to write SQL code or navigate complex database relationships",
+    motivation: "Create precise audience segments using an intuitive drag-and-drop interface with real-time SQL generation",
+    outcome: "Build and export clean, Snowflake-compatible SQL queries for audience segmentation without technical expertise"
   } : index === 6 ? {
-    situation: "You need to create audience segments for campaigns but lack SQL expertise or struggle with complex data table relationships",
-    motivation: "Transform plain-English audience definitions into production-ready SQL queries without learning database syntax",
-    outcome: "Generate precise, validated SQL queries for audience segmentation in seconds, enabling faster campaign execution"
-  } : undefined,
-  documentation: index === 0 ? {
+    situation: "You need help crafting effective AI prompts and are tired of inconsistent results when using AI tools",
+    motivation: "Transform plain English requests into perfectly engineered prompts with a single click, no prompt expertise required",
+    outcome: "Get consistently excellent results from any AI tool by using Metapod's superprompts, saving time and eliminating guesswork"
+  } : index === 7 ? {
+    situation: "You need support with lifecycle marketing strategy, execution, or optimization across the seller journey",
+    motivation: "Access a specialized AI assistant with deep knowledge of Square's lifecycle marketing principles, products, and infrastructure",
+    outcome: "Build better lifecycle journeys, campaign briefs, and optimization strategies aligned with Square's governance principles"
+  } : index === 8 ? undefined : index === 9 ? undefined : undefined,
+  documentation: index === 1 ? {
     title: "SallyGPT: Enabling Prompt Fluency for Marketers",
     contributors: ["Patrick Tangphao"],
     lastUpdated: "Apr 23, 2025",
@@ -279,7 +300,7 @@ const livePrototypes: Tool[] = productsData.prototypes.products.map((product, in
   </p>
 </div>
     `
-  } : index === 1 ? {
+  } : index === 2 ? {
     title: "Picasso: AI-Powered Content Assistant",
     contributors: ["Square Marketing Team"],
     lastUpdated: "2025",
@@ -438,7 +459,7 @@ const livePrototypes: Tool[] = productsData.prototypes.products.map((product, in
     <li>Legal Review: Still required—follow standard processes</li>
   </ul>
   <p class="text-gray-700 mt-3">
-    Great prompts = great content. But crafting the perfect prompt can feel like a chore. That's where <strong>AndyGPT</strong> comes in. He is here to work with you to take your campaign from idea to Picasso-ready prompt.
+    Great prompts = great content. But crafting the perfect prompt can feel like a chore. That's where our prompt refinement tools come in. They are here to work with you to take your campaign from idea to Picasso-ready prompt.
   </p>
 </div>
 
@@ -509,7 +530,7 @@ const livePrototypes: Tool[] = productsData.prototypes.products.map((product, in
   </div>
 </div>
     `
-  } : index === 3 ? {
+  } : index === 7 ? {
     title: "MessageCraft AI",
     contributors: ["Square Marketing Team"],
     lastUpdated: "2025",
@@ -758,7 +779,275 @@ const livePrototypes: Tool[] = productsData.prototypes.products.map((product, in
   <p class="text-gray-700"><strong>📎 Access:</strong> go/messagecraftfaq</p>
 </div>
     `
-  } : index === 2 ? {
+  } : index === 8 ? {
+    title: "LFC Templates: User Guide",
+    contributors: ["Square Marketing Team"],
+    lastUpdated: "Dec 26, 2024",
+    content: `
+<div class="mb-8 p-4 bg-blue-50 border-l-4 border-blue-400 rounded-r-lg">
+  <h3 class="text-lg font-semibold text-gray-900 mb-2">📌 Overview</h3>
+  <p class="text-gray-700">
+    <strong>LFC Templates</strong> is a lightweight internal web application that allows users to <strong>preview and QA Iterable email and in-app templates</strong> by entering a <strong>Template ID</strong> or <strong>Campaign ID</strong>. It renders content with correct styles, reveals metadata, and provides direct links to Iterable and Looker for campaign performance insights.
+  </p>
+</div>
+
+<div class="mb-6">
+  <h2 class="text-xl font-semibold text-gray-900 mb-3">🎯 Key Features</h2>
+  
+  <div class="space-y-6">
+    <div class="bg-gray-50 border border-gray-200 rounded-lg p-6">
+      <h3 class="text-lg font-medium text-gray-900 mb-3">1. Template Preview</h3>
+      <ul class="list-disc pl-6 space-y-1 text-gray-700">
+        <li>Supports both <strong>Email</strong> and <strong>In-App</strong> formats</li>
+        <li>Dynamically renders styles based on the in-app message_format (e.g., banner, dialog, tile)</li>
+        <li>Accurately simulates real delivery behavior for QA</li>
+      </ul>
+    </div>
+
+    <div class="bg-gray-50 border border-gray-200 rounded-lg p-6">
+      <h3 class="text-lg font-medium text-gray-900 mb-3">2. Campaign ID Lookup</h3>
+      <ul class="list-disc pl-6 space-y-1 text-gray-700">
+        <li>Enter a Campaign ID to auto-populate the corresponding Template ID</li>
+        <li>Pulls from a connected Google Sheet</li>
+      </ul>
+    </div>
+
+    <div class="bg-gray-50 border border-gray-200 rounded-lg p-6">
+      <h3 class="text-lg font-medium text-gray-900 mb-3">3. Metadata Display</h3>
+      <p class="text-gray-700 mb-2">Displays and links:</p>
+      <ul class="list-disc pl-6 space-y-1 text-gray-700">
+        <li>Template ID and Campaign ID (clickable to open in Iterable)</li>
+        <li>Creator, Subject, Preheader, Sender</li>
+        <li>"View performance in Looker" (if a Campaign ID is present)</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="mb-6">
+  <h2 class="text-xl font-semibold text-gray-900 mb-3">✅ Access Requirements</h2>
+  <div class="overflow-x-auto">
+    <table class="min-w-full border border-gray-200 rounded-lg">
+      <thead class="bg-gray-50">
+        <tr>
+          <th class="px-4 py-3 text-left text-sm font-medium text-gray-900">Requirement</th>
+          <th class="px-4 py-3 text-left text-sm font-medium text-gray-900">Details</th>
+        </tr>
+      </thead>
+      <tbody class="divide-y divide-gray-200">
+        <tr>
+          <td class="px-4 py-3 text-sm text-gray-700">App Host</td>
+          <td class="px-4 py-3 text-sm text-gray-700">Google Apps Script web app</td>
+        </tr>
+        <tr>
+          <td class="px-4 py-3 text-sm text-gray-700">Authentication</td>
+          <td class="px-4 py-3 text-sm text-gray-700">Must be deployed as "Execute as me"</td>
+        </tr>
+        <tr>
+          <td class="px-4 py-3 text-sm text-gray-700">API Keys Required</td>
+          <td class="px-4 py-3 text-sm text-gray-700">ITERABLE_API_KEY (required)<br>OPENAI_API_KEY (optional)</td>
+        </tr>
+        <tr>
+          <td class="px-4 py-3 text-sm text-gray-700">Connected Sheet</td>
+          <td class="px-4 py-3 text-sm text-gray-700">Campaign-to-template mapping (editable in lookupTemplateIdFromCampaign())</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<div class="mb-6">
+  <h2 class="text-xl font-semibold text-gray-900 mb-3">🚀 How to Use</h2>
+  
+  <div class="space-y-6">
+    <div class="bg-gray-50 border border-gray-200 rounded-lg p-6">
+      <h3 class="text-lg font-medium text-gray-900 mb-3">Step 1: Launch the App</h3>
+      <p class="text-gray-700">Open the deployed web app in your browser.</p>
+    </div>
+
+    <div class="bg-gray-50 border border-gray-200 rounded-lg p-6">
+      <h3 class="text-lg font-medium text-gray-900 mb-3">Step 2: Preview a Template</h3>
+      <ul class="list-disc pl-6 space-y-1 text-gray-700">
+        <li>Enter either a <strong>Template ID</strong> or a <strong>Campaign ID</strong></li>
+        <li>If Campaign ID is entered, the app looks up the corresponding Template ID</li>
+      </ul>
+    </div>
+
+    <div class="bg-gray-50 border border-gray-200 rounded-lg p-6">
+      <h3 class="text-lg font-medium text-gray-900 mb-3">Step 3: Review the Template</h3>
+      <ul class="list-disc pl-6 space-y-1 text-gray-700">
+        <li>The preview displays the template with full in-app styling logic</li>
+        <li>Metadata appears in the sidebar</li>
+        <li>Quick links to Iterable and Looker open in new tabs</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="mb-6">
+  <h2 class="text-xl font-semibold text-gray-900 mb-3">⚙️ Setup Instructions (for Admins)</h2>
+  <ol class="list-decimal pl-6 space-y-2 text-gray-700">
+    <li><strong>Copy the Google Apps Script project</strong></li>
+    <li>Paste in Code.gs and index.html</li>
+    <li>Set Script Properties:
+      <ul class="list-disc pl-6 mt-1 space-y-1">
+        <li>ITERABLE_API_KEY (required)</li>
+        <li>OPENAI_API_KEY (optional)</li>
+      </ul>
+    </li>
+    <li>Connect a Google Sheet to the lookupTemplateIdFromCampaign() function</li>
+    <li>Deploy the app as a Web App:
+      <ul class="list-disc pl-6 mt-1 space-y-1">
+        <li>Choose "Execute as me"</li>
+        <li>Set access to "Anyone"</li>
+      </ul>
+    </li>
+  </ol>
+</div>
+
+<div class="mb-6">
+  <h2 class="text-xl font-semibold text-gray-900 mb-3">💡 Notes</h2>
+  <ul class="list-disc pl-6 space-y-2 text-gray-700">
+    <li>Supports all known in-app message_format values, including: billboard, dialog, standard notification, banner, etc.</li>
+    <li>Campaigns with template IDs using {{...}} placeholders are filtered out</li>
+    <li>Looker links are hidden if no Campaign ID is available</li>
+  </ul>
+</div>
+
+<div class="bg-blue-50 border border-blue-200 rounded-lg p-4 mt-6">
+  <p class="text-gray-700 mb-2"><strong>Live Link:</strong> <a href="https://goto.squareup.com/lfctemplates" class="text-blue-600 hover:text-blue-800">go/lfctemplates</a></p>
+  <p class="text-gray-700"><strong>Contact:</strong> Square Marketing Team</p>
+  <p class="text-gray-700 text-sm mt-2">For questions or feedback about LFC Templates, reach out to the Marketing team or drop a note in the appropriate channels.</p>
+</div>
+    `
+  } : index === 4 ? {
+    title: "Audience Pond: Visual Audience Segment Builder",
+    contributors: ["Andy McCutcheon"],
+    lastUpdated: "Dec 26, 2024",
+    content: `
+<div class="mb-8 p-4 bg-blue-50 border-l-4 border-blue-400 rounded-r-lg">
+  <h3 class="text-lg font-semibold text-gray-900 mb-2">🪷 Overview</h3>
+  <p class="text-gray-700">
+    <strong>Audience Pond</strong> is an internal, client-only web application that lets Square's Marketing and Lifecycle teams visually build segmented merchant audiences using a <strong>drag-and-drop interface</strong>. It produces <strong>clean, Snowflake-compatible SQL</strong> queries that are exportable and ingestible by <strong>AudienceGen</strong>—no backend or SQL knowledge required.
+  </p>
+</div>
+
+<div class="mb-6">
+  <h2 class="text-xl font-semibold text-gray-900 mb-3">🎯 Key Capabilities</h2>
+  <ul class="list-disc pl-6 space-y-2 text-gray-700">
+    <li>Drag-and-drop interface to build audience segments</li>
+    <li>Visual grouping of conditions with AND/OR logic</li>
+    <li>Support for multi-select, boolean, and date fields</li>
+    <li>Real-time SQL generation and preview</li>
+    <li>Copy-to-clipboard and link-out to AudienceGen</li>
+  </ul>
+</div>
+
+<div class="mb-6">
+  <h2 class="text-xl font-semibold text-gray-900 mb-3">👥 Who Should Use It</h2>
+  <div class="overflow-x-auto">
+    <table class="min-w-full border border-gray-200 rounded-lg">
+      <thead class="bg-gray-50">
+        <tr>
+          <th class="px-4 py-3 text-left text-sm font-medium text-gray-900">Persona</th>
+          <th class="px-4 py-3 text-left text-sm font-medium text-gray-900">Role</th>
+          <th class="px-4 py-3 text-left text-sm font-medium text-gray-900">Primary Goal</th>
+        </tr>
+      </thead>
+      <tbody class="divide-y divide-gray-200">
+        <tr>
+          <td class="px-4 py-3 text-sm text-gray-700">Lifecycle Marketer</td>
+          <td class="px-4 py-3 text-sm text-gray-700">Campaign planner</td>
+          <td class="px-4 py-3 text-sm text-gray-700">Build and launch custom audiences quickly</td>
+        </tr>
+        <tr>
+          <td class="px-4 py-3 text-sm text-gray-700">Data Analyst</td>
+          <td class="px-4 py-3 text-sm text-gray-700">SQL-proficient reviewer</td>
+          <td class="px-4 py-3 text-sm text-gray-700">Validate or adapt exportable queries</td>
+        </tr>
+        <tr>
+          <td class="px-4 py-3 text-sm text-gray-700">Growth Engineer</td>
+          <td class="px-4 py-3 text-sm text-gray-700">Integration enabler</td>
+          <td class="px-4 py-3 text-sm text-gray-700">Pass queries into downstream campaign systems (e.g., AudienceGen)</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<div class="mb-6">
+  <h2 class="text-xl font-semibold text-gray-900 mb-3">🚀 How to Use Audience Pond</h2>
+  
+  <div class="space-y-6">
+    <div class="bg-gray-50 border border-gray-200 rounded-lg p-6">
+      <h3 class="text-lg font-medium text-gray-900 mb-3">Step 1: Add Fields</h3>
+      <ul class="list-disc pl-6 space-y-1 text-gray-700">
+        <li>Drag fields from the <strong>Field Palette</strong> into the <strong>Conditions Panel</strong></li>
+        <li>Each dropped field becomes a <strong>Condition Card</strong> inside a <strong>Group Card</strong></li>
+      </ul>
+    </div>
+
+    <div class="bg-gray-50 border border-gray-200 rounded-lg p-6">
+      <h3 class="text-lg font-medium text-gray-900 mb-3">Step 2: Configure Conditions</h3>
+      <p class="text-gray-700 mb-2">Choose your condition type:</p>
+      <ul class="list-disc pl-6 space-y-1 text-gray-700">
+        <li><strong>Date</strong>: Select a range using calendar inputs</li>
+        <li><strong>Boolean</strong>: Pick Yes/No (internally maps to 1/0)</li>
+        <li><strong>Multi-select</strong>: Choose from defined values using a dropdown</li>
+      </ul>
+    </div>
+
+    <div class="bg-gray-50 border border-gray-200 rounded-lg p-6">
+      <h3 class="text-lg font-medium text-gray-900 mb-3">Step 3: Combine Groups</h3>
+      <ul class="list-disc pl-6 space-y-1 text-gray-700">
+        <li>Add multiple condition groups using the <strong>➕ Add Group</strong> button</li>
+        <li>Each group supports <strong>AND/OR logic toggles</strong></li>
+      </ul>
+    </div>
+
+    <div class="bg-gray-50 border border-gray-200 rounded-lg p-6">
+      <h3 class="text-lg font-medium text-gray-900 mb-3">Step 4: Generate SQL</h3>
+      <ul class="list-disc pl-6 space-y-1 text-gray-700">
+        <li>Click <strong>Generate SQL</strong></li>
+        <li>Output appears in both a &lt;div&gt; for preview and &lt;textarea&gt; for easy copying</li>
+      </ul>
+    </div>
+
+    <div class="bg-gray-50 border border-gray-200 rounded-lg p-6">
+      <h3 class="text-lg font-medium text-gray-900 mb-3">Step 5: Export or Continue</h3>
+      <ul class="list-disc pl-6 space-y-1 text-gray-700">
+        <li>Click <strong>Copy SQL</strong> to save the query</li>
+        <li>Use the <strong>"Swim over to AudienceGen"</strong> CTA to move into campaign workflows with the query pre-filled</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="mb-6">
+  <h2 class="text-xl font-semibold text-gray-900 mb-3">💡 Tips & Behavior Notes</h2>
+  <ul class="list-disc pl-6 space-y-2 text-gray-700">
+    <li>Groups maintain a visible height even when empty—drop zones are always accessible</li>
+    <li>Fields that require JOINs (e.g., merchant dimensions) are handled automatically in SQL generation</li>
+    <li>Drag-and-drop is powered by Sortable.js; dropdowns by Choices.js</li>
+  </ul>
+</div>
+
+<div class="mb-6">
+  <h2 class="text-xl font-semibold text-gray-900 mb-3">⚠️ Known Limitations</h2>
+  <ul class="list-disc pl-6 space-y-2 text-gray-700">
+    <li>No support for <strong>persistent storage</strong> or <strong>nested subgroups</strong> in v2</li>
+    <li>No real-time audience size or collaboration</li>
+    <li>Fully <strong>client-side</strong>—no backend or user authentication</li>
+  </ul>
+</div>
+
+<div class="bg-blue-50 border border-blue-200 rounded-lg p-4 mt-6">
+  <p class="text-gray-700 mb-2"><strong>Live Link:</strong> <a href="https://goto.squareup.com/audiencepond" class="text-blue-600 hover:text-blue-800">go/audiencepond</a></p>
+  <p class="text-gray-700"><strong>Contact:</strong> Andy McCutcheon (@amccutcheon)</p>
+  <p class="text-gray-700 text-sm mt-2">For questions or feedback about Audience Pond, reach out directly or drop a note in the Marketing AI Hub channels.</p>
+</div>
+    `
+  } : index === 5 ? {
     title: "What is Streamlink?",
     contributors: ["Patrick Tangphao"],
     lastUpdated: "Apr 13, 2025",
@@ -903,7 +1192,7 @@ const livePrototypes: Tool[] = productsData.prototypes.products.map((product, in
   </div>
 </div>
     `
-  } : index === 6 ? {
+  } : index === 3 ? {
     title: "AudiencePrompt Orchestration System Design Document",
     contributors: ["Andy McCutcheon"],
     lastUpdated: "May 14, 2025",
@@ -1177,12 +1466,270 @@ GROUP BY mt.best_available_merchant_token;</code></pre>
   <p class="text-gray-700 text-sm mt-2">For feedback, see the Suggestion Box form in the chat sidebar.</p>
 </div>
     `
-  } : undefined,
+  } : index === 0 ? {
+    title: "Metapod — One-Click Prompt Perfection",
+    contributors: ["Andy McCutcheon"],
+    lastUpdated: "Jun 26, 2025",
+    content: `
+<div class="mb-8 p-4 bg-blue-50 border-l-4 border-blue-400 rounded-r-lg">
+  <h3 class="text-lg font-semibold text-gray-900 mb-2">What Metapod Is</h3>
+  <p class="text-gray-700">
+    Have you ever watched two people ask the <strong>same</strong> AI for help—and one gets gold while the other gets gibberish? The secret isn't luck; it's <em>prompt engineering</em>—a fancy term for "knowing exactly how to ask so the AI nails the answer." Crafting that perfect ask takes time, practice, and a dash of tech know-how.
+  </p>
+</div>
+
+<div class="mb-6">
+  <p class="text-gray-700">
+    That's where Metapod steps in. Think of it as a built-in speechwriter + translator that evens the playing field:
+  </p>
+
+  <div class="overflow-x-auto my-4">
+    <table class="min-w-full border border-gray-200 rounded-lg">
+      <thead class="bg-gray-50">
+        <tr>
+          <th class="px-4 py-3 text-left text-sm font-medium text-gray-900">Without Metapod</th>
+          <th class="px-4 py-3 text-left text-sm font-medium text-gray-900">With Metapod</th>
+        </tr>
+      </thead>
+      <tbody class="divide-y divide-gray-200">
+        <tr>
+          <td class="px-4 py-3 text-sm text-gray-700">You guess at wording, hope for the best.</td>
+          <td class="px-4 py-3 text-sm text-gray-700">You type your idea in plain English.</td>
+        </tr>
+        <tr>
+          <td class="px-4 py-3 text-sm text-gray-700">Results vary—sometimes brilliant, sometimes blah.</td>
+          <td class="px-4 py-3 text-sm text-gray-700">Metapod rewrites on the spot into a <strong>superprompt</strong>—concise, crystal-clear, and AI-friendly.</td>
+        </tr>
+        <tr>
+          <td class="px-4 py-3 text-sm text-gray-700">You tinker, re-ask, or give up.</td>
+          <td class="px-4 py-3 text-sm text-gray-700">Copy-paste (or auto-run) and enjoy consistently strong answers.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  
+  <p class="text-gray-700">
+    In short, Metapod removes the "are my prompts good enough?" question. Whether you're a seasoned pro or a total newcomer, you get the same high-quality outcome—every single time.
+  </p>
+</div>
+
+<div class="mb-6">
+  <h2 class="text-xl font-semibold text-gray-900 mb-3">Where to Find Metapod</h2>
+  <p class="text-gray-700 mb-2">
+    <strong>Who gets it?</strong> Every Block teammate with a ChatGPT Enterprise license.
+  </p>
+  
+     <h3 class="text-lg font-medium text-gray-900 mb-2">Method 1: Open Metapod Directly</h3>
+   <ol class="list-decimal pl-6 space-y-1 text-gray-700">
+     <li>From the GPTs menu, choose <a href="https://chatgpt.com/g/g-685c7fac97e08191a73d6ab729030bc1-metapod-go-metapod" class="text-blue-600 hover:text-blue-800">Metapod</a>.</li>
+    <li>Enter your request; hit <strong>Generate</strong>.</li>
+    <li>Copy the superprompt.</li>
+    <li>Paste it into ChatGPT, Goose, Claude, Gemini—wherever you like.</li>
+  </ol>
+  <p class="text-gray-700 my-2">
+    <strong>Why this rocks:</strong> Perfect for saving, tweaking, or sharing prompts company‑wide.
+  </p>
+  
+  <h3 class="text-lg font-medium text-gray-900 mt-4 mb-2">Method 2: @Mention Inside Any Chat</h3>
+  <p class="text-gray-700 mb-2">
+    <strong>Prerequisite:</strong> The very first time you use Metapod, open it from the <strong>GPTs</strong> menu so it registers in your workspace. After that single visit, you can summon it from any chat.
+  </p>
+  <p class="text-gray-700 mb-2">
+    <strong>Heads‑up:</strong> @mentioning custom GPTs only works when your current chat model is <strong>GPT‑4</strong> (check the model selector at the top left).
+  </p>
+  <ol class="list-decimal pl-6 space-y-1 text-gray-700">
+    <li><strong>Prime Metapod:</strong> Open it once (only needed the first time) and then return to your existing chat.</li>
+    <li>In any GPT‑4 ChatGPT or Custom GPT session, type <strong>@Metapod</strong> and add your plain‑English request in the same message.</li>
+    <li>Metapod replies with a superprompt.</li>
+    <li>Click <strong>✕</strong> to dismiss Metapod's cameo.</li>
+    <li>Send <strong>"Execute the above prompt."</strong> ChatGPT runs with it—done!</li>
+  </ol>
+</div>
+`
+  } : index === 4 ? {
+    title: "SelmaGPT: Your Square Lifecycle Marketing Co-Pilot",
+    contributors: ["Andy McCutcheon"],
+    lastUpdated: "Jun 26, 2025",
+    content: `
+<div class="mb-8 p-4 bg-blue-50 border-l-4 border-blue-400 rounded-r-lg">
+  <h3 class="text-lg font-semibold text-gray-900 mb-2">Why "Selma"?</h3>
+  <p class="text-gray-700">
+    SELMA stands for <strong>Square Engagement &amp; Lifecycle Marketing Assistant</strong>—a trusty AI sidekick built to power strategy, execution, and optimization across the entire seller journey (Acquisition → Winback).
+  </p>
+</div>
+
+<div class="mb-6">
+  <h2 class="text-xl font-semibold text-gray-900 mb-3">When to Use Selma</h2>
+  
+  <div class="overflow-x-auto my-4">
+    <table class="min-w-full border border-gray-200 rounded-lg">
+      <thead class="bg-gray-50">
+        <tr>
+          <th class="px-4 py-3 text-left text-sm font-medium text-gray-900">Stage</th>
+          <th class="px-4 py-3 text-left text-sm font-medium text-gray-900">Example Tasks</th>
+        </tr>
+      </thead>
+      <tbody class="divide-y divide-gray-200">
+        <tr>
+          <td class="px-4 py-3 text-sm font-medium">Strategy &amp; Planning</td>
+          <td class="px-4 py-3 text-sm text-gray-700">Define channel mix by stage; build roadmaps; draft test hypotheses</td>
+        </tr>
+        <tr>
+          <td class="px-4 py-3 text-sm font-medium">Execution Support</td>
+          <td class="px-4 py-3 text-sm text-gray-700">Write/edit creative briefs; messaging templates; feedback on journey maps</td>
+        </tr>
+        <tr>
+          <td class="px-4 py-3 text-sm font-medium">Performance Analysis</td>
+          <td class="px-4 py-3 text-sm text-gray-700">Diagnose low CTRs; summarize holdout tests; recommend optimizations</td>
+        </tr>
+        <tr>
+          <td class="px-4 py-3 text-sm font-medium">Governance Guidance</td>
+          <td class="px-4 py-3 text-sm text-gray-700">Enforce suppression rules, tiering, channel caps, and format eligibility</td>
+        </tr>
+        <tr>
+          <td class="px-4 py-3 text-sm font-medium">Cross-functional Clarity</td>
+          <td class="px-4 py-3 text-sm text-gray-700">Translate lifecycle requirements for Product, Creative, CommsPlat, or PMM</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<div class="mb-6">
+  <h2 class="text-xl font-semibold text-gray-900 mb-3">What Selma Knows Best</h2>
+  
+  <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+    <div class="bg-gray-50 p-4 rounded-lg">
+      <h3 class="text-lg font-medium text-gray-900 mb-2">All Lifecycle Stages</h3>
+      <p class="text-sm text-gray-700">Acquisition, Onboarding, Engagement, Retention, Winback</p>
+    </div>
+    
+    <div class="bg-gray-50 p-4 rounded-lg">
+      <h3 class="text-lg font-medium text-gray-900 mb-2">Square's Products</h3>
+      <p class="text-sm text-gray-700">POS, Appointments, Banking, Invoices, Loyalty, Marketing, Gift Cards, Payroll, and more</p>
+    </div>
+    
+    <div class="bg-gray-50 p-4 rounded-lg">
+      <h3 class="text-lg font-medium text-gray-900 mb-2">Infrastructure</h3>
+      <p class="text-sm text-gray-700">Iterable &amp; CommsPlat setup; campaign tiering, suppression logic &amp; frequency caps</p>
+    </div>
+    
+    <div class="bg-gray-50 p-4 rounded-lg">
+      <h3 class="text-lg font-medium text-gray-900 mb-2">Messaging</h3>
+      <p class="text-sm text-gray-700">Seller-first, on-brand copy aligned to lifecycle moments</p>
+    </div>
+  </div>
+</div>
+
+<div class="mb-6">
+  <h2 class="text-xl font-semibold text-gray-900 mb-3">What I Can Build or Review</h2>
+  
+  <ul class="list-disc pl-6 space-y-2 text-gray-700">
+    <li><strong>Full Lifecycle Journeys:</strong> Including personalization tiers</li>
+    <li><strong>Campaign Briefs &amp; Strategy:</strong> Tier-compliant outlines and plans</li>
+    <li><strong>Evergreen &amp; Triggered Sequences:</strong> Email, SMS, In-App, Push</li>
+    <li><strong>Copy &amp; Creative Reviews:</strong> Brand, tone, compliance checks</li>
+    <li><strong>QA &amp; Tech Spec Docs:</strong> Build specs and QA checklists</li>
+  </ul>
+</div>
+
+<div class="mb-6">
+  <h2 class="text-xl font-semibold text-gray-900 mb-3">Always Tied to Metrics</h2>
+  
+  <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+    <div class="bg-blue-50 p-3 rounded-lg">
+      <p class="text-blue-800 font-medium">Funnel Conversion</p>
+    </div>
+    <div class="bg-blue-50 p-3 rounded-lg">
+      <p class="text-blue-800 font-medium">Incrementality</p>
+    </div>
+    <div class="bg-blue-50 p-3 rounded-lg">
+      <p class="text-blue-800 font-medium">Engagement &amp; Activation</p>
+    </div>
+    <div class="bg-blue-50 p-3 rounded-lg">
+      <p class="text-blue-800 font-medium">Revenue Lift</p>
+    </div>
+    <div class="bg-blue-50 p-3 rounded-lg">
+      <p class="text-blue-800 font-medium">Retention &amp; Churn Reduction</p>
+    </div>
+  </div>
+</div>
+
+<div class="mb-6">
+  <h2 class="text-xl font-semibold text-gray-900 mb-3">Just Ask</h2>
+  
+  <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+    <div class="bg-gray-50 border border-gray-200 p-3 rounded-lg">
+      <p class="text-gray-700 italic">"What's the right onboarding sequence for Payroll?"</p>
+    </div>
+    <div class="bg-gray-50 border border-gray-200 p-3 rounded-lg">
+      <p class="text-gray-700 italic">"Can you QA this campaign's suppressions + frequency logic?"</p>
+    </div>
+    <div class="bg-gray-50 border border-gray-200 p-3 rounded-lg">
+      <p class="text-gray-700 italic">"Which cross-sell program should we prioritize next quarter?"</p>
+    </div>
+    <div class="bg-gray-50 border border-gray-200 p-3 rounded-lg">
+      <p class="text-gray-700 italic">"Rewrite this brief to meet Tier 1 expectations."</p>
+    </div>
+  </div>
+  
+  <div class="bg-purple-50 border border-purple-200 p-4 rounded-lg mt-4">
+    <p class="text-gray-700">
+      <strong>⚡️ Export with One Click:</strong> Hit <strong>"Export to Docs"</strong> in any session to generate an editable Google Doc—formatted, feedback-ready, and perfect for sharing.
+    </p>
+  </div>
+</div>
+
+<div class="mb-6">
+  <h2 class="text-xl font-semibold text-gray-900 mb-3">How I Think</h2>
+  
+  <p class="text-gray-700 mb-4">
+    My intelligence is scaffolded by Square's core docs on lifecycle governance, strategy, and operating models, enabling grounded, <strong>not guessed</strong>, answers. I reference:
+  </p>
+  
+  <ul class="list-disc pl-6 space-y-2 text-gray-700">
+    <li><strong>Governance Principles:</strong> Serve the Seller; Set Clear Expectations; Streamline Communication</li>
+    <li><strong>Stage Definitions:</strong> Prospecting → Onboarding → Activation → Cross-sell → Engagement</li>
+    <li><strong>Operating Model:</strong> Tiering, R&amp;R, intake deadlines</li>
+  </ul>
+  
+  <p class="text-gray-700 mt-3 italic">
+    Ask me anytime for the "Booster Index" to see the full map of how I connect to Square's knowledge base.
+  </p>
+</div>
+
+<div class="mb-6">
+  <h2 class="text-xl font-semibold text-gray-900 mb-3">What I Can't Do (Yet)</h2>
+  
+  <ul class="list-none pl-0 space-y-2 text-gray-700">
+    <li>❌ Pull live Iterable or CommsPlat data</li>
+    <li>❌ Access real-time campaign metadata/results</li>
+    <li>❌ Replace final compliance or QA review</li>
+    <li>❌ Deploy campaigns directly (I can spec them, though!)</li>
+  </ul>
+  
+  <p class="text-gray-700 mt-3 italic">
+    I can, however, review uploaded files (briefs, CSVs, copy drafts) and provide strategic guidance based on my catalogued knowledge.
+  </p>
+</div>
+
+<div class="mb-6">
+  <h2 class="text-xl font-semibold text-gray-900 mb-3">Pro Tips for Great Results</h2>
+  
+  <ol class="list-decimal pl-6 space-y-2 text-gray-700">
+    <li><strong>Be Specific:</strong> Include product, tier, lifecycle stage, or target metric</li>
+    <li><strong>Ask for Critique:</strong> "What's working / what's missing?"</li>
+    <li><strong>Use Files:</strong> Upload docs, data, or creative for deeper support</li>
+    <li><strong>Lean on My Logic:</strong> I'll explain governance, trade-offs, and prioritization frameworks</li>
+  </ol>
+</div>
+    `
+  } : index === 8 ? undefined : index === 9 ? undefined : undefined,
 }));
 
 // Convert Infrastructure tools from products.json
 const infrastructureTools: Tool[] = productsData.infrastructure.products.map((product, index) => ({
-  id: `infrastructure-${index + 1}`,
+  id: `infra-${toSlug(product.title)}`,
   name: product.title,
   description: product.description,
   icon: product.icon || (['🗂️', '🔄', '🔐', '🌐'][index] || '⚙️'),
@@ -1200,27 +1747,11 @@ const infrastructureTools: Tool[] = productsData.infrastructure.products.map((pr
 }));
 
 // Convert Production Apps from products.json
-const productionApps: Tool[] = productsData.production.products.map((product, index) => ({
-  id: `production-${index + 1}`,
-  name: product.title,
-  description: product.description,
-  icon: product.icon || (['🎯', '📧', '📈', '📝'][index] || '🚀'),
-  category: 'Production Apps' as const,
-  status: 'Active' as const,
-  techStack: product.tech.split(', '),
-  links: {
-    primary: product.link,
-  },
-  metadata: {
-    lastUpdated: '2025-06-01',
-    team: 'Product Engineering',
-    version: '3.0.0',
-  },
-}));
+const productionApps: Tool[] = [];
 
 // Convert AIDA-Supported tools from products.json
 const aidaTools: Tool[] = productsData.aida.products.map((product, index) => ({
-  id: `aida-${index + 1}`,
+  id: `aida-${toSlug(product.title)}`,
   name: product.title,
   description: product.description,
   icon: product.icon || (['⚖️', '📊', '🎓', '🔧'][index] || '🤖'),
@@ -1244,7 +1775,7 @@ export const mockTools: Tool[] = [
   ...productionApps,
   ...aidaTools,
   {
-    id: 'educational-1',
+    id: 'marketing-ai-training-hub',
     name: 'Marketing AI Training Hub',
     description: 'Interactive learning platform for marketing teams to understand and leverage AI tools effectively.',
     icon: '🎓',
@@ -1267,5 +1798,5 @@ export const mockUser: User = {
   id: 'user-1',
   name: 'Andy McCutcheon',
   email: 'andy.mccutcheon@squareup.com',
-  favorites: ['prototype-1', 'prototype-2', 'educational-1'], // Favorited tool IDs: SallyGPT, Picasso, and Training Hub
+  favorites: ['sallygpt', 'picasso', 'marketing-ai-training-hub'], // Favorited tool IDs: SallyGPT, Picasso, and Training Hub
 }; 

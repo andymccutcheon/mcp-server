@@ -1,11 +1,11 @@
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { mockArticles } from '../../data/articles';
-import { ArticleCategory } from '../../types';
+import articlesData from '../../data/content/articles.json';
 
 export default function ArticlesPage() {
   const navigate = useNavigate();
-  const [selectedCategory, setSelectedCategory] = useState<ArticleCategory | 'All'>('All');
+  const { pageHeader, categories, articles } = articlesData;
+  const [selectedCategory, setSelectedCategory] = useState<string>('All');
   const [searchQuery, setSearchQuery] = useState('');
 
   const formatDate = (dateString: string) => {
@@ -17,14 +17,8 @@ export default function ArticlesPage() {
     });
   };
 
-  // Get unique categories from articles
-  const categories: (ArticleCategory | 'All')[] = [
-    'All',
-    ...Array.from(new Set(mockArticles.map(article => article.category)))
-  ];
-
   // Filter articles based on category and search
-  const filteredArticles = mockArticles.filter(article => {
+  const filteredArticles = articles.filter(article => {
     const matchesCategory = selectedCategory === 'All' || article.category === selectedCategory;
     const matchesSearch = searchQuery === '' || 
       article.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
@@ -34,18 +28,17 @@ export default function ArticlesPage() {
     return matchesCategory && matchesSearch;
   });
 
-  const handleArticleClick = (articleId: string) => {
-    navigate(`/article/${articleId}`);
+  const handleArticleClick = (articleSlug: string) => {
+    navigate(`/article/${articleSlug}`);
   };
 
   return (
     <div className="space-y-6">
       {/* Header */}
       <div className="bg-white border border-gray-200 rounded-lg p-4 sm:p-6 lg:p-8">
-        <h1 className="text-2xl sm:text-3xl font-bold text-gray-900 mb-3 sm:mb-4">All Articles</h1>
-        <p className="text-base sm:text-lg text-gray-600 max-w-3xl leading-relaxed">
-          Explore our comprehensive collection of articles covering AI strategy, best practices, 
-          tool insights, and the latest in marketing innovation.
+        <h1 className="text-2xl sm:text-3xl font-bold text-gray-900 mb-3 sm:mb-4">{pageHeader.title}</h1>
+        <p className="text-base sm:text-lg text-gray-900 max-w-3xl leading-relaxed">
+          {pageHeader.description}
         </p>
       </div>
 
@@ -88,8 +81,8 @@ export default function ArticlesPage() {
 
         {/* Results Count */}
         <div className="mt-4 pt-4 border-t border-gray-200">
-          <p className="text-sm text-gray-600">
-            Showing {filteredArticles.length} of {mockArticles.length} articles
+          <p className="text-sm text-gray-900">
+            Showing {filteredArticles.length} of {articles.length} articles
             {selectedCategory !== 'All' && (
               <span> in <strong>{selectedCategory}</strong></span>
             )}
@@ -104,8 +97,8 @@ export default function ArticlesPage() {
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
         {filteredArticles.map((article) => (
           <div
-            key={article.id}
-            onClick={() => handleArticleClick(article.id)}
+            key={article.slug}
+            onClick={() => handleArticleClick(article.slug)}
             className="bg-white border border-gray-200 rounded-lg overflow-hidden hover:shadow-lg transition-shadow cursor-pointer group"
           >
             {/* Article Image */}
@@ -130,47 +123,27 @@ export default function ArticlesPage() {
 
             {/* Content */}
             <div className="p-6">
+
+              {/* Meta */}
+              <div className="flex items-center justify-between text-sm text-gray-500">
+                <div className="flex items-center gap-2">
+                  <span>{article.author.contributors.join(", ")}</span>
+                </div>
+                <div className="flex items-flex-end gap-2">
+                  <span>{formatDate(article.publishedAt)}</span>
+                </div>
+              </div>
               {/* Title */}
-              <h3 className="text-lg font-semibold text-gray-900 mb-3 group-hover:text-blue-600 transition-colors line-clamp-2">
+              <h3 className="text-lg mt-3 font-semibold text-gray-900 mb-3 group-hover:text-blue-600 transition-colors line-clamp-2">
                 {article.title}
               </h3>
               
               {/* Excerpt */}
-              <p className="text-gray-600 text-sm mb-4 line-clamp-3">
+              <p className="text-gray-900 text-sm mb-2 line-clamp-3">
                 {article.excerpt}
               </p>
               
-              {/* Tags */}
-              {article.tags && article.tags.length > 0 && (
-                <div className="flex flex-wrap gap-1 mb-4">
-                  {article.tags.slice(0, 3).map((tag) => (
-                    <span 
-                      key={tag}
-                      className="bg-gray-100 text-gray-600 px-2 py-1 rounded text-xs"
-                    >
-                      {tag}
-                    </span>
-                  ))}
-                  {article.tags.length > 3 && (
-                    <span className="text-gray-400 text-xs px-2 py-1">
-                      +{article.tags.length - 3} more
-                    </span>
-                  )}
-                </div>
-              )}
               
-              {/* Meta */}
-              <div className="flex items-center justify-between text-sm text-gray-500">
-                <div className="flex items-center gap-2">
-                  <span>{article.author.avatar}</span>
-                  <span>{article.author.name}</span>
-                </div>
-                <div className="flex items-center gap-2">
-                  <span>{formatDate(article.publishedAt)}</span>
-                  <span>•</span>
-                  <span>{article.readTime} min read</span>
-                </div>
-              </div>
             </div>
           </div>
         ))}
@@ -181,7 +154,7 @@ export default function ArticlesPage() {
         <div className="bg-white border border-gray-200 rounded-lg p-12 text-center">
           <div className="text-6xl mb-4">📝</div>
           <h3 className="text-xl font-semibold text-gray-900 mb-2">No articles found</h3>
-          <p className="text-gray-600 mb-6">
+          <p className="text-gray-900 mb-6">
             {searchQuery
               ? `No articles match your search for "${searchQuery}"`
               : `No articles found in the ${selectedCategory} category`}

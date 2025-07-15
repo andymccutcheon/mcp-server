@@ -22,7 +22,14 @@ export default function Header({
   const handleSearchChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const query = e.target.value;
     setSearchQuery(query);
-    onSearch(query);
+  };
+
+  const handleSearch = () => {
+    console.log('Search executed with query:', searchQuery);
+    // Only trigger search if there's an actual query
+    if (searchQuery.trim()) {
+      onSearch(searchQuery);
+    }
   };
 
   const handleSubmitRequestClick = () => {
@@ -33,8 +40,20 @@ export default function Header({
     navigate('/');
   };
 
+  const handleFavoritesClick = () => {
+    navigate('/favorites');
+    onFavoritesToggle(); // Keep the existing toggle functionality
+  };
+
   return (
-    <header className="bg-square-white sticky top-0 z-10">
+    <header className="bg-square-white sticky top-0 z-50">
+      {/* Site Description - Gradient bar matching stats bar */}
+      <div className="bg-gradient-to-r from-gray-800 via-gray-900 to-black text-white text-center px-4 sm:px-6 lg:px-8 py-1">
+        <p className="text-sm max-w-4xl mx-auto leading-relaxed">
+          Your central destination for AI-powered marketing tools, resources, and insights.
+        </p>
+      </div>
+
       {/* Desktop Layout */}
       <div className="hidden md:grid grid-cols-[auto_1fr_auto_auto] items-center gap-lg px-lg py-lg">
         {/* Left: Menu toggle and title */}
@@ -54,7 +73,7 @@ export default function Header({
             className="text-xl font-semibold text-text-dark hover:text-blue-600 transition-colors duration-200 cursor-pointer"
             aria-label="Go to home page"
           >
-            Marketing AI Hub (go/marketingaihub)
+            go/marketingaihub
           </button>
         </div>
 
@@ -64,6 +83,7 @@ export default function Header({
             placeholder="Search tools, resources, and documentation..."
             value={searchQuery}
             onChange={handleSearchChange}
+            onSearchButtonClick={handleSearch}
             aria-label="Search tools and resources"
           />
         </div>
@@ -73,7 +93,7 @@ export default function Header({
           <Button
             variant="primary"
             onClick={handleSubmitRequestClick}
-            className="flex items-center gap-sm text-xs"
+            className="bg-gradient-to-r from-gray-800 via-gray-900 to-black text-white border-0 hover:from-gray-700 hover:via-gray-800 hover:to-gray-900 flex items-center gap-sm text-xs"
             aria-label="Submit AI request"
           >
             <span className="text-sm">✉️</span>
@@ -85,15 +105,15 @@ export default function Header({
         <div className="flex items-center gap-sm">
           <Button
             variant={showFavoritesOnly ? 'primary' : 'secondary'}
-            onClick={onFavoritesToggle}
+            onClick={handleFavoritesClick}
             className="flex items-center gap-sm text-xs"
-            aria-label={showFavoritesOnly ? 'Show all tools' : 'Show favorites only'}
+            aria-label="Go to favorites page"
           >
             <span className="text-sm">
               {showFavoritesOnly ? '★' : '☆'}
             </span>
             <span className="hidden sm:inline">
-              {showFavoritesOnly ? 'Favorites' : 'My favorites'}
+              My favorites
             </span>
           </Button>
         </div>
@@ -120,15 +140,15 @@ export default function Header({
               className="text-lg font-semibold text-text-dark hover:text-blue-600 transition-colors duration-200 cursor-pointer truncate"
               aria-label="Go to home page"
             >
-              Marketing AI Hub
+              go/marketingaihub
             </button>
           </div>
 
           <Button
             variant={showFavoritesOnly ? 'primary' : 'secondary'}
-            onClick={onFavoritesToggle}
+            onClick={handleFavoritesClick}
             className="flex items-center gap-1 text-xs px-3 py-2"
-            aria-label={showFavoritesOnly ? 'Show all tools' : 'Show favorites only'}
+            aria-label="Go to favorites page"
           >
             <span className="text-sm">
               {showFavoritesOnly ? '★' : '☆'}
@@ -143,6 +163,7 @@ export default function Header({
               placeholder="Search tools..."
               value={searchQuery}
               onChange={handleSearchChange}
+              onSearchButtonClick={handleSearch}
               aria-label="Search tools and resources"
             />
           </div>
@@ -150,7 +171,7 @@ export default function Header({
           <Button
             variant="primary"
             onClick={handleSubmitRequestClick}
-            className="flex items-center gap-1 text-xs px-3 py-2 whitespace-nowrap"
+            className="bg-gradient-to-r from-gray-800 via-gray-900 to-black text-white border-0 hover:from-gray-700 hover:via-gray-800 hover:to-gray-900 flex items-center gap-1 text-xs px-3 py-2 whitespace-nowrap"
             aria-label="Submit AI request"
           >
             <span className="text-sm">✉️</span>

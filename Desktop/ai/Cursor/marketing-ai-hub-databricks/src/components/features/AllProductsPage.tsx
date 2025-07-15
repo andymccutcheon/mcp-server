@@ -7,6 +7,8 @@ interface AllProductsPageProps {
   onFavoriteToggle: (toolId: string) => void;
   selectedCategory?: ToolCategory;
   onClearFilter?: () => void;
+  searchQuery?: string;
+  onClearSearch?: () => void;
 }
 
 export default function AllProductsPage({
@@ -14,7 +16,9 @@ export default function AllProductsPage({
   favorites,
   onFavoriteToggle,
   selectedCategory,
-  onClearFilter
+  onClearFilter,
+  searchQuery = '',
+  onClearSearch
 }: AllProductsPageProps) {
   const categories = [
     'Live Prototypes',
@@ -23,12 +27,23 @@ export default function AllProductsPage({
     'AIDA-Supported Apps'
   ] as const;
 
-  // Filter tools based on selected category
-  const filteredTools = selectedCategory 
-    ? tools.filter(tool => tool.category === selectedCategory)
-    : tools;
+  // Filter tools based on selected category and search query
+  const filteredTools = tools.filter(tool => {
+    // Category filter
+    const matchesCategory = !selectedCategory || tool.category === selectedCategory;
+    
+    // Search filter
+    const matchesSearch = !searchQuery || 
+      tool.name.toLowerCase().includes(searchQuery.toLowerCase()) || 
+      tool.description.toLowerCase().includes(searchQuery.toLowerCase());
+    
+    return matchesCategory && matchesSearch;
+  });
 
   const getPageTitle = () => {
+    if (searchQuery) {
+      return `Search: "${searchQuery}"`;
+    }
     if (selectedCategory) {
       return selectedCategory;
     }
@@ -36,14 +51,17 @@ export default function AllProductsPage({
   };
 
   const getPageDescription = () => {
+    if (searchQuery) {
+      return `Showing search results for "${searchQuery}"`;
+    }
     if (selectedCategory) {
       return getCategoryDescription(selectedCategory);
     }
     return "Discover our comprehensive suite of AI-powered marketing tools and solutions across all development stages.";
   };
 
-  // If a specific category is selected, show only that category
-  if (selectedCategory) {
+  // If search query exists or specific category is selected, show filtered results
+  if (searchQuery || selectedCategory) {
     return (
       <div className="space-y-8">
         {/* Page header with filter info */}
@@ -52,23 +70,36 @@ export default function AllProductsPage({
             <h1 className="text-3xl font-semibold text-gray-900">
               {getPageTitle()}
             </h1>
-            {onClearFilter && (
-              <button
-                onClick={onClearFilter}
-                className="px-4 py-2 text-sm text-blue-600 hover:text-blue-700 hover:bg-blue-50 rounded-lg transition-colors duration-200 flex items-center gap-2"
-              >
-                <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
-                </svg>
-                Clear Filter
-              </button>
-            )}
+            <div className="flex space-x-2">
+              {searchQuery && onClearSearch && (
+                <button
+                  onClick={onClearSearch}
+                  className="px-4 py-2 text-sm text-blue-600 hover:text-blue-700 hover:bg-blue-50 rounded-lg transition-colors duration-200 flex items-center gap-2"
+                >
+                  <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
+                  </svg>
+                  Clear Search
+                </button>
+              )}
+              {selectedCategory && onClearFilter && (
+                <button
+                  onClick={onClearFilter}
+                  className="px-4 py-2 text-sm text-blue-600 hover:text-blue-700 hover:bg-blue-50 rounded-lg transition-colors duration-200 flex items-center gap-2"
+                >
+                  <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
+                  </svg>
+                  Clear Filter
+                </button>
+              )}
+            </div>
           </div>
           <p className="text-lg text-gray-600 leading-relaxed">
             {getPageDescription()}
           </p>
           <div className="mt-4 text-sm text-gray-500">
-            Showing {filteredTools.length} {filteredTools.length === 1 ? 'tool' : 'tools'} in this category
+            Showing {filteredTools.length} {filteredTools.length === 1 ? 'tool' : 'tools'}
           </div>
         </div>
 

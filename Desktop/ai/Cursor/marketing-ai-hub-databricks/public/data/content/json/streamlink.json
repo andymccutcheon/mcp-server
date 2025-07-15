@@ -1,0 +1,170 @@
+{
+  "title": "What is Streamlink?",
+  "sections": [
+    {
+      "section_title": "Document Metadata",
+      "content": {
+        "metadata": [
+          {
+            "label": "Author",
+            "value": "Patrick Tangphao"
+          },
+          {
+            "label": "Last Updated",
+            "value": "Apr 13, 2025"
+          },
+          {
+            "label": "Reference Link",
+            "value": "go/streamlinkfaq"
+          }
+        ]
+      }
+    },
+    {
+      "section_title": "Overview",
+      "content": {
+        "description": "Streamlink is Square Marketing's internal AI assistant platform—a system of reusable components, governed assistants, and intelligent routing that enables AI-powered execution across teams.",
+        "benefits": {
+          "title": "Streamlink helps marketers:",
+          "items": [
+            "Leverage specialized assistants with Square Marketing specific expertise",
+            "Access the right Marketing assistant for any task, even if they don't know where to start"
+          ]
+        },
+        "summary": "The platform is purpose-built for Square's marketing-specific needs."
+      }
+    },
+    {
+      "section_title": "Why Streamlink Exists",
+      "content": {
+        "needs_addressed": [
+          "Making AI assistants usable by all teams, not just technical or AI-literate users",
+          "Providing structure and guidance in a prompt-driven environment",
+          "Avoiding fragmentation by centralizing assistant access and reducing dependence on third-party tooling"
+        ],
+        "role": "Streamlink acts as connective infrastructure—it translates our investments in our AI power users into tangible tools that can empower the entire Square Marketing organization."
+      }
+    },
+    {
+      "section_title": "Core Capabilities",
+      "content": {
+        "subsections": [
+          {
+            "title": "Assistant Access",
+            "details": [
+              "Purpose-built assistants for marketing use cases: lifecycle, SEO, brand voice, messaging, and more",
+              "Created and maintained by internal teams to reflect Square-specific knowledge"
+            ],
+            "current_assistants": [
+              {
+                "name": "SELMA",
+                "description": "Lifecycle Assistant",
+                "link": "👋 Meet Selma: Your Square Lifecycle Marketing Co-Pilot"
+              },
+              {
+                "name": "MIA",
+                "description": "Marketo Intelligent Assistant",
+                "link": "👋 Meet"
+              },
+              {
+                "name": "Rufus",
+                "description": "Block Feedback Assistant",
+                "link": "👋 Meet Rufus: Your Block Feedback Assistant"
+              }
+            ]
+          },
+          {
+            "title": "Jaffe: Intelligent Routing",
+            "details": [
+              "Users can begin with a general prompt",
+              "Jaffe classifies the request and forwards it to the most relevant assistant",
+              "This lowers the barrier to adoption and removes the need to understand assistant taxonomy"
+            ]
+          },
+          {
+            "title": "Governance and Transparency",
+            "details": [
+              "Each assistant includes metadata: name, description, tags, author, documentation",
+              "The registry is maintained in a centralized sheet and dynamically loaded into the platform",
+              "Governance ensures quality, discoverability, and accountability"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "section_title": "Platform Design Principles",
+      "content": {
+        "introduction": "Streamlink is structured as an internal platform with clear principles:",
+        "principles": [
+          "Composable assistants—built on consistent metadata, documentation, and routing logic",
+          "Governance at scale—lifecycle management and clear ownership per assistant",
+          "Interface-agnostic—designed to support future integrations (Slack, Docs, etc.)",
+          "Extensible—new assistants can be added easily; routing logic can evolve as needs grow"
+        ]
+      }
+    },
+    {
+      "section_title": "Why Streamlink Now: Strategic Imperatives",
+      "content": {
+        "imperatives": [
+          {
+            "title": "Centralized Access to Custom Assistants",
+            "description": "Custom GPTs are powerful, but when created in isolation, they lead to duplication, inconsistent quality, and discoverability issues. Streamlink provides a single, governed entry point to all assistants relevant to Square Marketing—enabling teams to build on existing work rather than starting from scratch."
+          },
+          {
+            "title": "Quality Through Governance and Talent",
+            "description": "We're taking our highest-leverage individuals from the AI Champions program and enabling them to build high-quality assistants enriched with curated documentation and best practices. This ensures that teams are working with our most reliable and relevant internal knowledge—packaged into assistants."
+          },
+          {
+            "title": "Reducing AI Skill Inequity Across Teams",
+            "description": "Generative AI is only as valuable as the prompt behind it. Streamlink helps level the playing field by turning advanced prompt techniques into reusable, team-wide tools. The result: more consistent outcomes, regardless of individual prompting skill."
+          },
+          {
+            "title": "Cost-Efficient AI Enablement",
+            "description": "Most teams don't need the full feature set of ChatGPT Enterprise. Streamlink delivers targeted, domain-specific value to Marketing users—without the overhead—while providing even more relevant functionality via assistant routing and governance."
+          }
+        ]
+      }
+    },
+    {
+      "section_title": "Jaffe: Intent-Based Assistant Routing",
+      "content": {
+        "description": "Jaffe eliminates the need to understand which assistant to use. Users simply describe what they need, and Jaffe handles routing to the best-fit assistant based on intent. This is a significant unlock for scalability and nontechnical adoption."
+      }
+    },
+    {
+      "section_title": "Strategic Value",
+      "content": {
+        "points": [
+          "Reduces reliance on external tools while preserving flexibility",
+          "Centralizes assistant creation, versioning, and documentation",
+          "Enables nontechnical teams to access and benefit from generative AI",
+          "Supports experimentation with appropriate governance in place"
+        ]
+      }
+    },
+    {
+      "section_title": "Summary",
+      "content": {
+        "overview": "Streamlink is not just a workspace—it is foundational infrastructure for how Square Marketing scales its use of AI. It allows teams to work faster, with more clarity, and with confidence in the assistants they use. Streamlink represents a shift from one-off AI tooling to durable, scalable internal capability.",
+        "future": "As we continue rolling out Streamlink across Marketing, this platform will play a critical role in how our teams execute faster, learn faster, and scale AI fluency. We're excited to partner with each function to ensure the assistants reflect their needs and unlock their highest leverage"
+      }
+    },
+    {
+      "section_title": "Contact Information",
+      "content": {
+        "metadata": [
+          {
+            "label": "Live Link",
+            "value": "go/streamlink"
+          },
+          {
+            "label": "Contact",
+            "value": "ptangphao@squareup.com"
+          }
+        ]
+      }
+    }
+  ]
+}

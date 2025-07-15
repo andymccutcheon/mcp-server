@@ -1,4 +1,13 @@
+import React, { useState } from 'react';
+
 export default function AIRequestsIntakePage() {
+  const [isLoading, setIsLoading] = useState(true);
+  
+  // Handle iframe load event
+  const handleIframeLoad = () => {
+    setIsLoading(false);
+  };
+
   return (
     <div className="max-w-4xl mx-auto">
       {/* Page Header */}
@@ -9,67 +18,31 @@ export default function AIRequestsIntakePage() {
         </p>
       </div>
 
-      {/* Request Form */}
-      <div className="bg-white p-8 rounded-lg border border-gray-200">
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
-          <div>
-            <label className="block text-sm font-medium text-gray-900 mb-2">Request Type</label>
-            <select className="w-full p-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent">
-              <option>New Tool Request</option>
-              <option>Feature Enhancement</option>
-              <option>Bug Report</option>
-              <option>Integration Request</option>
-              <option>Performance Issue</option>
-              <option>Feedback</option>
-            </select>
+      {/* Embedded Google Form */}
+      <div className="bg-white border border-gray-200 rounded-lg p-0 md:p-0 overflow-hidden">
+        {isLoading && (
+          <div className="flex flex-col items-center justify-center py-10">
+            <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-blue-500 mb-4"></div>
+            <p className="text-gray-600">Loading form...</p>
           </div>
-          
-          <div>
-            <label className="block text-sm font-medium text-gray-900 mb-2">Priority Level</label>
-            <select className="w-full p-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent">
-              <option>Low</option>
-              <option>Medium</option>
-              <option>High</option>
-              <option>Critical</option>
-            </select>
-          </div>
-        </div>
-
-        <div className="mb-6">
-          <label className="block text-sm font-medium text-gray-900 mb-2">Request Title</label>
-          <input 
-            type="text" 
-            placeholder="Brief description of your request"
-            className="w-full p-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
-          />
-        </div>
-
-        <div className="mb-6">
-          <label className="block text-sm font-medium text-gray-900 mb-2">Detailed Description</label>
-          <textarea 
-            rows={5}
-            placeholder="Provide detailed information about your request, including use cases, expected outcomes, and any specific requirements..."
-            className="w-full p-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent resize-none"
-          ></textarea>
-        </div>
-
-        <div className="mb-8">
-          <label className="block text-sm font-medium text-gray-900 mb-2">Business Impact</label>
-          <textarea 
-            rows={3}
-            placeholder="Describe how this request would impact your work or team productivity..."
-            className="w-full p-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent resize-none"
-          ></textarea>
-        </div>
-
-        <div className="flex items-center gap-4">
-          <button className="bg-blue-600 text-white px-6 py-3 rounded-lg hover:bg-blue-700 transition-colors font-medium">
-            Submit Request
-          </button>
-          <button className="text-gray-600 hover:text-gray-900 font-medium">
-            Save as Draft
-          </button>
-        </div>
+        )}
+        
+        {/* Using the exact iframe HTML provided, with proper TypeScript typing */}
+        <iframe 
+          src="https://docs.google.com/forms/d/e/1FAIpQLSdbaTquwrfA2G9JBy8PNZBNmilPpBPbXBFRbLcS5C-wh-dItQ/viewform?embedded=true" 
+          style={{ 
+            display: isLoading ? 'none' : 'block',
+            maxWidth: '100%',
+            margin: 0,
+            border: 'none',
+            width: '900px',
+            height: '1121px'
+          }}
+          onLoad={handleIframeLoad}
+          title="Marketing AI Hub Request Form"
+        >
+          Loading…
+        </iframe>
       </div>
     </div>
   );

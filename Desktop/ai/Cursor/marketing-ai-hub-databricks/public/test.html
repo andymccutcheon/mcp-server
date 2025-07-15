@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Markdown Test</title>
+</head>
+<body>
+  <h1>Testing Markdown Access</h1>
+  <div id="content">Loading...</div>
+
+  <script>
+    async function loadMarkdown() {
+      try {
+        const response = await fetch('/documentation/picasso.md');
+        if (!response.ok) {
+          throw new Error(`Failed to fetch: ${response.status} ${response.statusText}`);
+        }
+        const text = await response.text();
+        document.getElementById('content').textContent = text.substring(0, 500) + '...';
+        console.log('Successfully loaded markdown');
+      } catch (error) {
+        console.error('Error loading markdown:', error);
+        document.getElementById('content').textContent = 'Error loading markdown: ' + error.message;
+      }
+    }
+    
+    loadMarkdown();
+  </script>
+</body>
+</html> 

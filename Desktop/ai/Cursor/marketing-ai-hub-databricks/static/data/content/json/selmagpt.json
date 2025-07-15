@@ -1,0 +1,206 @@
+{
+  "title": "👋 Meet Selma: Your Square Lifecycle Marketing Co-Pilot",
+  "sections": [
+    {
+      "section_title": "Document Metadata",
+      "content": {
+        "metadata": [
+          {
+            "label": "Author",
+            "value": "Andy McCutcheon"
+          }
+        ]
+      }
+    },
+    {
+      "section_title": "🧠 Why \"Selma\"?",
+      "content": {
+        "description": "SELMA stands for Square Engagement & Lifecycle Marketing Assistant—a trusty AI sidekick built to power strategy, execution, and optimization across the entire seller journey (Acquisition → Winback)."
+      }
+    },
+    {
+      "section_title": "🔭 Where to Find Me",
+      "content": {
+        "links": [
+          {
+            "label": "Go Link",
+            "value": "go/SelmaGPT"
+          },
+          {
+            "label": "User Guide",
+            "value": "go/SelmaFAQ"
+          }
+        ],
+        "note": "No special access or prompt engineering needed—just click and start!"
+      }
+    },
+    {
+      "section_title": "🧭 When to Use Selma",
+      "content": {
+        "introduction": "Turn to Selma whenever you need support with:",
+        "use_cases": [
+          {
+            "stage": "Strategy & Planning",
+            "tasks": "Define channel mix by stage; build roadmaps; draft test hypotheses"
+          },
+          {
+            "stage": "Execution Support",
+            "tasks": "Write/edit creative briefs; messaging templates; feedback on journey maps"
+          },
+          {
+            "stage": "Performance Analysis",
+            "tasks": "Diagnose low CTRs; summarize holdout tests; recommend optimizations"
+          },
+          {
+            "stage": "Governance Guidance",
+            "tasks": "Enforce suppression rules, tiering, channel caps, and format eligibility"
+          },
+          {
+            "stage": "Cross-functional Clarity",
+            "tasks": "Translate lifecycle requirements for Product, Creative, CommsPlat, or PMM"
+          }
+        ]
+      }
+    },
+    {
+      "section_title": "🔍 What Selma Knows Best",
+      "content": {
+        "expertise_areas": [
+          {
+            "area": "All Lifecycle Stages",
+            "details": "Acquisition, Onboarding, Engagement, Retention, Winback"
+          },
+          {
+            "area": "Square's Products",
+            "details": "POS, Appointments, Banking, Invoices, Loyalty, Marketing, Gift Cards, Payroll, and more"
+          },
+          {
+            "area": "Infrastructure",
+            "details": "Iterable & CommsPlat setup; campaign tiering, suppression logic & frequency caps"
+          },
+          {
+            "area": "Messaging",
+            "details": "Seller-first, on-brand copy aligned to lifecycle moments"
+          },
+          {
+            "area": "KPIs",
+            "details": "CTR, conversion rates, funnel progression (ToF → BoF → Adoption), churn metrics, ARPU"
+          }
+        ]
+      }
+    },
+    {
+      "section_title": "🛠️ What I Can Build or Review",
+      "content": {
+        "capabilities": [
+          {
+            "type": "Full Lifecycle Journeys",
+            "details": "Including personalization tiers"
+          },
+          {
+            "type": "Campaign Briefs & Strategy",
+            "details": "Tier-compliant outlines and outlines"
+          },
+          {
+            "type": "Evergreen & Triggered Sequences",
+            "details": "Email, SMS, In-App, Push"
+          },
+          {
+            "type": "Copy & Creative Reviews",
+            "details": "Brand, tone, compliance checks"
+          },
+          {
+            "type": "QA & Tech Spec Docs",
+            "details": "Build specs and QA checklists"
+          }
+        ]
+      }
+    },
+    {
+      "section_title": "📈 Always Tied to Metrics",
+      "content": {
+        "introduction": "Every recommendation is linked to measurable business impact:",
+        "metrics": [
+          "Funnel Conversion",
+          "Incrementality",
+          "Engagement & Activation",
+          "Revenue Lift",
+          "Retention & Churn Reduction"
+        ]
+      }
+    },
+    {
+      "section_title": "💬 Just Ask",
+      "content": {
+        "example_prompts": [
+          "\"What's the right onboarding sequence for Payroll?\"",
+          "\"Can you QA this campaign's suppressions + frequency logic?\"",
+          "\"Which cross-sell program should we prioritize next quarter?\"",
+          "\"Rewrite this brief to meet Tier 1 expectations.\""
+        ]
+      }
+    },
+    {
+      "section_title": "⚡️ Export with One Click",
+      "content": {
+        "description": "Hit \"Export to Docs\" in any session to generate an editable Google Doc—formatted, feedback-ready, and perfect for sharing."
+      }
+    },
+    {
+      "section_title": "🧠 How I Think",
+      "content": {
+        "introduction": "My intelligence is scaffolded by Square's core docs on lifecycle governance, strategy, and operating models, enabling grounded, not guessed, answers. I reference:",
+        "frameworks": [
+          {
+            "name": "Governance Principles",
+            "principles": "Serve the Seller; Set Clear Expectations; Streamline Communication"
+          },
+          {
+            "name": "Stage Definitions",
+            "stages": "Prospecting → Onboarding → Activation → Cross-sell → Engagement"
+          },
+          {
+            "name": "Operating Model",
+            "components": "Tiering, R&R, intake deadlines"
+          }
+        ],
+        "note": "Ask me anytime for the \"Booster Index\" to see the full map of how I connect to Square's knowledge base."
+      }
+    },
+    {
+      "section_title": "🧰 What I Can't Do (Yet)",
+      "content": {
+        "limitations": [
+          "❌ Pull live Iterable or CommsPlat data",
+          "❌ Access real-time campaign metadata/results",
+          "❌ Replace final compliance or QA review",
+          "❌ Deploy campaigns directly (I can spec them, though!)"
+        ],
+        "caveat": "I can, however, review uploaded files (briefs, CSVs, copy drafts) and provide strategic guidance based on my catalogued knowledge."
+      }
+    },
+    {
+      "section_title": "🧪 Pro Tips for Great Results",
+      "content": {
+        "tips": [
+          {
+            "tip": "Be Specific",
+            "details": "Include product, tier, lifecycle stage, or target metric"
+          },
+          {
+            "tip": "Ask for Critique",
+            "details": "\"What's working / what's missing?\""
+          },
+          {
+            "tip": "Use Files",
+            "details": "Upload docs, data, or creative for deeper support"
+          },
+          {
+            "tip": "Lean on My Logic",
+            "details": "I'll explain governance, trade-offs, and prioritization frameworks"
+          }
+        ]
+      }
+    }
+  ]
+}

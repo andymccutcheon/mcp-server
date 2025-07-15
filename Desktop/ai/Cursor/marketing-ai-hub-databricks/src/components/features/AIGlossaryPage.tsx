@@ -320,22 +320,6 @@ export default function AIGlossaryPage() {
           ))
         )}
       </div>
-
-      {/* Footer Info */}
-      <div className="mt-12 p-6 bg-blue-50 rounded-lg">
-        <h3 className="text-lg font-semibold text-gray-900 mb-2">Need More Information?</h3>
-        <p className="text-gray-700 mb-4">
-          This glossary is continuously updated with new AI and marketing technology terms. If you don't find a term you're looking for, or if you'd like to suggest additions, please reach out to our team.
-        </p>
-        <div className="flex flex-col sm:flex-row gap-3">
-          <button className="bg-blue-600 text-white px-4 py-2 rounded-md hover:bg-blue-700 transition-colors">
-            Suggest a Term
-          </button>
-          <button className="bg-white text-blue-600 border border-blue-600 px-4 py-2 rounded-md hover:bg-blue-50 transition-colors">
-            Request Training
-          </button>
-        </div>
-      </div>
     </div>
   );
 } 

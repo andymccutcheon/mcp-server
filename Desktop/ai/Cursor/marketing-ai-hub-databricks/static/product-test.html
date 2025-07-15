@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Product Documentation Test</title>
+  <style>
+    body { 
+      font-family: Arial, sans-serif; 
+      max-width: 800px; 
+      margin: 0 auto; 
+      padding: 20px; 
+    }
+    h1, h2, h3 { margin-top: 1.5em; }
+    .result { margin-top: 20px; border: 1px solid #ccc; padding: 20px; }
+    .debug { font-family: monospace; font-size: 12px; color: #666; }
+    .error { color: #cc0000; }
+    select, button { padding: 8px; margin: 5px; }
+    .controls { margin-bottom: 20px; }
+    .loading { color: #666; font-style: italic; }
+  </style>
+</head>
+<body>
+  <h1>Product Documentation Test Page</h1>
+  
+  <div class="controls">
+    <select id="productSelect">
+      <option value="selmagpt">SelmaGPT</option>
+      <option value="picasso">Picasso</option>
+      <option value="metapod">Metapod</option>
+      <option value="messagecraft">MessageCraft</option>
+      <option value="lfc-templates">LFC Templates</option>
+      <option value="streamlink">Streamlink</option>
+      <option value="audience-pond">AudiencePond</option>
+    </select>
+    <button id="loadBtn">Load Documentation</button>
+  </div>
+  
+  <div class="result">
+    <div id="contentArea">
+      <p class="loading">Select a product and click "Load Documentation"</p>
+    </div>
+  </div>
+  
+  <div class="debug-section">
+    <h3>Debug Info</h3>
+    <pre id="debugInfo" class="debug">No debug info available yet.</pre>
+  </div>
+
+  <script>
+    // Map slugs to RTF filenames
+    const rtfFileMap = {
+      'selmagpt': '👋 Meet Selma_ Your Square Lifecycle Marketing Co-Pilot.rtf',
+      'picasso': 'picasso.md',
+      'metapod': 'Metapod — One-Click Prompt Perfection (go_metapodfaq).rtf',
+      'messagecraft': 'MessageCraft AI (go_messagecraftfaq).rtf',
+      'lfc-templates': 'LFC Templates_ User Guide (go_lfctemplatesfaq).rtf',
+      'streamlink': 'Streamlink FAQ - go_streamlinkfaq.rtf',
+      'audience-pond': '📘 AudiencePrompt User Guide (go_audiencepondFAQ).rtf'
+    };
+    
+    // Simple RTF to HTML converter
+    function convertRtfToHtml(rtfText) {
+      if (!rtfText) return '';
+      
+      // Remove RTF headers and control sequences
+      let html = rtfText
+        .replace(/^[\s\S]*\\rtf1[\s\S]*?\\viewkind4/, '') // Remove RTF header
+        .replace(/\{\\[\w\*]+\s?[^{}]*\}/g, '') // Remove control groups
+        .replace(/\\pard/g, '\n') // Convert paragraph markers to newlines
+        .replace(/\\par\s?/g, '\n\n') // Convert paragraph endings to double newlines
+        .replace(/\\tab\s?/g, '    ') // Convert tabs to spaces
+        .replace(/\\line\s?/g, '\n') // Convert line breaks
+        .replace(/\\bullet\s?/g, '• ') // Convert bullets
+        .replace(/\\[a-z0-9]+/g, '') // Remove control words
+        .replace(/\\\\/g, '\\') // Convert escaped backslashes
+        .replace(/\\'[0-9a-f]{2}/g, '') // Remove hex characters
+        .replace(/\\~|\\-|\\_|\\:|\\;|\\,|\\\}|\\\{/g, '') // Remove special chars
+        .replace(/\n\s*\n/g, '\n\n') // Normalize line breaks
+        .replace(/^\s+|\s+$/g, ''); // Trim whitespace
+      
+      // Convert newlines to paragraphs
+      html = html.split(/\n\s*\n/).map(p => `<p>${p.trim()}</p>`).join('');
+      
+      // Handle basic formatting
+      html = html.replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>'); // Bold
+      html = html.replace(/\*(.*?)\*/g, '<em>$1</em>'); // Italic
+      html = html.replace(/```(.*?)```/g, '<code>$1</code>'); // Code
+      html = html.replace(/\[(.*?)\]\((.*?)\)/g, '<a href="$2">$1</a>'); // Links
+      
+      return `<div class="rtf-content">${html}</div>`;
+    }
+    
+    // Basic markdown converter (fallback for picasso)
+    function convertMarkdownToHtml(markdown) {
+      if (!markdown) return '';
+      
+      let html = markdown;
+      
+      // Basic formatting
+      html = html.replace(/^### (.*$)/gim, '<h3>$1</h3>');
+      html = html.replace(/^## (.*$)/gim, '<h2>$1</h2>');
+      html = html.replace(/^# (.*$)/gim, '<h1>$1</h1>');
+      html = html.replace(/\*\*(.*?)\*\*/gim, '<strong>$1</strong>');
+      html = html.replace(/\*(.*?)\*/gim, '<em>$1</em>');
+      html = html.replace(/\[(.*?)\]\((.*?)\)/gim, '<a href="$2">$1</a>');
+      
+      // Lists
+      html = html.replace(/^\* (.*$)/gim, '<li>$1</li>');
+      html = html.replace(/(<li>.*<\/li>)/gim, '<ul>$1</ul>');
+      html = html.replace(/<\/ul>\s*<ul>/gim, '');
+      
+      // Paragraphs
+      html = html.replace(/\n\n/gim, '</p><p>');
+      
+      // Wrap text
+      if (!html.startsWith('<h') && !html.startsWith('<ul')) {
+        html = '<p>' + html + '</p>';
+      }
+      
+      return html;
+    }
+    
+    async function loadDocumentation() {
+      const select = document.getElementById('productSelect');
+      const slug = select.value;
+      const rtfFilename = rtfFileMap[slug];
+      
+      document.getElementById('contentArea').innerHTML = '<p class="loading">Loading documentation...</p>';
+      document.getElementById('debugInfo').textContent = 'Loading...';
+      
+      try {
+        let content, html;
+        let source = '';
+        
+        if (slug === 'picasso') {
+          // Use markdown for Picasso
+          try {
+            const response = await fetch(`/documentation/picasso.md`);
+            if (!response.ok) {
+              throw new Error(`Failed to load markdown: ${response.status}`);
+            }
+            
+            content = await response.text();
+            html = convertMarkdownToHtml(content);
+            source = 'markdown';
+            
+          } catch (mdError) {
+            console.error('Markdown error:', mdError);
+            document.getElementById('contentArea').innerHTML = 
+              `<p class="error">Error loading markdown: ${mdError.message}</p>`;
+            document.getElementById('debugInfo').textContent = 
+              `Error: ${mdError.message}\n\nFailed to load markdown file.`;
+            return;
+          }
+        } else {
+          // Use RTF for other apps
+          try {
+            // First try the primary path
+            const response = await fetch(`/src/data/content/rtf/${rtfFilename}`);
+            if (!response.ok) {
+              throw new Error(`RTF not found at primary location: ${response.status}`);
+            }
+            
+            content = await response.text();
+            html = convertRtfToHtml(content);
+            source = 'rtf-primary';
+            
+          } catch (rtfError) {
+            console.error('RTF primary path error:', rtfError);
+            
+            try {
+              // Try alternate path
+              const altResponse = await fetch(`/rtf/${rtfFilename}`);
+              if (!altResponse.ok) {
+                throw new Error(`RTF not found at alternate location: ${altResponse.status}`);
+              }
+              
+              content = await altResponse.text();
+              html = convertRtfToHtml(content);
+              source = 'rtf-alternate';
+              
+            } catch (altError) {
+              console.error('RTF alternate path error:', altError);
+              document.getElementById('contentArea').innerHTML = 
+                `<p class="error">Error loading documentation: ${altError.message}</p>`;
+              document.getElementById('debugInfo').textContent = 
+                `Primary Error: ${rtfError.message}\n\nAlternate Error: ${altError.message}\n\nFailed to load RTF file.`;
+              return;
+            }
+          }
+        }
+        
+        // Display the content
+        document.getElementById('contentArea').innerHTML = html;
+        
+        // Display debug info
+        document.getElementById('debugInfo').textContent = 
+          `Source: ${source}\nContent Length: ${content.length}\n\nSample:\n${content.substring(0, 200)}...\n\nHTML Sample:\n${html.substring(0, 200)}...`;
+        
+      } catch (error) {
+        console.error('General error:', error);
+        document.getElementById('contentArea').innerHTML = 
+          `<p class="error">Failed to load documentation: ${error.message}</p>`;
+        document.getElementById('debugInfo').textContent = `Error: ${error.message}`;
+      }
+    }
+    
+    // Add event listener to the load button
+    document.getElementById('loadBtn').addEventListener('click', loadDocumentation);
+  </script>
+</body>
+</html> 

@@ -1,140 +1,150 @@
+import { useState } from 'react';
+import aiResearchFeedData from '../../data/content/aiResearchFeed.json';
+
 export default function AIResearchFeedPage() {
+  const { pageHeader, filterTags, featuredResearch, recentArticles } = aiResearchFeedData;
+  const [activeFilter, setActiveFilter] = useState('All');
+
+  // Filter articles based on selected tag
+  const filteredRecentArticles = activeFilter === 'All' 
+    ? recentArticles 
+    : recentArticles.filter(article => article.tags.includes(activeFilter));
+
+  const filteredFeaturedResearch = activeFilter === 'All'
+    ? featuredResearch
+    : featuredResearch.filter(research => research.tags.includes(activeFilter));
+
   return (
     <div className="max-w-6xl mx-auto">
       {/* Page Header */}
       <div className="mb-12">
-        <h1 className="text-3xl font-semibold text-gray-900 mb-4">AI Research Feed</h1>
+        <h1 className="text-3xl font-semibold text-gray-900 mb-4">{pageHeader.title}</h1>
         <p className="text-lg text-gray-600">
-          Internal knowledge and research insights from the Marketing AI team as we explore new ideas, 
-          concepts, and developments in artificial intelligence for marketing applications.
+          {pageHeader.description}
         </p>
       </div>
 
-      {/* Coming Soon Content */}
-      <div className="space-y-6">
-        {/* Featured Coming Soon Card */}
-        <div className="bg-gradient-to-r from-blue-50 to-blue-100/50 p-8 rounded-lg border border-blue-200">
-          <div className="text-center">
-            <div className="bg-blue-600 text-white p-4 rounded-full w-16 h-16 mx-auto mb-6 flex items-center justify-center">
-              <span className="text-2xl">🔬</span>
-            </div>
-            <h2 className="text-2xl font-semibold text-gray-900 mb-4">
-              Research Feed Coming Soon
-            </h2>
-            <p className="text-lg text-gray-600 mb-6 max-w-2xl mx-auto">
-              We're building an internal knowledge feed where our Marketing AI team will share research insights, 
-              experiment results, and thought leadership as we explore the latest developments in AI for marketing.
-            </p>
-            <div className="flex items-center justify-center gap-6 text-sm text-gray-600">
-              <div className="flex items-center gap-2">
-                <span className="w-2 h-2 bg-blue-600 rounded-full"></span>
-                <span>Research Papers</span>
-              </div>
-              <div className="flex items-center gap-2">
-                <span className="w-2 h-2 bg-green-600 rounded-full"></span>
-                <span>Experiment Results</span>
-              </div>
-              <div className="flex items-center gap-2">
-                <span className="w-2 h-2 bg-purple-600 rounded-full"></span>
-                <span>Industry Insights</span>
-              </div>
-            </div>
-          </div>
+      {/* Filter Tags */}
+      <div className="mb-8">
+        <div className="flex flex-wrap gap-2">
+          {filterTags.map((tag) => (
+            <button
+              key={tag}
+              onClick={() => setActiveFilter(tag)}
+              className={`px-4 py-2 rounded-full text-sm font-medium transition-colors ${
+                activeFilter === tag
+                  ? 'bg-blue-600 text-white'
+                  : 'bg-gray-100 text-gray-700 hover:bg-gray-200'
+              }`}
+            >
+              {tag}
+            </button>
+          ))}
         </div>
+      </div>
 
-        {/* Preview Cards */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          <div className="bg-white p-6 rounded-lg border border-gray-200">
-            <div className="flex items-start gap-4">
-              <div className="bg-gray-100 p-2 rounded">
-                <span className="text-gray-400">📊</span>
-              </div>
-              <div className="flex-1">
-                <div className="flex items-center gap-2 mb-2">
-                  <span className="px-2 py-1 rounded text-xs font-medium bg-yellow-50 text-yellow-600">
-                    Marketing AI
-                  </span>
-                  <span className="text-sm text-gray-400">Coming Soon</span>
+      <div className="space-y-12">
+        {/* Featured Research */}
+        {filteredFeaturedResearch.length > 0 && (
+          <div>
+            <h2 className="text-2xl font-semibold text-gray-900 mb-6">Featured Research</h2>
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+              {filteredFeaturedResearch.map((research, index) => (
+                <div key={index} className="bg-gradient-to-br from-blue-50 to-indigo-50 border border-blue-200 rounded-lg p-6 hover:shadow-md transition-shadow">
+                  <div className="flex items-start gap-4">
+                    <div className="bg-blue-600 text-white p-3 rounded-lg flex-shrink-0">
+                      <span className="text-xl">{research.icon}</span>
+                    </div>
+                    <div className="flex-1">
+                      <div className="flex items-center gap-2 mb-2">
+                        <span className="text-sm text-blue-600 font-medium">{research.company}</span>
+                        <span className="text-gray-400">•</span>
+                        <span className="text-sm text-gray-500">{research.date}</span>
+                      </div>
+                      <h3 className="text-lg font-semibold text-gray-900 mb-3">
+                        {research.title}
+                      </h3>
+                      <p className="text-gray-600 mb-4 leading-relaxed">
+                        {research.description}
+                      </p>
+                      <div className="flex items-center justify-between">
+                        <div className="flex flex-wrap gap-1">
+                          {research.tags.slice(0, 2).map((tag, tagIndex) => (
+                            <span key={tagIndex} className="bg-blue-100 text-blue-700 px-2 py-1 rounded text-xs">
+                              {tag}
+                            </span>
+                          ))}
+                        </div>
+                        <div className="flex items-center gap-3 text-sm text-gray-500">
+                          <span>{research.readTime}</span>
+                          {research.hasTools && <span className="text-green-600">🔧 Tools Available</span>}
+                        </div>
+                      </div>
+                    </div>
+                  </div>
                 </div>
-                <h4 className="text-lg font-semibold text-gray-400 mb-3">
-                  Research insights will appear here
-                </h4>
-                <p className="text-gray-400 leading-relaxed">
-                  Our team's latest findings on AI applications in marketing, performance metrics, and best practices.
-                </p>
-              </div>
+              ))}
             </div>
           </div>
+        )}
 
-          <div className="bg-white p-6 rounded-lg border border-gray-200">
-            <div className="flex items-start gap-4">
-              <div className="bg-gray-100 p-2 rounded">
-                <span className="text-gray-400">🛡️</span>
-              </div>
-              <div className="flex-1">
-                <div className="flex items-center gap-2 mb-2">
-                  <span className="px-2 py-1 rounded text-xs font-medium bg-red-50 text-red-600">
-                    Ethics & Safety
-                  </span>
-                  <span className="text-sm text-gray-400">Coming Soon</span>
+        {/* Recent Articles */}
+        {filteredRecentArticles.length > 0 && (
+          <div>
+            <h2 className="text-2xl font-semibold text-gray-900 mb-6">Recent Research</h2>
+            <div className="space-y-4">
+              {filteredRecentArticles.map((article, index) => (
+                <div key={index} className="bg-white border border-gray-200 rounded-lg p-6 hover:shadow-sm hover:border-gray-300 transition-all">
+                  <div className="flex items-start gap-4">
+                    <div className="bg-gray-100 p-2 rounded-lg flex-shrink-0">
+                      <span className="text-lg">{article.icon}</span>
+                    </div>
+                    <div className="flex-1">
+                      <div className="flex items-center gap-2 mb-2">
+                        <span className="text-sm text-gray-600 font-medium">{article.company}</span>
+                        <span className="text-gray-400">•</span>
+                        <span className="text-sm text-gray-500">{article.date}</span>
+                        <span className="text-gray-400">•</span>
+                        <span className="text-sm text-gray-500">{article.readTime}</span>
+                      </div>
+                      <h3 className="text-lg font-semibold text-gray-900 mb-2">
+                        {article.title}
+                      </h3>
+                      <p className="text-gray-600 mb-3 leading-relaxed">
+                        {article.description}
+                      </p>
+                      <div className="flex flex-wrap gap-1">
+                        {article.tags.map((tag, tagIndex) => (
+                          <span key={tagIndex} className="bg-gray-100 text-gray-600 px-2 py-1 rounded text-xs">
+                            {tag}
+                          </span>
+                        ))}
+                      </div>
+                    </div>
+                  </div>
                 </div>
-                <h4 className="text-lg font-semibold text-gray-400 mb-3">
-                  Ethical AI research and guidelines
-                </h4>
-                <p className="text-gray-400 leading-relaxed">
-                  Insights on responsible AI implementation, bias detection, and ethical considerations in marketing AI.
-                </p>
-              </div>
+              ))}
             </div>
           </div>
+        )}
 
-          <div className="bg-white p-6 rounded-lg border border-gray-200">
-            <div className="flex items-start gap-4">
-              <div className="bg-gray-100 p-2 rounded">
-                <span className="text-gray-400">🤖</span>
-              </div>
-              <div className="flex-1">
-                <div className="flex items-center gap-2 mb-2">
-                  <span className="px-2 py-1 rounded text-xs font-medium bg-blue-50 text-blue-600">
-                    General AI News
-                  </span>
-                  <span className="text-sm text-gray-400">Coming Soon</span>
-                </div>
-                <h4 className="text-lg font-semibold text-gray-400 mb-3">
-                  Industry developments and trends
-                </h4>
-                <p className="text-gray-400 leading-relaxed">
-                  Curated insights on AI industry developments relevant to marketing teams and business applications.
-                </p>
-              </div>
-            </div>
+        {/* No Results Message */}
+        {filteredFeaturedResearch.length === 0 && filteredRecentArticles.length === 0 && activeFilter !== 'All' && (
+          <div className="text-center py-12">
+            <div className="text-gray-400 text-4xl mb-4">🔍</div>
+            <h3 className="text-lg font-medium text-gray-900 mb-2">No research found</h3>
+            <p className="text-gray-600">No research articles match the selected filter: <strong>{activeFilter}</strong></p>
+            <button 
+              onClick={() => setActiveFilter('All')}
+              className="mt-4 text-blue-600 hover:text-blue-700 font-medium"
+            >
+              View all research →
+            </button>
           </div>
-
-          <div className="bg-white p-6 rounded-lg border border-gray-200">
-            <div className="flex items-start gap-4">
-              <div className="bg-gray-100 p-2 rounded">
-                <span className="text-gray-400">⚡</span>
-              </div>
-              <div className="flex-1">
-                <div className="flex items-center gap-2 mb-2">
-                  <span className="px-2 py-1 rounded text-xs font-medium bg-green-50 text-green-600">
-                    Experiments
-                  </span>
-                  <span className="text-sm text-gray-400">Coming Soon</span>
-                </div>
-                <h4 className="text-lg font-semibold text-gray-400 mb-3">
-                  Live experiment results
-                </h4>
-                <p className="text-gray-400 leading-relaxed">
-                  Real-time updates on our AI experiments, A/B tests, and performance optimizations in marketing campaigns.
-                </p>
-              </div>
-            </div>
-          </div>
-        </div>
+        )}
 
         {/* Contact Section */}
-        <div className="bg-white p-6 rounded-lg border border-gray-200 text-center">
+        <div className="bg-gray-50 p-6 rounded-lg text-center">
           <h3 className="text-lg font-semibold text-gray-900 mb-3">
             Want to contribute to our research feed?
           </h3>

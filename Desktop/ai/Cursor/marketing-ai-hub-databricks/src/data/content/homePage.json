@@ -45,8 +45,8 @@
   "aiRecommendations": [
     {
       "icon": "🎯",
-      "title": "Based on your recent activity",
-      "description": "Try the **AudiencePond** for advanced customer segmentation",
+      "title": "Meet Kakuna",
+      "description": "Share your plain-English image ideas with Kakuna and this designer-minded custom GPT will translate them into fully-structured, production-ready prompts.",
       "buttonText": "Explore Tool →",
       "action": "Live Prototypes",
       "backgroundColor": "bg-gradient-to-r from-blue-50 to-indigo-50 border border-blue-200"

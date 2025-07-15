@@ -1,0 +1,211 @@
+{
+  "title": "LFC Templates: User Guide",
+  "metadata": {
+    "author": null,
+    "date": null,
+    "lastUpdated": null,
+    "contributors": null,
+    "links": []
+  },
+  "sections": [
+    {
+      "id": "overview",
+      "title": "📌 Overview",
+      "type": "overview",
+      "content": {
+        "text": "LFC Templates is a lightweight internal web application that allows users to preview and QA Iterable email and in-app templates by entering a Template ID or Campaign ID. It renders content with correct styles, reveals metadata, and provides direct links to Iterable and Looker for campaign performance insights.",
+        "items": [],
+        "subsections": []
+      }
+    },
+    {
+      "id": "key-features",
+      "title": "🎯 Key Features",
+      "type": "features",
+      "content": {
+        "text": null,
+        "items": [
+          {
+            "title": "1. Template Preview",
+            "description": null,
+            "details": [
+              "Supports both Email and In-App formats.",
+              "Dynamically renders styles based on the in-app message_format (e.g., banner, dialog, tile).",
+              "Accurately simulates real delivery behavior for QA."
+            ],
+            "metadata": {}
+          },
+          {
+            "title": "2. Campaign ID Lookup",
+            "description": null,
+            "details": [
+              "Enter a Campaign ID to auto-populate the corresponding Template ID.",
+              "Pulls from a connected Google Sheet."
+            ],
+            "metadata": {}
+          },
+          {
+            "title": "3. Metadata Display",
+            "description": null,
+            "details": [
+              "Template ID and Campaign ID (clickable to open in Iterable)",
+              "Creator, Subject, Preheader, Sender",
+              "\"View performance in Looker\" (if a Campaign ID is present)"
+            ],
+            "metadata": {}
+          }
+        ],
+        "subsections": []
+      }
+    },
+    {
+      "id": "access-requirements",
+      "title": "✅ Access Requirements",
+      "type": "overview",
+      "content": {
+        "text": null,
+        "items": [
+          {
+            "title": "App Host",
+            "description": "Google Apps Script web app",
+            "details": null,
+            "metadata": {}
+          },
+          {
+            "title": "Authentication",
+            "description": "Must be deployed as \"Execute as me\"",
+            "details": null,
+            "metadata": {}
+          },
+          {
+            "title": "API Keys Required",
+            "description": "ITERABLE_API_KEY (required)\nOPENAI_API_KEY (optional)",
+            "details": null,
+            "metadata": {}
+          },
+          {
+            "title": "Connected Sheet",
+            "description": "Campaign-to-template mapping (editable in lookupTemplateIdFromCampaign())",
+            "details": null,
+            "metadata": {}
+          }
+        ],
+        "subsections": []
+      }
+    },
+    {
+      "id": "how-to-use",
+      "title": "🚀 How to Use",
+      "type": "steps",
+      "content": {
+        "text": null,
+        "items": [
+          {
+            "title": "Step 1: Launch the App",
+            "description": null,
+            "details": [
+              "Open the deployed web app in your browser."
+            ],
+            "metadata": {}
+          },
+          {
+            "title": "Step 2: Preview a Template",
+            "description": null,
+            "details": [
+              "Enter either a Template ID or a Campaign ID.",
+              "If Campaign ID is entered, the app looks up the corresponding Template ID."
+            ],
+            "metadata": {}
+          },
+          {
+            "title": "Step 3: Review the Template",
+            "description": null,
+            "details": [
+              "The preview displays the template with full in-app styling logic.",
+              "Metadata appears in the sidebar.",
+              "Quick links to Iterable and Looker open in new tabs."
+            ],
+            "metadata": {}
+          }
+        ],
+        "subsections": []
+      }
+    },
+    {
+      "id": "setup-instructions",
+      "title": "⚙️ Setup Instructions (for Admins)",
+      "type": "steps",
+      "content": {
+        "text": null,
+        "items": [
+          {
+            "title": "Copy the Google Apps Script project",
+            "description": null,
+            "details": null,
+            "metadata": {}
+          },
+          {
+            "title": "Paste in Code.gs and index.html",
+            "description": null,
+            "details": null,
+            "metadata": {}
+          },
+          {
+            "title": "Set Script Properties",
+            "description": null,
+            "details": [
+              "ITERABLE_API_KEY (required)",
+              "OPENAI_API_KEY (optional)"
+            ],
+            "metadata": {}
+          },
+          {
+            "title": "Connect a Google Sheet to the lookupTemplateIdFromCampaign() function",
+            "description": null,
+            "details": null,
+            "metadata": {}
+          },
+          {
+            "title": "Deploy the app as a Web App",
+            "description": null,
+            "details": [
+              "Choose \"Execute as me\"",
+              "Set access to \"Anyone\""
+            ],
+            "metadata": {}
+          }
+        ],
+        "subsections": []
+      }
+    },
+    {
+      "id": "notes",
+      "title": "💡 Notes",
+      "type": "overview",
+      "content": {
+        "text": null,
+        "items": [
+          {
+            "title": "Supports all known in-app message_format values, including: billboard, dialog, standard notification, banner, etc.",
+            "description": null,
+            "details": null,
+            "metadata": {}
+          },
+          {
+            "title": "Campaigns with template IDs using {{...}} placeholders are filtered out.",
+            "description": null,
+            "details": null,
+            "metadata": {}
+          },
+          {
+            "title": "Looker links are hidden if no Campaign ID is available.",
+            "description": null,
+            "details": null,
+            "metadata": {}
+          }
+        ],
+        "subsections": []
+      }
+    }
+  ]
+}

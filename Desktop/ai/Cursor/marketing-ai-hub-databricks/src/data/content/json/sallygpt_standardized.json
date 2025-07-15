@@ -1,0 +1,321 @@
+{
+  "title": "SallyGPT: Enabling Prompt Fluency for Marketers",
+  "metadata": {
+    "author": null,
+    "date": null,
+    "lastUpdated": "Apr 23, 2025",
+    "contributors": "Patrick Tangphao",
+    "links": []
+  },
+  "sections": [
+    {
+      "id": "dedication",
+      "title": "Dedication",
+      "type": "overview",
+      "content": {
+        "text": "This project is dedicated to Sally Zhang, whose leadership, precision, and deep care for the team have been instrumental in shaping Square Marketing's AI enablement journey. Sally has been the connective tissue across disciplines — turning ambiguity into action, building trust across functions, and always advocating for tools that truly empower marketers.\n\nSallyGPT isn't just a clever name — it's a nod to the spirit she brings to this work: thoughtful enablement, practical innovation, and a constant push to make AI approachable, useful, and real for the teams who need it most.",
+        "items": [],
+        "subsections": []
+      }
+    },
+    {
+      "id": "unverified-warning",
+      "title": "⚠️ Why does it say \"SallyGPT (Unverified)\" when I open it?",
+      "type": "overview",
+      "content": {
+        "text": "This message is expected the first time you use SallyGPT. Since it's built with Google Apps Script and hasn't completed Google's app verification process, you'll see a warning like this:\n\nSallyGPT (Unverified)\nSallyGPT needs your permission to access your data on Google.\n\nDon't worry — this is safe and normal. SallyGPT is a lightweight AI assistant created by the Square Marketing team to help you build prompt fluency, not collect your data.",
+        "items": [
+          {
+            "title": "🔒 What's actually happening?",
+            "description": null,
+            "details": [
+              "The app asks for permission to read/write to Google services (like Docs or Sheets) only to deliver coaching directly in your workspace.",
+              "Your prompts are not stored, shared, or used to train any models.",
+              "You can click \"Review Permissions\" and safely proceed."
+            ],
+            "metadata": {}
+          }
+        ],
+        "subsections": []
+      }
+    },
+    {
+      "id": "reminder-what-is-sallygpt",
+      "title": "💡 Reminder: What is SallyGPT?",
+      "type": "overview",
+      "content": {
+        "text": "SallyGPT is your real-time AI prompt coach — built for marketers, copywriters, and GTM teammates learning to wield AI more effectively. It scores and rewrites your prompts instantly so you get better outputs and build better habits over time.\n\nStill unsure? DM [@Patrick Tangphao] or ask in #sallygpt for support.",
+        "items": [],
+        "subsections": []
+      }
+    },
+    {
+      "id": "vision",
+      "title": "🎯 Vision",
+      "type": "overview",
+      "content": {
+        "text": "SallyGPT is Square Marketing's foundational step toward building org-wide AI fluency. It's a lightweight, GPT-4–powered assistant that teaches prompt literacy in real time — helping marketers write better prompts, get better outputs, and build confidence in their ability to wield AI.\n\nBy embedding coaching into the actual workflow, SallyGPT creates a culture of iteration, skill-building, and smart prompting that compounds over time.",
+        "items": [],
+        "subsections": []
+      }
+    },
+    {
+      "id": "who-its-for",
+      "title": "👥 Who It's For",
+      "type": "overview",
+      "content": {
+        "text": null,
+        "items": [
+          {
+            "title": "Marketers experimenting with AI but unsure what makes a \"good\" prompt",
+            "description": null,
+            "details": null,
+            "metadata": {}
+          },
+          {
+            "title": "Creative ops and copywriters looking to improve first-draft quality",
+            "description": null,
+            "details": null,
+            "metadata": {}
+          },
+          {
+            "title": "GTM team members doing trial-and-error prompting in ChatGPT",
+            "description": null,
+            "details": null,
+            "metadata": {}
+          },
+          {
+            "title": "Anyone who's asked \"Can someone look at this prompt for me?\"",
+            "description": null,
+            "details": null,
+            "metadata": {}
+          }
+        ],
+        "subsections": []
+      }
+    },
+    {
+      "id": "what-it-does",
+      "title": "🧠 What It Does",
+      "type": "overview",
+      "content": {
+        "text": "SallyGPT is not just a chatbot — it's a prompt coach. Each prompt is evaluated, scored, and improved in real time.",
+        "items": [],
+        "subsections": [
+          {
+            "title": "Before SallyGPT",
+            "content": {
+              "text": null,
+              "items": [
+                {
+                  "title": "Vague prompt, weak output",
+                  "description": null,
+                  "details": null,
+                  "metadata": {}
+                },
+                {
+                  "title": "Unsure how to improve a prompt",
+                  "description": null,
+                  "details": null,
+                  "metadata": {}
+                },
+                {
+                  "title": "Relying on AI-savvy teammates for help",
+                  "description": null,
+                  "details": null,
+                  "metadata": {}
+                }
+              ],
+              "subsections": []
+            }
+          },
+          {
+            "title": "After SallyGPT",
+            "content": {
+              "text": null,
+              "items": [
+                {
+                  "title": "Clearer input → better first drafts",
+                  "description": null,
+                  "details": null,
+                  "metadata": {}
+                },
+                {
+                  "title": "Score + suggestions built in",
+                  "description": null,
+                  "details": null,
+                  "metadata": {}
+                },
+                {
+                  "title": "Get coaching instantly in the same UI",
+                  "description": null,
+                  "details": null,
+                  "metadata": {}
+                }
+              ],
+              "subsections": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "key-features",
+      "title": "✨ Key Features",
+      "type": "features",
+      "content": {
+        "text": null,
+        "items": [
+          {
+            "title": "1. ChatGPT-Like Interface",
+            "description": null,
+            "details": [
+              "GPT-4 responses appear instantly",
+              "Familiar chat layout with simple input"
+            ],
+            "metadata": {}
+          },
+          {
+            "title": "2. Real-Time Coaching",
+            "description": null,
+            "details": [
+              "Each prompt gets scored on Clarity, Context, and Specificity (1–5 scale)",
+              "Inline critique and best-practice tips",
+              "Suggested rewrites provided instantly"
+            ],
+            "metadata": {}
+          },
+          {
+            "title": "3. XP + Leveling System",
+            "description": null,
+            "details": [
+              "Earn XP for submitting prompts (stronger prompts = more XP)",
+              "Level up as you improve",
+              "Track your growth over time in the Profile panel"
+            ],
+            "metadata": {}
+          },
+          {
+            "title": "4. Badges",
+            "description": null,
+            "details": [
+              "Unlock badges for strong prompting habits (e.g., Clarity, Specificity)",
+              "Special achievements like First Prompt or Rewrite Wizard",
+              "View all badges (unlocked + locked) in the full badge gallery"
+            ],
+            "metadata": {}
+          },
+          {
+            "title": "5. Modes",
+            "description": null,
+            "details": [
+              "Beginner Mode = more guidance, foundational feedback",
+              "Advanced Mode = stricter standards, more XP for strong prompts"
+            ],
+            "metadata": {}
+          },
+          {
+            "title": "6. Reset & Retry",
+            "description": null,
+            "details": [
+              "Use \"Reset All Data\" in Settings to clear your XP, scores, and badges",
+              "Great for testing or starting over"
+            ],
+            "metadata": {}
+          }
+        ],
+        "subsections": []
+      }
+    },
+    {
+      "id": "common-questions",
+      "title": "🔍 Common Questions",
+      "type": "faq",
+      "content": {
+        "text": null,
+        "items": [
+          {
+            "title": "🧠 What makes a good prompt?",
+            "description": "Good prompts are: Clear — what do you want? Contextual — who is it for? Specific — what format, tone, or constraints?",
+            "details": null,
+            "metadata": {}
+          },
+          {
+            "title": "✍️ How do I start?",
+            "description": "Just type your prompt and hit send. SallyGPT does the rest — GPT-4 will respond, and your prompt will be scored with tips and a rewrite suggestion.",
+            "details": null,
+            "metadata": {}
+          },
+          {
+            "title": "🏅 What's the point of XP and badges?",
+            "description": "They help you track progress and reward strong prompting. More XP = higher level. Badges show mastery in different skills.",
+            "details": null,
+            "metadata": {}
+          },
+          {
+            "title": "📊 Will this train an AI model?",
+            "description": "No. SallyGPT does not retain your prompts — it's for your skill building, not AI training.",
+            "details": null,
+            "metadata": {}
+          },
+          {
+            "title": "🧽 Can I reset everything?",
+            "description": "Yes. Go to ⚙️ Settings → Reset All Data.",
+            "details": null,
+            "metadata": {}
+          }
+        ],
+        "subsections": []
+      }
+    },
+    {
+      "id": "need-help",
+      "title": "💬 Need Help?",
+      "type": "contact",
+      "content": {
+        "text": "DM @Patrick Tangphao or drop feedback in #sallygpt",
+        "items": [],
+        "subsections": []
+      }
+    },
+    {
+      "id": "try-these-prompts",
+      "title": "🧪 Try These Prompts",
+      "type": "overview",
+      "content": {
+        "text": null,
+        "items": [
+          {
+            "title": "Write a subject line for a new feature launch targeting restaurants",
+            "description": null,
+            "details": null,
+            "metadata": {}
+          },
+          {
+            "title": "Create 2 versions of landing page hero copy for sellers in Canada",
+            "description": null,
+            "details": null,
+            "metadata": {}
+          },
+          {
+            "title": "Rewrite this vague brief to sound more actionable",
+            "description": null,
+            "details": null,
+            "metadata": {}
+          }
+        ],
+        "subsections": []
+      }
+    },
+    {
+      "id": "final-note",
+      "title": "🏁 Final Note",
+      "type": "overview",
+      "content": {
+        "text": "SallyGPT is designed to grow with you. It's not just here to help you get outputs — it's here to help you become fluent in prompt design, AI thinking, and creative leverage.\n\nLet's train the org not just to use AI — but to wield it well.",
+        "items": [],
+        "subsections": []
+      }
+    }
+  ]
+}

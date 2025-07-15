@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>RTF Test</title>
+  <style>
+    body { font-family: Arial, sans-serif; max-width: 800px; margin: 0 auto; padding: 20px; }
+    pre { background-color: #f5f5f5; padding: 10px; overflow: auto; }
+    .result { margin-top: 20px; border: 1px solid #ccc; padding: 20px; }
+    .debug { font-family: monospace; font-size: 12px; color: #666; }
+    button { margin-top: 10px; padding: 8px 16px; }
+  </style>
+</head>
+<body>
+  <h1>RTF File Loading Test</h1>
+  <div>
+    <h2>Select an app to test:</h2>
+    <select id="appSelect">
+      <option value="selmagpt">SelmaGPT</option>
+      <option value="picasso">Picasso</option>
+      <option value="metapod">Metapod</option>
+      <option value="messagecraft">MessageCraft</option>
+      <option value="lfc-templates">LFC Templates</option>
+      <option value="streamlink">Streamlink</option>
+      <option value="audience-pond">AudiencePond</option>
+    </select>
+    <button id="loadBtn">Load RTF</button>
+  </div>
+  
+  <div class="result">
+    <h3>Raw RTF Content (first 300 chars):</h3>
+    <pre id="rawContent" class="debug">Loading...</pre>
+    
+    <h3>Processed HTML:</h3>
+    <div id="htmlContent">Loading...</div>
+  </div>
+
+  <script>
+    // Map of slugs to RTF filenames
+    const rtfFileMap = {
+      'sallygpt': 'SallyGPT FAQ (go_sallygptfaq).rtf',
+      'picasso': 'picasso.md',
+      'metapod': 'Metapod — One-Click Prompt Perfection (go_metapodfaq).rtf',
+      'messagecraft': 'MessageCraft AI (go_messagecraftfaq).rtf',
+      'lfc-templates': 'LFC Templates_ User Guide (go_lfctemplatesfaq).rtf',
+      'selmagpt': '👋 Meet Selma_ Your Square Lifecycle Marketing Co-Pilot.rtf',
+      'streamlink': 'Streamlink FAQ - go_streamlinkfaq.rtf',
+      'audience-pond': '📘 AudiencePrompt User Guide (go_audiencepondFAQ).rtf'
+    };
+    
+    // Simple RTF to HTML converter
+    function convertRtfToHtml(rtfText) {
+      if (!rtfText) return '';
+      
+      // Remove RTF headers and control sequences
+      let html = rtfText
+        .replace(/^[\s\S]*\\rtf1[\s\S]*?\\viewkind4/, '') // Remove RTF header
+        .replace(/\{\\[\w\*]+\s?[^{}]*\}/g, '') // Remove control groups
+        .replace(/\\[a-z0-9]+/g, '') // Remove control words
+        .replace(/\\\\/g, '\\') // Convert escaped backslashes
+        .replace(/\\'[0-9a-f]{2}/g, '') // Remove hex characters
+        .replace(/\\~|\\-|\\_|\\:|\\;|\\,|\\\}|\\\{/g, '') // Remove special chars
+        .replace(/\n\s*\n/g, '\n\n') // Normalize line breaks
+        .replace(/^\s+|\s+$/g, ''); // Trim whitespace
+      
+      // Convert newlines to paragraphs
+      html = html.split(/\n\s*\n/).map(p => `<p>${p.trim()}</p>`).join('');
+      
+      // Handle basic formatting
+      html = html.replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>'); // Bold
+      html = html.replace(/\*(.*?)\*/g, '<em>$1</em>'); // Italic
+      html = html.replace(/```(.*?)```/g, '<code>$1</code>'); // Code
+      html = html.replace(/\[(.*?)\]\((.*?)\)/g, '<a href="$2">$1</a>'); // Links
+      
+      // Headings
+      html = html.replace(/<p>#{3}\s*(.*?)<\/p>/g, '<h3>$1</h3>');
+      html = html.replace(/<p>#{2}\s*(.*?)<\/p>/g, '<h2>$1</h2>');
+      html = html.replace(/<p>#\s*(.*?)<\/p>/g, '<h1>$1</h1>');
+      
+      return `<div class="rtf-content">${html}</div>`;
+    }
+    
+    // Basic markdown converter (fallback for picasso)
+    function convertMarkdownToHtml(markdown) {
+      if (!markdown) return '';
+      
+      let html = markdown;
+      
+      // Basic formatting
+      html = html.replace(/^### (.*$)/gim, '<h3>$1</h3>');
+      html = html.replace(/^## (.*$)/gim, '<h2>$1</h2>');
+      html = html.replace(/^# (.*$)/gim, '<h1>$1</h1>');
+      html = html.replace(/\*\*(.*?)\*\*/gim, '<strong>$1</strong>');
+      html = html.replace(/\*(.*?)\*/gim, '<em>$1</em>');
+      html = html.replace(/\[(.*?)\]\((.*?)\)/gim, '<a href="$2">$1</a>');
+      
+      // Lists
+      html = html.replace(/^\* (.*$)/gim, '<li>$1</li>');
+      html = html.replace(/(<li>.*<\/li>)/gim, '<ul>$1</ul>');
+      html = html.replace(/<\/ul>\s*<ul>/gim, '');
+      
+      // Paragraphs
+      html = html.replace(/\n\n/gim, '</p><p>');
+      
+      // Wrap text
+      if (!html.startsWith('<h') && !html.startsWith('<ul')) {
+        html = '<p>' + html + '</p>';
+      }
+      
+      return html;
+    }
+    
+    // Load the RTF file and display it
+    async function loadRtf() {
+      const select = document.getElementById('appSelect');
+      const slug = select.value;
+      const rtfFilename = rtfFileMap[slug];
+      
+      document.getElementById('rawContent').textContent = 'Loading...';
+      document.getElementById('htmlContent').innerHTML = '<div>Loading...</div>';
+      
+      try {
+        let response;
+        let content;
+        let html;
+        
+        if (slug === 'picasso') {
+          // Use markdown for picasso
+          response = await fetch(`/documentation/picasso.md`);
+          content = await response.text();
+          html = convertMarkdownToHtml(content);
+        } else {
+          // Use RTF for other apps
+          response = await fetch(`/src/data/content/rtf/${rtfFilename}`);
+          content = await response.text();
+          html = convertRtfToHtml(content);
+        }
+        
+        if (!response.ok) {
+          throw new Error(`Failed to load file: ${response.status} ${response.statusText}`);
+        }
+        
+        // Display raw content (first 300 chars)
+        document.getElementById('rawContent').textContent = content.substring(0, 300) + '...';
+        
+        // Display processed HTML
+        document.getElementById('htmlContent').innerHTML = html;
+      } catch (error) {
+        document.getElementById('rawContent').textContent = `Error: ${error.message}`;
+        document.getElementById('htmlContent').innerHTML = `<div class="error">Failed to load RTF: ${error.message}</div>`;
+      }
+    }
+    
+    // Add event listener to load button
+    document.getElementById('loadBtn').addEventListener('click', loadRtf);
+  </script>
+</body>
+</html> 

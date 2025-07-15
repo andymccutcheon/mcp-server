@@ -1,21 +1,20 @@
 # app.yaml
-command:
-  - python
-  - -c
-  - |
-      import os, subprocess
-      # Read the $PORT env var (defaulting to 8080 if unset)
-      port = int(os.getenv("PORT", "8080"))
-      # Launch Gunicorn, binding to the resolved port
-      subprocess.run(
-          ["gunicorn", "-b", f"0.0.0.0:{port}", "app:app"],
-          check=True
-      )
 
-env:
-  - name: ENV
-    value: "production"
-  - name: APP_NAME
-    value: "Marketing AI Hub"
-  - name: DEBUG
-    value: "false" 
+launcher:
+  # Use the Python interpreter to run your Flask app
+  command:
+    - python
+    - app.py
+  # Databricks will inject the port your container should listen on
+  # Flask respects the PORT env var, as set in our app.py
+  port: $PORT
+  # Wait up to 120 seconds for your app to start before marking it as failed
+  timeout_seconds: 120
+
+# (Optional) Health check endpoint (our app exposes one)
+health_check_path: "/health"
+
+# (Optional) Environment variables you want to expose
+# env:
+#   FLASK_ENV: "production"
+#   LOG_LEVEL: "INFO" 

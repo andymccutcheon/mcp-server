@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react';
-import { getFeaturedArticles } from '../../data/articles';
 import { useNavigate } from 'react-router-dom';
+import articlesData from '../../data/content/articles.json';
 
 interface FeaturedContentProps {
   onArticleClick: (articleId: string) => void;
@@ -8,7 +8,8 @@ interface FeaturedContentProps {
 
 export default function FeaturedContent({ onArticleClick }: FeaturedContentProps) {
   const navigate = useNavigate();
-  const featuredArticles = getFeaturedArticles();
+  // Get featured articles from JSON data
+  const featuredArticles = articlesData.articles.filter(article => article.featured);
   const [currentSlide, setCurrentSlide] = useState(0);
 
   const formatDate = (dateString: string) => {
@@ -48,13 +49,8 @@ export default function FeaturedContent({ onArticleClick }: FeaturedContentProps
 
   return (
     <div className="space-y-8">
-      {/* Site Header */}
+      {/* Featured Articles Auto-Scrolling Carousel */}
       <div className="bg-white border border-gray-200 rounded-xl overflow-hidden shadow-sm">
-        <div className="px-4 sm:px-6 lg:px-8 pt-4 sm:pt-6 pb-3 sm:pb-4 border-b border-gray-200">
-          <h1 className="text-2xl sm:text-3xl lg:text-4xl font-bold text-gray-900 mb-2 sm:mb-4">Square Marketing AI Hub</h1>
-          <p className="text-base sm:text-lg lg:text-xl text-gray-600 mb-2 sm:mb-4 max-w-2xl leading-relaxed">Your central destination for AI-powered marketing tools, resources, and insights. Discover cutting-edge solutions to amplify your marketing efforts and drive business growth.</p>
-        </div>
-
         {/* Featured Articles Auto-Scrolling Carousel */}
         <div className="relative">
           {/* Articles Container */}
@@ -65,13 +61,13 @@ export default function FeaturedContent({ onArticleClick }: FeaturedContentProps
             >
               {featuredArticles.map((article) => (
                 <div
-                  key={article.id}
+                  key={article.slug}
                   className="w-full flex-shrink-0 relative"
                 >
                   {/* Cover Image */}
                   <div 
-                    className="aspect-[16/6] relative overflow-hidden cursor-pointer group"
-                    onClick={() => onArticleClick(article.id)}
+                    className="aspect-[16/7] relative overflow-hidden cursor-pointer group"
+                    onClick={() => onArticleClick(article.slug)}
                   >
                     {article.coverImage ? (
                       <img 
@@ -85,26 +81,19 @@ export default function FeaturedContent({ onArticleClick }: FeaturedContentProps
                       </div>
                     )}
                     
-                    {/* Gradient Overlay */}
-                    <div className="absolute inset-0 bg-gradient-to-r from-black/70 via-black/40 to-transparent"></div>
+                    {/* Gradient Overlay - Made darker for better text contrast */}
+                    <div className="absolute inset-0 bg-gradient-to-r from-black/85 via-black/65 to-black/30"></div>
                     
                     {/* Publication Details Overlay - Left Aligned */}
                     <div className="absolute inset-0 flex items-center">
                       <div className="p-4 sm:p-6 lg:p-8 xl:p-12 max-w-2xl">
-                        {/* Category Badge */}
-                        <div className="mb-2 sm:mb-4">
-                          <span className="inline-flex items-center px-2 sm:px-4 py-1 sm:py-2 rounded-full text-xs sm:text-sm font-semibold bg-white/20 text-white border border-white/30 backdrop-blur-sm">
-                            {article.category}
-                          </span>
-                        </div>
-                        
-                        {/* Title */}
-                        <h2 className="text-xl sm:text-2xl lg:text-3xl xl:text-4xl 2xl:text-5xl font-bold text-white mb-2 sm:mb-4 leading-tight group-hover:text-blue-200 transition-colors">
+                        {/* Title - Added more top margin for breathing room */}
+                        <h2 className="text-xl sm:text-2xl lg:text-3xl xl:text-4xl 2xl:text-5xl font-bold text-white mb-4 sm:mb-6 leading-tight group-hover:text-blue-200 transition-colors">
                           {article.title}
                         </h2>
                         
-                        {/* Excerpt */}
-                        <p className="text-sm sm:text-base lg:text-lg xl:text-xl text-white/90 mb-3 sm:mb-6 leading-relaxed line-clamp-2 sm:line-clamp-3">
+                        {/* Excerpt - Increased spacing */}
+                        <p className="text-sm sm:text-base lg:text-lg xl:text-xl text-white/90 mb-6 sm:mb-8 leading-relaxed line-clamp-2 sm:line-clamp-3">
                           {article.excerpt}
                         </p>
                         
@@ -112,12 +101,10 @@ export default function FeaturedContent({ onArticleClick }: FeaturedContentProps
                         <div className="flex flex-wrap items-center gap-2 sm:gap-4 text-white/80 text-xs sm:text-sm">
                           <div className="flex items-center gap-1 sm:gap-2">
                             <span className="text-base sm:text-xl">{article.author.avatar}</span>
-                            <span className="font-medium">{article.author.name}</span>
+                            <span className="font-medium">{article.author.contributors.join(', ')}</span>
                           </div>
                           <span className="hidden sm:inline">•</span>
                           <span className="hidden sm:inline">{formatDate(article.publishedAt)}</span>
-                          <span className="hidden sm:inline">•</span>
-                          <span>{article.readTime} min read</span>
                         </div>
                       </div>
                     </div>
@@ -129,7 +116,7 @@ export default function FeaturedContent({ onArticleClick }: FeaturedContentProps
 
           {/* Dots Indicator */}
           {featuredArticles.length > 1 && (
-            <div className="absolute bottom-3 sm:bottom-6 left-4 sm:left-8 flex gap-2">
+            <div className="absolute bottom-3 sm:bottom-6 left-4 sm:left-12 flex gap-2">
               {featuredArticles.map((_, index) => (
                 <button
                   key={index}

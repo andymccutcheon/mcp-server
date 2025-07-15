@@ -3,7 +3,7 @@ import aiLaunchFeedData from '../../data/content/aiLaunchFeed.json';
 
 export default function AILaunchFeedSidebar() {
   const navigate = useNavigate();
-  const { launches, stats } = aiLaunchFeedData;
+  const { launches } = aiLaunchFeedData;
 
   const getStatusIcon = (status: string) => {
     switch (status.toLowerCase()) {
@@ -24,9 +24,9 @@ export default function AILaunchFeedSidebar() {
   };
 
   return (
-    <div className="bg-white border border-gray-200 rounded-xl p-4 sm:p-6 shadow-sm h-fit xl:sticky xl:top-6">
-      {/* Header */}
-      <div className="mb-4 sm:mb-6">
+    <div className="bg-white border border-gray-200 rounded-xl shadow-sm xl:sticky xl:top-6 flex flex-col">
+      {/* Header - Fixed */}
+      <div className="p-4 sm:p-6 border-b border-gray-200 flex-shrink-0">
         <div className="flex items-center justify-between mb-2">
           <h2 className="text-lg sm:text-xl font-bold text-gray-900 flex items-center gap-2">
             🚀 AI Launch Feed
@@ -43,73 +43,66 @@ export default function AILaunchFeedSidebar() {
         </p>
       </div>
 
-      {/* Quick Stats */}
-      <div className="grid grid-cols-2 gap-3 mb-6">
-        {stats.slice(0, 2).map((stat, index) => (
-          <div key={index} className="bg-blue-50 p-3 rounded-lg text-center">
-            <div className="text-lg font-bold text-blue-600">{stat.value}</div>
-            <div className="text-xs text-gray-600 leading-tight">{stat.label}</div>
-          </div>
-        ))}
-      </div>
-
-      {/* Recent Launches */}
-      <div className="space-y-4">
-        <h3 className="text-sm font-semibold text-gray-900 mb-3">Recent Launches</h3>
-        {launches.slice(0, 4).map((launch, index) => (
-          <div 
-            key={index}
-            className="border border-gray-200 rounded-lg p-4 hover:border-blue-300 hover:shadow-sm transition-all duration-200 cursor-pointer"
-            onClick={() => navigate('/ai-launch-feed')}
-          >
-            {/* Header */}
-            <div className="flex items-center justify-between mb-2">
-              <div className="flex items-center gap-2">
-                <span className="text-sm">{getStatusIcon(launch.status)}</span>
-                <span className={`px-2 py-1 rounded-full text-xs font-medium ${getStatusColor(launch.status)}`}>
-                  {launch.status}
-                </span>
+      {/* Scrollable Content Area */}
+      <div className="flex-1 overflow-y-auto p-4 sm:p-6 pt-0">
+        {/* Recent Launches */}
+        <div className="space-y-4">
+          <h3 className="text-sm font-semibold text-gray-900 mb-3 mt-4">Recent Launches</h3>
+          {launches.slice(0, 4).map((launch, index) => (
+            <div 
+              key={index}
+              className="border border-gray-200 rounded-lg p-4 hover:border-blue-300 hover:shadow-sm transition-all duration-200 cursor-pointer"
+              onClick={() => navigate('/ai-launch-feed')}
+            >
+              {/* Header */}
+              <div className="flex items-center justify-between mb-2">
+                <div className="flex items-center gap-2">
+                  <span className="text-sm">{getStatusIcon(launch.status)}</span>
+                  <span className={`px-2 py-1 rounded-full text-xs font-medium ${getStatusColor(launch.status)}`}>
+                    {launch.status}
+                  </span>
+                </div>
+                <span className="text-xs text-gray-900">{launch.date}</span>
               </div>
-              <span className="text-xs text-gray-500">{launch.date}</span>
+
+              {/* Company */}
+              <div className="text-xs font-medium text-blue-600 mb-2">{launch.company}</div>
+
+              {/* Title */}
+              <h4 className="text-sm font-semibold text-gray-900 mb-2 line-clamp-2 leading-tight">
+                {launch.title}
+              </h4>
+
+              {/* Description */}
+              <p className="text-xs text-gray-900 mb-3 line-clamp-3 leading-relaxed">
+                {launch.description}
+              </p>
+
+              {/* Tags */}
+              {launch.tags && launch.tags.length > 0 && (
+                <div className="flex flex-wrap gap-1">
+                  {launch.tags.slice(0, 2).map((tag, tagIndex) => (
+                    <span 
+                      key={tagIndex}
+                      className="bg-gray-100 text-gray-600 px-2 py-1 rounded-full text-xs"
+                    >
+                      {tag}
+                    </span>
+                  ))}
+                  {launch.tags.length > 2 && (
+                    <span className="text-xs text-gray-400 px-2 py-1">
+                      +{launch.tags.length - 2}
+                    </span>
+                  )}
+                </div>
+              )}
             </div>
-
-            {/* Company */}
-            <div className="text-xs font-medium text-blue-600 mb-2">{launch.company}</div>
-
-            {/* Title */}
-            <h4 className="text-sm font-semibold text-gray-900 mb-2 line-clamp-2 leading-tight">
-              {launch.title}
-            </h4>
-
-            {/* Description */}
-            <p className="text-xs text-gray-600 mb-3 line-clamp-3 leading-relaxed">
-              {launch.description}
-            </p>
-
-            {/* Tags */}
-            {launch.tags && launch.tags.length > 0 && (
-              <div className="flex flex-wrap gap-1">
-                {launch.tags.slice(0, 2).map((tag, tagIndex) => (
-                  <span 
-                    key={tagIndex}
-                    className="bg-gray-100 text-gray-600 px-2 py-1 rounded-full text-xs"
-                  >
-                    {tag}
-                  </span>
-                ))}
-                {launch.tags.length > 2 && (
-                  <span className="text-xs text-gray-400 px-2 py-1">
-                    +{launch.tags.length - 2}
-                  </span>
-                )}
-              </div>
-            )}
-          </div>
-        ))}
+          ))}
+        </div>
       </div>
 
-      {/* View More */}
-      <div className="mt-6 pt-4 border-t border-gray-200">
+      {/* Footer Button - Fixed */}
+      <div className="p-4 sm:p-6 pt-4 border-t border-gray-200 flex-shrink-0">
         <button 
           onClick={() => navigate('/ai-launch-feed')}
           className="w-full bg-blue-50 hover:bg-blue-100 text-blue-700 py-2 px-4 rounded-lg text-sm font-medium transition-colors"

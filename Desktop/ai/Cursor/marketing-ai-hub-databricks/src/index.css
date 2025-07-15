@@ -76,14 +76,15 @@
   
   /* G2-inspired Card components */
   .product-card {
-    @apply bg-card-bg border border-card-border rounded-sm p-xxl transition-all duration-300 ease-out cursor-pointer;
+    @apply bg-card-bg border border-card-border rounded-lg p-8 transition-all duration-300 ease-out cursor-pointer;
     border-color: rgba(229, 229, 229, 0.6);
+    min-height: 320px;
   }
   
   .product-card:hover {
-    @apply -translate-y-1 shadow-lg;
+    @apply -translate-y-2 shadow-lg;
     border-color: rgba(229, 229, 229, 1);
-    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.04);
+    box-shadow: 0 12px 35px rgba(0, 0, 0, 0.06);
   }
   
   .product-card h4 {
@@ -93,7 +94,7 @@
   }
   
   .product-card p {
-    @apply text-text-light mb-lg;
+    @apply mb-lg;
     line-height: 1.6;
     font-weight: 300;
   }

@@ -38,7 +38,7 @@ export default function ToolCard({
   return (
     <div 
       className={clsx(
-        'product-card',
+        'product-card flex flex-col h-full',
         tool.category === 'Live Prototypes' ? 'relative' : ''
       )}
       onClick={handleCardClick}
@@ -53,13 +53,13 @@ export default function ToolCard({
     >
       {/* Header with icon and favorite button */}
       <div className={clsx(
-        'flex justify-between mb-md',
+        'flex justify-between mb-0',
         tool.category === 'Live Prototypes' 
-          ? 'flex-col gap-md' 
+          ? 'flex-col gap-6' 
           : 'flex-row items-start'
       )}>
         <div className={clsx(
-          'flex gap-md',
+          'flex gap-4',
           tool.category === 'Live Prototypes' 
             ? 'flex-col' 
             : 'flex-row'
@@ -113,6 +113,12 @@ export default function ToolCard({
             <h4>
               {tool.name}
             </h4>
+            {/* Reduce spacing between title and owner */}
+            {tool.owner && (
+              <p className="text-sm text-gray-900 mt-1 mb-0">
+                by: {tool.owner}
+              </p>
+            )}
           </div>
         </div>
         
@@ -121,25 +127,35 @@ export default function ToolCard({
           onClick={handleFavoriteClick}
           aria-label={isFavorited ? 'Remove from favorites' : 'Add to favorites'}
           className={clsx(
-            'flex-shrink-0',
+            'flex-shrink-0 p-2 rounded-full transition-all duration-200 border',
             tool.category === 'Live Prototypes' 
-              ? 'absolute top-4 right-4' 
-              : ''
+              ? 'absolute top-4 right-4 bg-white border-gray-300 hover:bg-gray-50 shadow-sm' 
+              : 'bg-gray-100 border-gray-200 hover:bg-gray-200'
           )}
         >
-          <span className={clsx('text-lg', isFavorited ? 'text-brand-yellow' : 'text-square-gray')}>
+          <span className={clsx(
+            'text-2xl transition-transform duration-200 hover:scale-110', 
+            isFavorited ? 'text-yellow-500' : 'text-gray-400'
+          )}>
             {isFavorited ? '★' : '☆'}
           </span>
         </Button>
       </div>
 
-      {/* Description */}
-      <p>
+      {/* Reduce top margin on description */}
+      <p className="text-gray-900 leading-relaxed mb-2">
         {tool.description}
       </p>
 
-      {/* Tech stack tags */}
-      <div className="flex flex-wrap gap-xs mb-lg">
+      {/* Reduce spacing around launch date */}
+      {tool.launchDate && (
+        <p className="text-sm text-gray-900 mt-1 mb-3">
+          Launched: {tool.launchDate}
+        </p>
+      )}
+
+      {/* Reduce bottom margin on tech stack */}
+      <div className="flex flex-wrap gap-2 mb-4">
         {tool.techStack.map((tech) => (
           <span
             key={tech}
@@ -150,15 +166,15 @@ export default function ToolCard({
         ))}
       </div>
 
-      {/* Category badge */}
-      <div className="mb-lg">
+      {/* Reduce bottom margin on category badge */}
+      <div className="mb-4">
         <span className="bg-brand-blue-light text-brand-blue px-sm py-xs rounded-sm text-xs font-medium uppercase tracking-wide">
           {tool.category}
         </span>
       </div>
 
       {/* Action buttons */}
-      <div className="flex gap-sm">
+      <div className="flex gap-3 mt-auto">
         {tool.links.primary && (
           <Button 
             variant="primary" 
@@ -182,8 +198,8 @@ export default function ToolCard({
 
       {/* Metadata */}
       {tool.metadata && (
-        <div className="mt-lg pt-lg border-t border-square-gray-light">
-          <div className="flex justify-between items-center text-xs text-square-gray">
+        <div className="mt-6 pt-4 border-t border-gray-200">
+          <div className="flex justify-between items-center text-xs text-gray-900">
             <span>Team: {tool.metadata.team}</span>
             <span>v{tool.metadata.version}</span>
           </div>

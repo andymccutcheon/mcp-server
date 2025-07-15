@@ -7,4 +7,8 @@ export default defineConfig({
   server: {
     port: 3000,
   },
-}) 
+  build: {
+    outDir: 'static', // Output directly to static folder
+    emptyOutDir: true,
+  },
+})

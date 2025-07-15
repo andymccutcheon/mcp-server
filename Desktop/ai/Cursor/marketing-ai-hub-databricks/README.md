@@ -197,3 +197,53 @@ yarn build && python app.py
 ## 📄 License
 
 This project is configured for use with Databricks Apps platform.
+
+## Marketing AI Hub - Databricks
+
+A comprehensive platform for exploring and utilizing AI tools for marketing purposes.
+
+### Features
+
+- **Tool Discovery**: Browse and search through available AI tools for marketing
+- **Documentation**: Access detailed documentation for each tool
+- **Favorites**: Save your most-used tools for quick access
+- **AI Requests Intake**: Submit requests for new AI tools or features (now with Google Forms integration!)
+
+### New: Google Forms Integration
+
+The AI Requests Intake form now integrates with Google Forms, providing:
+- Reliable data storage in Google Sheets
+- Improved analytics and tracking
+- Direct access to submissions via Google Forms
+
+To configure the Google Forms integration:
+1. See [GOOGLE_FORMS_SETUP.md](./GOOGLE_FORMS_SETUP.md) for detailed instructions
+2. A demo form is available for testing at [GOOGLE_FORM_DEMO.md](./GOOGLE_FORM_DEMO.md)
+
+### Getting Started
+
+```bash
+# Install dependencies
+npm install
+
+# Start development server
+npm run dev
+
+# Build for production
+npm run build
+```
+
+### Project Structure
+
+- `src/`: Source code
+  - `components/`: React components
+  - `data/`: Content and data files
+  - `utils/`: Utility functions, including the new Google Forms service
+
+### Deployment
+
+This project can be deployed on Databricks, AWS, or any platform that supports static React apps.
+
+### License
+
+Internal use only. All rights reserved.

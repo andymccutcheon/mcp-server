@@ -1,43 +1,32 @@
-# Node.js development files (not needed for deployment)
+# Exclude Node.js dependencies that cause deployment conflicts
+node_modules/
+node_modules/**
 package.json
 package-lock.json
 yarn.lock
-node_modules/
-.yarn/
 
-# React source files (we deploy the built version in react_build/)
+# Exclude development files
+.DS_Store
+**/.DS_Store
+*.log
+.env
+.env.*
+
+# Exclude React source (only deploy built files)
 src/
 public/
-index.html
-
-# Build configuration files (not needed at runtime)
-vite.config.ts
 tsconfig.json
+vite.config.ts
 tailwind.config.js
 postcss.config.js
 
-# Development and IDE files
-.vscode/
-.idea/
-*.log
-.env
-.env.local
-.env.development
-.env.production
+# Exclude large RTF files mentioned in docs
+*.rtf
+**/*.rtf
+**/rtf/
 
-# Git and version control
-.git/
-.gitignore
-
-# macOS files
-.DS_Store
-
-# Documentation (optional - comment out if you want to include)
+# Exclude documentation and development folders
+design-docs/
 databricks/
-README.md
-
-# Only include essential files for Databricks Apps:
-# - app.py (Flask backend)
-# - app.yaml (Databricks config)
-# - requirements.txt (Python deps)
-# - react_build/ (built React frontend) 
+.git/
+README.md 

@@ -10,8 +10,8 @@ interface SidebarProps {
   onStatusSelect: (status?: ToolStatus) => void;
   onClose: () => void;
   onNavigateHome?: () => void;
-  onNavigateToView?: (view: 'home' | 'products' | 'ai-research-feed' | 'ai-launch-feed' | 'ai-requests-intake' | 'who-we-are' | 'admin' | 'articles' | 'ai-glossary') => void;
-  currentView?: 'home' | 'products' | 'ai-research-feed' | 'ai-launch-feed' | 'ai-requests-intake' | 'who-we-are' | 'admin' | 'articles' | 'ai-glossary';
+  onNavigateToView?: (view: 'home' | 'products' | 'favorites' | 'ai-research-feed' | 'ai-launch-feed' | 'ai-requests-intake' | 'who-we-are' | 'admin' | 'articles' | 'ai-glossary') => void;
+  currentView?: 'home' | 'products' | 'favorites' | 'ai-research-feed' | 'ai-launch-feed' | 'ai-requests-intake' | 'who-we-are' | 'admin' | 'articles' | 'ai-glossary';
 }
 
 const productCategories: ToolCategory[] = [
@@ -29,8 +29,8 @@ const mainPages = [
 
 const contentPages = [
   'Articles',
-  'AI Research Feed',
-  'AI Glossary',
+ // 'AI Research Feed',
+ // 'AI Glossary',
 ];
 
 export default function Sidebar({
@@ -61,7 +61,8 @@ export default function Sidebar({
       'AI Research Feed': 'ai-research-feed',
       'AI Launch Feed': 'ai-launch-feed',
       'AI Requests/Intake': 'ai-requests-intake',
-      'Who We Are': 'who-we-are'
+      'Who We Are': 'who-we-are',
+      'Favorites': 'favorites'
     };
     const view = viewMap[page];
     if (view && onNavigateToView) {
@@ -73,7 +74,8 @@ export default function Sidebar({
     const viewMap: Record<string, Parameters<NonNullable<typeof onNavigateToView>>[0]> = {
       'Articles': 'articles',
       'AI Research Feed': 'ai-research-feed',
-      'AI Glossary': 'ai-glossary'
+      'AI Glossary': 'ai-glossary',
+      'Favorites': 'favorites'
     };
     const view = viewMap[page];
     if (view && onNavigateToView) {
@@ -96,7 +98,7 @@ export default function Sidebar({
         className={clsx(
           'bg-white transition-all duration-200 ease-in-out overflow-y-auto flex-shrink-0 min-h-screen',
           {
-            'w-64': isOpen,
+            'w-56': isOpen,
             'w-0 md:w-0': !isOpen,
           }
         )}
@@ -129,7 +131,7 @@ export default function Sidebar({
                   'w-full text-left px-4 py-2 text-sm rounded-md transition-all duration-200 ease-in-out flex items-center gap-2',
                   {
                     'bg-blue-50 text-blue-600 font-medium': currentView === 'home',
-                    'text-gray-600 hover:bg-gray-100 hover:text-gray-900': currentView !== 'home',
+                    'text-gray-900 hover:bg-gray-100 hover:text-gray-900': currentView !== 'home',
                   }
                 )}
               >
@@ -149,7 +151,7 @@ export default function Sidebar({
                     'w-full flex items-center justify-between px-4 py-2 text-sm font-medium rounded-md transition-all duration-200 ease-in-out',
                     {
                       'bg-blue-50 text-blue-600': currentView === 'products',
-                      'text-gray-600 hover:bg-gray-100 hover:text-gray-900': currentView !== 'products',
+                      'text-gray-900 hover:bg-gray-100 hover:text-gray-900': currentView !== 'products',
                     }
                   )}
                 >
@@ -176,7 +178,7 @@ export default function Sidebar({
                           'w-full text-left px-4 py-2 text-sm rounded-md transition-all duration-200 ease-in-out',
                           {
                             'bg-blue-50 text-blue-600 font-medium': category === selectedCategory && currentView === 'products',
-                            'text-gray-600 hover:bg-gray-100 hover:text-gray-900': !(category === selectedCategory && currentView === 'products'),
+                            'text-gray-900 hover:bg-gray-100 hover:text-gray-900': !(category === selectedCategory && currentView === 'products'),
                           }
                         )}
                       >
@@ -195,7 +197,7 @@ export default function Sidebar({
                     'w-full flex items-center justify-between px-4 py-2 text-sm font-medium rounded-md transition-all duration-200 ease-in-out',
                     {
                       'bg-blue-50 text-blue-600': currentView === 'articles' || currentView === 'ai-research-feed' || currentView === 'ai-glossary',
-                      'text-gray-600 hover:bg-gray-100 hover:text-gray-900': currentView !== 'articles' && currentView !== 'ai-research-feed' && currentView !== 'ai-glossary',
+                      'text-gray-900 hover:bg-gray-100 hover:text-gray-900': currentView !== 'articles' && currentView !== 'ai-research-feed' && currentView !== 'ai-glossary',
                     }
                   )}
                 >
@@ -225,7 +227,7 @@ export default function Sidebar({
                               (page === 'Articles' && currentView === 'articles') ||
                               (page === 'AI Research Feed' && currentView === 'ai-research-feed') ||
                               (page === 'AI Glossary' && currentView === 'ai-glossary'),
-                            'text-gray-600 hover:bg-gray-100 hover:text-gray-900': 
+                            'text-gray-900 hover:bg-gray-100 hover:text-gray-900': 
                               !((page === 'Articles' && currentView === 'articles') ||
                                 (page === 'AI Research Feed' && currentView === 'ai-research-feed') ||
                                 (page === 'AI Glossary' && currentView === 'ai-glossary')),
@@ -257,7 +259,7 @@ export default function Sidebar({
                       'w-full text-left px-4 py-2 text-sm rounded-md transition-all duration-200 ease-in-out',
                       {
                         'bg-blue-50 text-blue-600 font-medium': currentView === pageView,
-                        'text-gray-600 hover:bg-gray-100 hover:text-gray-900': currentView !== pageView,
+                        'text-gray-900 hover:bg-gray-100 hover:text-gray-900': currentView !== pageView,
                       }
                     )}
                   >

@@ -1,0 +1,84 @@
+{
+  "title": "Metapod — One-Click Prompt Perfection",
+  "sections": [
+    {
+      "section_title": "Document Metadata",
+      "content": {
+        "metadata": [
+          {
+            "label": "Author",
+            "value": "Andy McCutcheon"
+          },
+          {
+            "label": "Date",
+            "value": "Jun 26, 2025"
+          },
+          {
+            "label": "Links",
+            "value": "go/Metapod"
+          }
+        ]
+      }
+    },
+    {
+      "section_title": "What Metapod Is",
+      "content": {
+        "introduction": "Have you ever watched two people ask the same AI for help—and one gets gold while the other gets gibberish? The secret isn't luck; it's prompt engineering—a fancy term for "knowing exactly how to ask so the AI nails the answer." Crafting that perfect ask takes time, practice, and a dash of tech know-how.",
+        "description": "That's where Metapod steps in. Think of it as a built-in speechwriter + translator that evens the playing field:",
+        "comparison": {
+          "without_metapod": [
+            "You guess at wording, hope for the best.",
+            "Results vary—sometimes brilliant, sometimes blah.",
+            "You tinker, re-ask, or give up."
+          ],
+          "with_metapod": [
+            "You type your idea in plain English.",
+            "Metapod rewrites on the spot into a superprompt—concise, crystal-clear, and AI-friendly.",
+            "Copy-paste (or auto-run) and enjoy consistently strong answers."
+          ]
+        },
+        "summary": "In short, Metapod removes the "are my prompts good enough?" question. Whether you're a seasoned pro or a total newcomer, you get the same high-quality outcome—every single time."
+      }
+    },
+    {
+      "section_title": "Where to Find Metapod",
+      "content": {
+        "eligibility": "Who gets it? Every Block teammate with a ChatGPT Enterprise license.",
+        "methods": [
+          {
+            "title": "Method 1: Open Metapod Directly",
+            "steps": [
+              "From the GPTs menu, choose Metapod.",
+              "Enter your request; hit Generate.",
+              "Copy the superprompt.",
+              "Paste it into ChatGPT, Goose, Claude, Gemini—wherever you like."
+            ],
+            "benefit": "Why this rocks: Perfect for saving, tweaking, or sharing prompts company‑wide."
+          },
+          {
+            "title": "Method 2: @Mention Inside Any Chat",
+            "prerequisites": [
+              "The very first time you use Metapod, open it from the GPTs menu so it registers in your workspace. After that single visit, you can summon it from any chat.",
+              "Heads‑up: @mentioning custom GPTs only works when your current chat model is GPT‑4 (check the model selector at the top left)."
+            ],
+            "steps": [
+              "Prime Metapod: Open it once (only needed the first time) and then return to your existing chat.",
+              "In any GPT‑4 ChatGPT or Custom GPT session, type @Metapod and add your plain‑English request in the same message.",
+              "Metapod replies with a superprompt.",
+              "Click ✕ to dismiss Metapod's cameo.",
+              "Send "Execute the above prompt." ChatGPT runs with it—done!"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "section_title": "BUT WAIT….THERE'S MORE",
+      "content": {
+        "introduction": "As good as Metapod is….what if it was….better? Well wonder no more.",
+        "enhancement": "If you ever get an output from Metapod and thought:  \n\"Okay cool…but could this be an even better prompt?\" \n\nYou can just plop it into go/butterfree",
+        "butterfree_description": "What is Butterfree, you ask? Butterfree is the next evolution of Metapod which when prompted will perform a comprehensive gap-analysis and optimization audit…emerging with an even more finely-tuned, production ready system-prompt."
+      }
+    }
+  ]
+}

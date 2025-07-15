@@ -1,0 +1,268 @@
+{
+  "title": "Picasso: AI-Powered Content Assistant for Square Marketers",
+  "sections": [
+    {
+      "section_title": "📣 TL;DR",
+      "content": {
+        "description": "Picasso is your AI-powered content assistant — built for Square marketers who need fast, high-quality, on-brand campaign copy without starting from scratch.",
+        "key_points": [
+          "Delivers 5 content variants per prompt, tailored to product, audience, and campaign stage",
+          "Outputs are scored using Square's historical performance data",
+          "Requires normal legal review like any other marketing asset"
+        ],
+        "quick_links": [
+          {
+            "title": "Picasso Quick Start Guide & Best Practices",
+            "url": "https://www.notion.so/Picasso-Quick-Start-Guide-Best-Practices-1eb70293beed805c9de1f109a04bc2ff?pvs=21"
+          },
+          {
+            "title": "Picasso UI Tour",
+            "url": "https://www.notion.so/Picasso-UI-Tour-1ec70293beed806f94f0fb33e64f80e8?pvs=21"
+          },
+          {
+            "title": "Picasso Prompt Guide",
+            "url": "https://www.notion.so/Picasso-Prompt-Guide-1eb70293beed80219e54ebd391760354?pvs=21"
+          },
+          {
+            "title": "FAQ",
+            "url": "https://www.notion.so/FAQ-1eb70293beed80d68b1fcbf375a79491?pvs=21"
+          }
+        ]
+      }
+    },
+    {
+      "section_title": "🚀 What Is Picasso?",
+      "content": {
+        "description": "Picasso is Square's purpose-built AI content generation tool for marketers. While it leverages OpenAI's large language models, it goes far beyond what tools like ChatGPT can do on their own.",
+        "differentiators": [
+          {
+            "title": "Trained with Square-specific context",
+            "description": "Picasso retrieves relevant historical email and in-app message templates from past Square campaigns and combines them with your input prompt. This helps guide the generation process with content that's aligned to Square's brand voice, tone, and messaging strategy."
+          },
+          {
+            "title": "Optimized for conversion",
+            "description": "After OpenAI generates candidate messages, Picasso applies a first-party ML scoring model trained on Square's real campaign performance data to predict which messages are most likely to drive bottom-of-funnel (BoF) conversions."
+          },
+          {
+            "title": "Tailored for marketing execution",
+            "description": "Picasso understands the structure, components, and goals of lifecycle and acquisition campaigns at Square. It produces message variants with headlines, CTAs, and body copy that match marketing formats—not just generic AI text."
+          }
+        ],
+        "summary": "While ChatGPT can be a good general-purpose tool, Picasso is designed to meet the specific standards, objectives, and creative needs of Square marketers. You get faster workflows, on-brand content, and data-informed messaging—all without needing to start from scratch."
+      }
+    },
+    {
+      "section_title": "🧑‍🎨 Picasso is designed for",
+      "content": {
+        "target_users": [
+          {
+            "role": "PMMs",
+            "purpose": "who need high-quality copy to accelerate go-to-market execution"
+          },
+          {
+            "role": "Creative-constrained teams",
+            "purpose": "needing help scaling content creation"
+          },
+          {
+            "role": "Copywriters",
+            "purpose": "looking to create variants for A/B testing or kickstart ideation"
+          }
+        ],
+        "coming_soon": "Support for Lead Gen, Media Comms, Content Marketing, and Marketo-based campaigns is all in the works."
+      }
+    },
+    {
+      "section_title": "🧭 When to Use Picasso",
+      "content": {
+        "use_cases": [
+          "You want to generate content ideas fast",
+          "You need copy variants for testing",
+          "You're low on creative resources",
+          "You need reliable content that aligns with Square's brand voice, tone, and style guidelines"
+        ]
+      }
+    },
+    {
+      "section_title": "✨ Key Features",
+      "content": {
+        "features": [
+          {
+            "title": "Context-Aware Copy",
+            "description": "Uses Square's historical marketing templates to guide output"
+          },
+          {
+            "title": "Relative quality Score",
+            "description": "Ranks outputs with an ML model trained on real campaign performance"
+          },
+          {
+            "title": "Modular Output",
+            "description": "Choose specific components (e.g. subject line, CTA) or generate a full message"
+          },
+          {
+            "title": "Multi-Locale Support",
+            "description": "Generates content for both domestic and international campaigns, using locale-specific style guides"
+          },
+          {
+            "title": "Explainability",
+            "description": "Understand why a message is predicted to perform and how it aligns with brand style and tone guidelines"
+          },
+          {
+            "title": "Content Resets & Editing",
+            "description": "Tweak or regenerate content quickly as you iterate"
+          }
+        ]
+      }
+    },
+    {
+      "section_title": "💬 Give Feedback & Make Feature Requests",
+      "content": {
+        "description": "Help us improve Picasso! We're actively developing this product and want your input.",
+        "contact": {
+          "channel": "#picasso-users",
+          "url": "https://square.enterprise.slack.com/archives/C08R9G01U6P",
+          "note": "Whether it's bugs, ideas, or enhancements — we want to hear it."
+        }
+      }
+    },
+    {
+      "section_title": "🏁 Getting Started with Picasso",
+      "content": {
+        "steps": [
+          {
+            "step": "Visit go/picasso"
+          },
+          {
+            "step": "Choose your channel",
+            "details": "Email or In App"
+          },
+          {
+            "step": "Define your campaign details",
+            "details": "Lifecycle Stage, Product, Audience, Locale"
+          },
+          {
+            "step": "Select which message components to generate",
+            "details": "e.g. Subject Line, Paragraph 1, CTA"
+          },
+          {
+            "step": "Provide a prompt",
+            "template": "Write me an [EMAIL/IN APP] for [LIFECYCLE STAGE]-stage [AUDIENCE] sellers who haven't tried [PRODUCT]. Highlight benefits like [BENEFIT 1], [BENEFIT 2], [BENEFIT 3]."
+          },
+          {
+            "step": "Click \"Generate Copy\""
+          },
+          {
+            "step": "Review your 5 content versions",
+            "details": [
+              "High scores = predicted to perform well based on past Square campaigns",
+              "If you make any changes to Picasso's initial output, you can receive a new Relative Quality Score by clicking on the Evaluate Copy button",
+              "The evaluate copy button will only do something if you have made edits to the initially provided output"
+            ]
+          },
+          {
+            "step": "Use it!",
+            "details": [
+              "Copy, edit, or ask for new variants",
+              "Don't forget: content still requires legal and creative review before launch"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "section_title": "✅ Best Practices",
+      "content": {
+        "practices": [
+          "Leverage Picasso to speed up ideation, but always layer in your strategic goals",
+          "Test variants (subject lines, CTAs) to optimize performance",
+          "Use Explain to learn from Picasso's rationale for better prompts over time",
+          "Relative quality Score: Predicts strength based on past performance, not a CVR guarantee",
+          "Legal Review: Still required—follow standard processes"
+        ]
+      }
+    },
+    {
+      "section_title": "🖼️ General Guidance",
+      "content": {
+        "prompt_guidelines": [
+          {
+            "title": "1️⃣ Start by telling Picasso exactly what you want it to do",
+            "example": "Ex: \"Write me an email...\" or \"I want an email that...\""
+          },
+          {
+            "title": "2️⃣ Relevant keywords should be put in quotation marks",
+            "example": "Ex: \"Write me an email about \"National Coffee Day\" that talks about Square Loyalty and how it can help coffee shops attract and retain loyal customers\""
+          },
+          {
+            "title": "3️⃣ If there are key points you'd like to make, be sure to itemize them",
+            "example": "Ex: \"...make sure in the email that the following features are emphasized:\n1. Send invoices or estimates in seconds\n2. Set automatic payment reminders\n3. Add attachments and receipts\n4. Save card information securely\n5. Pay no monthly fees"
+          }
+        ],
+        "examples": {
+          "good_prompts": [
+            {
+              "prompt": "Write me an email to sellers who are not using Square Appointments...",
+              "strengths": [
+                "Starts by telling Picasso to \"Write an email\"",
+                "Key points to be highlighted are itemized",
+                "Square Product is explicitly named"
+              ]
+            }
+          ],
+          "bad_prompts": [
+            "\"Write an email to all Square sellers who use Loyalty\" - missing key information",
+            "\"Provide me with some content to encourage Sellers to keep using Square\" - missing key information",
+            "\"Top 10 reasons to use Square\" - very brief prompt",
+            "\"Write an email about llamas\" - not work-related",
+            "\"Write an email to the Food and Drinks MCC\" - MCC should be selected from dropdown"
+          ]
+        }
+      }
+    },
+    {
+      "section_title": "FAQ",
+      "content": {
+        "questions": [
+          {
+            "question": "How does Picasso work?",
+            "answer": "Picasso works by retrieving relevant historical templates based on your message description. We then augment the information in the historical templates with your message description as input to OpenAI. The historical templates provide context that helps OpenAI understand Square's style guide and tone. The outputs returned by OpenAI are then passed through a first-party machine learning model trained on Square's historical campaign performance data to predict BoF conversion probability."
+          },
+          {
+            "question": "My teammates and I have tried generating content for emails and in apps with ChatGPT before and weren't impressed with the results. Isn't this the same thing?",
+            "answer": "Picasso is not the same as ChatGPT. ChatGPT is unaware of Square's messaging style and performance. Picasso uses Square's historical marketing campaigns, tone and style guides, localization principles and more to provide highly-detailed context to guide the creation of messages."
+          },
+          {
+            "question": "How does Picasso adhere to Square's brand and style guidelines?",
+            "answer": "When a user enters their message request, Picasso retrieves relevant historical templates that have been approved by copywriters and have been used in real marketing campaigns. Picasso appends these previously delivered templates to the message request and prompts OpenAI to use them to learn Square's style and brand guidelines."
+          },
+          {
+            "question": "What locales can I use Picasso for?",
+            "answer": "Picasso is available for all domestic and international locales supported by Square. For campaigns targeting international sellers, Picasso doesn't just translate content—it consults localization guidelines tailored to each individual locale, ensuring that messaging is culturally appropriate, aligned to regional norms, and reflective of Square's brand voice globally."
+          },
+          {
+            "question": "I'm looking to create both text and images for my communications, will Picasso ever offer images?",
+            "answer": "Picasso recommends images from similar campaigns in the past but it does not currently create images. Image creation is on the Picasso roadmap but the timeline for that addition is not currently set."
+          },
+          {
+            "question": "What is Picasso's Conversion Quality Score?",
+            "answer": {
+              "not": "It is not a prediction of the conversion rate of your Picasso-generated campaign. That is to say, if the Conversion Quality Score is 18% — you should not expect an 18% conversion rate for your campaign.",
+              "is": "A data-driven indication of how strong the generated content is based on the prompt and Square historical data. More specifically, the score represents the likelihood that some sellers in the selected MCC would have a BoF conversion for the selected product were they to receive the specific email variant."
+            }
+          },
+          {
+            "question": "I edited the copy by adding gibberish and saw an improvement in the Quality Score. Why is that?",
+            "answer": "Picasso is trained on valid historical email or in-app campaign templates for Square. When you add content that is not valid for a Square marketing campaign, Picasso will still make a prediction for the quality score, but this prediction is arbitrary because Picasso has low confidence in the edited copy since it hasn't seen such examples in its training."
+          },
+          {
+            "question": "Do I have to get legal approval for all Picasso-generated content?",
+            "answer": "Any marketing copy generated by Picasso should follow the same established review process in place for our marketing messaging. Whether campaign copy has been generated by a copywriter, PMM, or Picasso…it should undergo the same legal review process you and your team currently use to ensure the same high standards for all content, whether manually or AI-generated."
+          },
+          {
+            "question": "Do we share our 1P data with OpenAI?",
+            "answer": "No, we do not. All first-party Square data is handled in-house and is not sent to OpenAI. Moreover, we take steps to remove any PII that may be contained in the historical templates we include to OpenAI to provide more context."
+          }
+        ]
+      }
+    }
+  ]
+}

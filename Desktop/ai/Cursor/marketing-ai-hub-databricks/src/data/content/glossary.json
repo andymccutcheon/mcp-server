@@ -1,0 +1,14 @@
+{
+  "terms": {
+    "LLMs": "Large Language Model - AI system trained on vast amounts of text data to understand and generate human-like text",
+    "LLM search": "Using Large Language Models like ChatGPT, Claude, or Perplexity to find information instead of traditional search engines like Google",
+    "API": "Application Programming Interface - a set of protocols and tools for building software applications",
+    "GPT": "Generative Pre-trained Transformer - a type of large language model architecture",
+    "Claude": "Anthropic's AI assistant powered by constitutional AI training methods",
+    "Fine-tuning": "The process of adapting a pre-trained AI model for specific tasks or domains", 
+    "Custom GPT": "A custom AI model trained on a specific dataset or task",
+    "Prompt Engineering": "The process of designing and optimizing prompts to guide AI models to generate desired outputs",
+    "Prompt": "A set of instructions or instructions for an AI model to generate a desired output",
+    "Prompting": "The process of designing and optimizing prompts to guide AI models to generate desired outputs"
+  }
+} 

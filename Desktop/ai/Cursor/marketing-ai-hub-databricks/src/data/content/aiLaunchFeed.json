@@ -1,17 +1,9 @@
 {
   "pageHeader": {
     "title": "AI Launch Feed",
-    "description": "Stay informed about the latest AI tool launches, feature updates, and product announcements across the industry."
+    "description": "Stay informed about the latest AI tool launches, feature updates, and more from the Square Marketing AI team."
   },
   "stats": [
-    {
-      "value": 12,
-      "label": "New Launches This Month"
-    },
-    {
-      "value": 8,
-      "label": "Major Updates"
-    },
     {
       "value": 5,
       "label": "Beta Programs"
@@ -23,49 +15,46 @@
   ],
   "launches": [
     {
-      "status": "New",
-      "statusColor": "bg-green-100 text-green-800",
-      "company": "OpenAI",
-      "date": "Today",
-      "title": "GPT-4 Turbo with Vision",
-      "description": "Enhanced multimodal capabilities for processing images alongside text, opening new possibilities for creative marketing content generation.",
-      "tags": ["Multimodal", "Content Generation"]
-    },
-    {
-      "status": "Updated",
+      "status": "New Tool",
       "statusColor": "bg-blue-100 text-blue-800",
-      "company": "Anthropic",
-      "date": "2 days ago",
-      "title": "Claude 2.1 - Extended Context",
-      "description": "Massive context window expansion to 200K tokens, allowing for analysis of entire marketing campaigns and brand guidelines in a single conversation.",
-      "tags": ["Language Models", "Analysis"]
+      "company": "Patrick Tangphao",
+      "date": "7.09.2025",
+      "title": "Kakuna",
+      "description": "Metaprompting Assistant for Image Generation",
+      "tags": ["CustomGPT", "Image Generation"],
+      "icon": "https://commsplat-prod-c.squarecdn.com/18941f3d-580e-4dd1-8d6b-3849319d816c.png",
+      "iconBg": "bg-blue-100",
+      "iconColor": "text-blue-600",
+      "additionalInfo": "📊 Performance Benchmarks • Available in Console",
+      "link": "/product/kakuna"
     },
     {
-      "status": "Beta",
-      "statusColor": "bg-yellow-100 text-yellow-800",
-      "company": "Google",
-      "date": "1 week ago",
-      "title": "Bard Advanced with Workspace Integration",
-      "description": "Deep integration with Google Workspace tools, enabling AI-powered collaboration directly within Docs, Sheets, and Slides for marketing teams.",
-      "tags": ["Productivity", "Integration"]
-    },
-    {
-      "status": "New",
-      "statusColor": "bg-green-100 text-green-800",
-      "company": "Adobe",
-      "date": "2 weeks ago",
-      "title": "Firefly 2.0 Commercial License",
-      "description": "Second generation of Adobe's generative AI with enhanced commercial licensing, specifically designed for marketing and advertising use cases.",
-      "tags": ["Creative", "Commercial"]
-    },
-    {
-      "status": "Updated",
+      "status": "New Tool",
       "statusColor": "bg-blue-100 text-blue-800",
-      "company": "HubSpot",
-      "date": "3 weeks ago",
-      "title": "AI Campaign Assistant 3.0",
-      "description": "Major update to HubSpot's AI tools with advanced email personalization, A/B testing automation, and predictive lead scoring improvements.",
-      "tags": ["Marketing Automation", "Personalization"]
+      "company": "Andy McCutcheon",
+      "date": "7.07.2025",
+      "title": "Metapod",
+      "description": "Transform plain English requests into perfectly engineered AI prompts for consistently excellent results across any AI tool.",
+      "tags": ["CustomGPT", "Prompt Engineering"],
+      "icon": "https://commsplat-prod-c.squarecdn.com/365adc50-5ca7-4cc9-8f99-58af98ecfd3f.jpg",
+      "iconBg": "bg-purple-100",
+      "iconColor": "text-purple-600",
+      "additionalInfo": "🎯 Marketing Focus • Beta Available",
+      "link": "/product/metapod"
+    },
+    {
+      "status": "New Tool",
+      "statusColor": "bg-blue-100 text-blue-800",
+      "company": "James Schoen",
+      "date": "6.27.2025",
+      "title": "GTM Co-Pilot",
+      "description": "Direct integration allowing marketers to generate ad copy, headlines, and campaign strategies using Bard's conversational AI capabilities within Google Ads interface.",
+      "tags": ["Productivity", "Integration"],
+      "icon": "https://commsplat-prod-c.squarecdn.com/a05532b3-f7e5-4cea-9c61-6942e64511ce.png",
+      "iconBg": "bg-orange-100",
+      "iconColor": "text-orange-600",
+      "additionalInfo": "🎯 Direct Integration • Rolling out globally",
+      "link": "/product/gtm-copilot"
     }
   ],
   "upcomingReleases": [

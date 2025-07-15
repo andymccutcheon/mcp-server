@@ -1,0 +1,128 @@
+{
+  "title": "LFC Templates: User Guide",
+  "sections": [
+    {
+      "section_title": "📌 Overview",
+      "content": {
+        "description": "LFC Templates is a lightweight internal web application that allows users to preview and QA Iterable email and in-app templates by entering a Template ID or Campaign ID. It renders content with correct styles, reveals metadata, and provides direct links to Iterable and Looker for campaign performance insights."
+      }
+    },
+    {
+      "section_title": "🎯 Key Features",
+      "content": {
+        "features": [
+          {
+            "title": "1. Template Preview",
+            "capabilities": [
+              "Supports both Email and In-App formats.",
+              "Dynamically renders styles based on the in-app message_format (e.g., banner, dialog, tile).",
+              "Accurately simulates real delivery behavior for QA."
+            ]
+          },
+          {
+            "title": "2. Campaign ID Lookup",
+            "capabilities": [
+              "Enter a Campaign ID to auto-populate the corresponding Template ID.",
+              "Pulls from a connected Google Sheet."
+            ]
+          },
+          {
+            "title": "3. Metadata Display",
+            "capabilities": {
+              "displays_and_links": [
+                "Template ID and Campaign ID (clickable to open in Iterable)",
+                "Creator, Subject, Preheader, Sender",
+                "\"View performance in Looker\" (if a Campaign ID is present)"
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "section_title": "✅ Access Requirements",
+      "content": {
+        "requirements": [
+          {
+            "requirement": "App Host",
+            "details": "Google Apps Script web app"
+          },
+          {
+            "requirement": "Authentication",
+            "details": "Must be deployed as \"Execute as me\""
+          },
+          {
+            "requirement": "API Keys Required",
+            "details": "ITERABLE_API_KEY (required)\nOPENAI_API_KEY (optional)"
+          },
+          {
+            "requirement": "Connected Sheet",
+            "details": "Campaign-to-template mapping (editable in lookupTemplateIdFromCampaign())"
+          }
+        ]
+      }
+    },
+    {
+      "section_title": "🚀 How to Use",
+      "content": {
+        "steps": [
+          {
+            "title": "Step 1: Launch the App",
+            "instructions": [
+              "Open the deployed web app in your browser."
+            ]
+          },
+          {
+            "title": "Step 2: Preview a Template",
+            "instructions": [
+              "Enter either a Template ID or a Campaign ID.",
+              "If Campaign ID is entered, the app looks up the corresponding Template ID."
+            ]
+          },
+          {
+            "title": "Step 3: Review the Template",
+            "instructions": [
+              "The preview displays the template with full in-app styling logic.",
+              "Metadata appears in the sidebar.",
+              "Quick links to Iterable and Looker open in new tabs."
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "section_title": "⚙️ Setup Instructions (for Admins)",
+      "content": {
+        "steps": [
+          "Copy the Google Apps Script project.",
+          "Paste in Code.gs and index.html.",
+          {
+            "title": "Set Script Properties:",
+            "items": [
+              "ITERABLE_API_KEY (required)",
+              "OPENAI_API_KEY (optional)"
+            ]
+          },
+          "Connect a Google Sheet to the lookupTemplateIdFromCampaign() function.",
+          {
+            "title": "Deploy the app as a Web App:",
+            "items": [
+              "Choose \"Execute as me\"",
+              "Set access to \"Anyone\""
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "section_title": "💡 Notes",
+      "content": {
+        "notes": [
+          "Supports all known in-app message_format values, including: billboard, dialog, standard notification, banner, etc.",
+          "Campaigns with template IDs using {{...}} placeholders are filtered out.",
+          "Looker links are hidden if no Campaign ID is available."
+        ]
+      }
+    }
+  ]
+}

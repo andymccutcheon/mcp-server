@@ -1,51 +1,43 @@
-from flask import Flask, send_from_directory, jsonify, request
+import os
+from flask import Flask, send_from_directory, jsonify
 
-# Create Flask app with static folder pointing to react_build
-app = Flask(__name__, static_folder="react_build")
+# Create Flask app
+app = Flask(__name__)
 
-def get_user_info():
-    """Extract user information from Databricks Apps headers"""
-    return {
-        'user_id': request.headers.get('X-Forwarded-User'),
-        'username': request.headers.get('X-Forwarded-Preferred-Username'),
-        'email': request.headers.get('X-Forwarded-Email'),
-        'client_ip': request.headers.get('X-Real-Ip'),
-        'request_id': request.headers.get('X-Request-Id'),
-        'host': request.headers.get('X-Forwarded-Host')
-    }
+@app.route('/')
+def home():
+    # Use static folder as per Databricks best practices
+    static_path = 'static'
+    index_file = os.path.join(static_path, 'index.html')
+    
+    if os.path.exists(index_file):
+        return send_from_directory(static_path, 'index.html')
+    else:
+        return f"<h1>Marketing AI Hub v2.0</h1><p>Static build not found at {static_path}</p><p>Files in current dir: {os.listdir('.')}</p>"
 
-@app.route("/")
-def serve_index():
-    """Serve the React app"""
-    return send_from_directory("react_build", "index.html")
-
-@app.route("/assets/<path:filename>")
-def serve_assets(filename):
-    """Serve React app assets"""
-    return send_from_directory("react_build/assets", filename)
-
-@app.route("/api/health")
-def health_check():
-    """Health check endpoint"""
+@app.route('/health')
+def health():
     return jsonify({
-        "status": "healthy", 
-        "app": "Marketing AI Hub",
-        "version": "1.0.0"
+        "status": "healthy",
+        "version": "FINAL-TEST-2025-06-09",
+        "static_exists": os.path.exists('static'),
+        "index_exists": os.path.exists('static/index.html'),
+        "current_files": os.listdir('.'),
+        "static_files": os.listdir('static') if os.path.exists('static') else []
     })
 
-@app.route("/api/user")
-def api_user():
-    """API endpoint to get user information"""
-    user_info = get_user_info()
-    return jsonify(user_info)
+@app.route('/assets/<path:filename>')
+def assets(filename):
+    return send_from_directory('static/assets', filename)
 
-@app.route("/api/headers")
-def api_headers():
-    """Debug endpoint to view all headers"""
-    return jsonify(dict(request.headers))
-
-# Catch-all route for React Router
-@app.route("/<path:path>")
+@app.route('/<path:path>')
 def catch_all(path):
-    """Serve React app for all other routes (SPA routing)"""
-    return send_from_directory("react_build", "index.html") 
+    # For React Router - serve index.html for all routes
+    if os.path.exists('static/index.html'):
+        return send_from_directory('static', 'index.html')
+    else:
+        return f"File not found: {path}"
+
+if __name__ == '__main__':
+    port = int(os.environ.get('DATABRICKS_APP_PORT', 8000))
+    app.run(host='0.0.0.0', port=port, debug=False) 

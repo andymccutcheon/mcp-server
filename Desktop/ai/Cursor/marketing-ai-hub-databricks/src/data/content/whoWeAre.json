@@ -9,22 +9,22 @@
   },
   "leadership": [
 	{
-	  "name": "Patrick Ptangphao",
-	  "role": "Marketing AI",
+	  "name": "Patrick Tangphao",
+	  "role": "",
 	  "icon": "https://commsplat-prod-c.squarecdn.com/3ea00702-f205-43cf-b0c6-4f5113646ec5.png",
-	  "bio": "Leading AI strategy and implementation across Square's marketing organization."
+	  "bio": "As our resident head AI technical expert, Patrick is the true brains of the operation, continuously exploring emerging capabilities and identifying high-impact opportunities. He connects the art of the possible - and, sometimes, what seems impossible - with real business needs, fueling the team's innovation pipeline."
 	},
 	{
 	  "name": "Sally Zhang",
-	  "role": "Marketing AI",
+	  "role": "",
 	  "icon": "https://commsplat-prod-c.squarecdn.com/153e7173-e294-41f6-9ac3-8076ba3edd27.png",
-	  "bio": "Leading AI strategy and implementation across Square's marketing organization."
+	  "bio": "If you haven't heard it from Sally, you will soon. Sally wields her proverbial megaphone to ensure every experiment, tool, and breakthrough from our small but extremely mighty AI Team is delivered to the Marketing org in a clear, organized, and actionable way."
 	},
 	{
 	  "name": "Andy McCutcheon",
-	  "role": "AI Research Lead",
+	  "role": "",
 	  "icon": "https://commsplat-prod-c.squarecdn.com/b2b4f626-b980-47b8-a203-04fd3e1c67d7.png",
-	  "bio": "Leading AI strategy and implementation across Square's marketing organization."
+	  "bio": "Andy partners across the marketing organization to identify blockers and unlock new capabilities through scalable, user-first solutions. As both architect and developer, he brings together technical fluency and marketer empathy—turning organizational friction into automation, acceleration, and impact. He even designed and developed the Marketing AI Hub itself!"
 	}
   ],
   "values": [
@@ -78,7 +78,7 @@
 	  "icon": "📅",
 	  "title": "Office Hours",
 	  "description": "Join our weekly office hours to discuss ideas, use cases or anything else that is on your mind.",
-	  "buttonText": "Tuesdays from 8:30 PT and 4:30 PT",
+	  "buttonText": "Tuesdays @ 4:30 PM PT & Wednesdays @ 8:30 AM PT",
 	  "link": ""
 	}
   ]

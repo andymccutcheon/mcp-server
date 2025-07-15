@@ -9,8 +9,10 @@ export interface Tool {
   links: {
     primary?: string;
     documentation?: string;
-    repository?: string;
+    github?: string;
   };
+  launchDate?: string;
+  owner?: string;
   metadata?: {
     lastUpdated?: string;
     team?: string;

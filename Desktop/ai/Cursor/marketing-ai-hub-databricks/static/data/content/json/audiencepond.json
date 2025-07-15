@@ -1,0 +1,122 @@
+{
+  "title": "🪷 Audience Pond User Guide",
+  "sections": [
+    {
+      "section_title": "Overview",
+      "content": {
+        "description": "Audience Pond is an internal, client-only web application that lets Square's Marketing and Lifecycle teams visually build segmented merchant audiences using a drag-and-drop interface. It produces clean, Snowflake-compatible SQL queries that are exportable and ingestible by AudienceGen—no backend or SQL knowledge required."
+      }
+    },
+    {
+      "section_title": "Key Capabilities",
+      "content": {
+        "features": [
+          "Drag-and-drop interface to build audience segments",
+          "Visual grouping of conditions with AND/OR logic",
+          "Support for multi-select, boolean, and date fields",
+          "Real-time SQL generation and preview",
+          "Copy-to-clipboard and link-out to AudienceGen"
+        ]
+      }
+    },
+    {
+      "section_title": "Who Should Use It",
+      "content": {
+        "user_types": [
+          {
+            "persona": "Lifecycle Marketer",
+            "role": "Campaign planner",
+            "primary_goal": "Build and launch custom audiences quickly"
+          },
+          {
+            "persona": "Data Analyst",
+            "role": "SQL-proficient reviewer",
+            "primary_goal": "Validate or adapt exportable queries"
+          },
+          {
+            "persona": "Growth Engineer",
+            "role": "Integration enabler",
+            "primary_goal": "Pass queries into downstream campaign systems (e.g., AudienceGen)"
+          }
+        ]
+      }
+    },
+    {
+      "section_title": "Using Audience Pond",
+      "content": {
+        "steps": [
+          {
+            "title": "Step 1: Add Fields",
+            "instructions": [
+              "Drag fields from the Field Palette into the Conditions Panel.",
+              "Each dropped field becomes a Condition Card inside a Group Card."
+            ]
+          },
+          {
+            "title": "Step 2: Configure Conditions",
+            "instructions": [
+              "Choose your condition type:",
+              {
+                "condition_types": [
+                  {
+                    "type": "Date",
+                    "description": "Select a range using calendar inputs."
+                  },
+                  {
+                    "type": "Boolean",
+                    "description": "Pick Yes/No (internally maps to 1/0)."
+                  },
+                  {
+                    "type": "Multi-select",
+                    "description": "Choose from defined values using a dropdown."
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "title": "Step 3: Combine Groups",
+            "instructions": [
+              "Add multiple condition groups using the ➕ Add Group button.",
+              "Each group supports AND/OR logic toggles."
+            ]
+          },
+          {
+            "title": "Step 4: Generate SQL",
+            "instructions": [
+              "Click Generate SQL.",
+              "Output appears in both a <div> for preview and <textarea> for easy copying."
+            ]
+          },
+          {
+            "title": "Step 5: Export or Continue",
+            "instructions": [
+              "Click Copy SQL to save the query.",
+              "Use the \"Swim over to AudienceGen\" CTA to move into campaign workflows with the query pre-filled."
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "section_title": "Tips & Behavior Notes",
+      "content": {
+        "tips": [
+          "Groups maintain a visible height even when empty—drop zones are always accessible.",
+          "Fields that require JOINs (e.g., merchant dimensions) are handled automatically in SQL generation.",
+          "Drag-and-drop is powered by Sortable.js; dropdowns by Choices.js."
+        ]
+      }
+    },
+    {
+      "section_title": "Known Limitations",
+      "content": {
+        "limitations": [
+          "No support for persistent storage or nested subgroups in v2.",
+          "No real-time audience size or collaboration.",
+          "Fully client-side—no backend or user authentication."
+        ]
+      }
+    }
+  ]
+}

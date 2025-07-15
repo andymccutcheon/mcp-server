@@ -1,8 +1,9 @@
 import { Tool } from '../../types';
-import ToolCard from '../cards/ToolCard';
+import HomePageToolCard from '../cards/HomePageToolCard';
 import FeaturedContent from './FeaturedContent';
 import AILaunchFeedSidebar from '../common/AILaunchFeedSidebar';
 import { useNavigate } from 'react-router-dom';
+import articlesData from '../../data/content/articles.json';
 
 interface HomePageProps {
   tools: Tool[];
@@ -19,8 +20,23 @@ export default function HomePage({
 }: HomePageProps) {
   const navigate = useNavigate();
   
-  // Get top tools (Live Prototypes for now)
-  const topTools = tools.filter(tool => tool.category === 'Live Prototypes').slice(0, 3);
+  // Get top tools (Live Prototypes for now) - Show maximum 4 items
+  const topTools = tools.filter(tool => tool.category === 'Live Prototypes').slice(0, 4);
+
+  // Calculate dynamic stats
+  const totalProductsLaunched = tools.length;
+  const totalArticlesPublished = articlesData.articles.length;
+  
+  // Count unique contributing authors
+  const uniqueAuthors = new Set();
+  articlesData.articles.forEach(article => {
+    if (article.author.contributors) {
+      article.author.contributors.forEach(contributor => {
+        uniqueAuthors.add(contributor);
+      });
+    }
+  });
+  const totalContributingAuthors = uniqueAuthors.size;
 
   const handleArticleClick = (articleId: string) => {
     navigate(`/article/${articleId}`);
@@ -66,78 +82,77 @@ export default function HomePage({
   ];
 
   return (
-    <div className="flex flex-col xl:flex-row gap-8">
-      {/* Main Content Area - Scaled Down */}
-      <div className="flex-1 min-w-0 space-y-8">
+    <div className="flex flex-col xl:flex-row gap-12">
+      {/* Main Content Area - Properly Spaced */}
+      <div className="flex-1 min-w-0 space-y-12">
         {/* Featured Content Section */}
         <FeaturedContent onArticleClick={handleArticleClick} />
 
         {/* Highlighted Sections */}
-        <div className="grid gap-8">
+        <div className="grid gap-16">
           {/* Top Tools This Week */}
           <div>
-            <h3 className="text-xl font-semibold text-gray-900 mb-6 flex items-center gap-2">
+            <h3 className="text-2xl font-semibold text-gray-900 mb-8 flex items-center gap-3">
               🔥 Top Tools This Week
             </h3>
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6">
+            <div className="grid grid-cols-1 lg:grid-cols-2 2xl:grid-cols-3 gap-10 lg:gap-12">
               {topTools.map((tool) => (
-                <div key={tool.id} className="relative">
-                  <ToolCard
-                    tool={tool}
-                    isFavorited={favorites.includes(tool.id)}
-                    onFavoriteToggle={onFavoriteToggle}
-                  />
-                </div>
+                <HomePageToolCard key={tool.id} tool={tool} />
               ))}
             </div>
-          </div>
-
-          {/* AI Recommends */}
-          <div>
-            <h3 className="text-xl font-semibold text-gray-900 mb-6 flex items-center gap-2">
-              🤖 AI Recommends
-            </h3>
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-6">
-              <div className="bg-gradient-to-br from-red-50 to-pink-50 border border-red-200 rounded-lg p-6">
-                <div className="flex items-start gap-3 mb-4">
-                  <div className="w-8 h-8 bg-red-500 rounded-full flex items-center justify-center flex-shrink-0">
-                    <span className="text-white text-sm">💡</span>
-                  </div>
-                  <div>
-                    <h4 className="font-semibold text-gray-900 mb-2">Based on your recent activity</h4>
-                    <p className="text-gray-600 text-sm mb-4">
-                      Try the AudiencePond for advanced customer segmentation
-                    </p>
-                    <button className="text-red-600 hover:text-red-700 font-medium text-sm">
-                      Explore Tool →
-                    </button>
-                  </div>
-                </div>
-              </div>
-              <div className="bg-gradient-to-br from-purple-50 to-indigo-50 border border-purple-200 rounded-lg p-6">
-                <div className="flex items-start gap-3 mb-4">
-                  <div className="w-8 h-8 bg-purple-500 rounded-full flex items-center justify-center flex-shrink-0">
-                    <span className="text-white text-sm">📈</span>
-                  </div>
-                  <div>
-                    <h4 className="font-semibold text-gray-900 mb-2">Trending in your department</h4>
-                    <p className="text-gray-600 text-sm mb-4">
-                      Picasso is seeing increased adoption for content generation
-                    </p>
-                    <button className="text-purple-600 hover:text-purple-700 font-medium text-sm">
-                      Learn More →
-                    </button>
-                  </div>
-                </div>
-              </div>
+            
+            {/* View All Button */}
+            <div className="flex justify-center mt-8">
+              <button
+                onClick={() => navigate('/tools')}
+                className="bg-gradient-to-r from-gray-800 via-gray-900 to-black text-white px-8 py-4 rounded-lg font-medium hover:from-gray-700 hover:via-gray-800 hover:to-gray-900 transition-all duration-200 shadow-sm hover:shadow-md min-w-64"
+              >
+                View all apps & products
+              </button>
             </div>
           </div>
 
-          {/* Category Quick Links */}
-          <div>
-            <h3 className="text-xl font-semibold text-gray-900 mb-6">Explore by Category</h3>
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6">
-              {categoryLinks.map((category) => (
+          {/* 🤖 AI Recommends Section 
+          <section className="mb-8">
+            <div className="flex items-center gap-3 mb-8">
+              <span className="text-2xl">🤖</span>
+              <h2 className="text-2xl font-semibold text-gray-900">AI Recommends</h2>
+            </div>
+            
+            <div className="bg-gradient-to-r from-blue-50 to-indigo-50 border border-blue-200 rounded-xl p-8">
+              <div className="grid gap-8 md:grid-cols-2">
+                {/* Recommended Tools - You can customize these
+                <div className="bg-white rounded-lg p-8 shadow-sm border border-blue-100">
+                  <div className="flex items-center gap-4 mb-6">
+                    <div className="w-10 h-10 bg-blue-500 rounded-lg flex items-center justify-center">
+                      <span className="text-white text-sm font-semibold">AI</span>
+                    </div>
+                    <h3 className="font-semibold text-gray-900 text-xl">For ideation and visualization</h3>
+                  </div>
+                  <p className="text-gray-600 text-md mb-4 leading-relaxed">Check out Kakuna, a metaprompting assistant that helps transform your plain-English image concepts into structured, engine-ready prompts for consistent visual generation.</p>
+                  <div className="text-blue-600 font-medium text-md">Learn more →</div>
+                </div>
+                
+                <div className="bg-white rounded-lg p-8 shadow-sm border border-blue-100">
+                  <div className="flex items-center gap-4 mb-6">
+                    <div className="w-10 h-10 bg-green-500 rounded-lg flex items-center justify-center">
+                      <span className="text-white text-lg">🎯</span>
+                    </div>
+                    <h3 className="font-semibold text-gray-900 text-xl">For Audience Research</h3>
+                  </div>
+                  <p className="text-gray-600 text-md mb-4 leading-relaxed">Perfect for your current projects:</p>
+                  <div className="text-green-600 font-medium text-md">AudiencePond → Metapod</div>
+                </div>
+              </div>
+            </div>
+          </section>
+          */}
+          {/* Explore by Category Section */}
+          {/* <section className="mb-16">
+            <h2 className="text-2xl font-semibold text-gray-900 mb-8">Explore by Category</h2>
+            
+            <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+              {categoryLinks.slice(1).map((category) => (
                 <button
                   key={category.key}
                   onClick={() => onCategorySelect(category.key)}
@@ -153,30 +168,24 @@ export default function HomePage({
                 </button>
               ))}
             </div>
-          </div>
+          </section> */}
 
-          {/* Quick Stats */}
-          <div className="bg-gradient-to-r from-blue-600 to-indigo-600 text-white rounded-lg p-6">
-            <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 sm:gap-6 text-center">
-              <div>
-                <div className="text-2xl font-bold">{tools.length}</div>
-                <div className="text-sm opacity-90">Total Tools</div>
-              </div>
-              <div>
-                <div className="text-2xl font-bold">
-                  {tools.filter(t => t.category === 'Live Prototypes').length}
+          {/* Quick Stats Bar */}
+          <div className="bg-gradient-to-r from-gray-800 via-gray-900 to-black border-t border-gray-700 rounded-lg px-6 sm:px-8 lg:px-12 xl:px-16 py-8">
+            <div className="max-w-7xl mx-auto">
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-6 text-center">
+                <div>
+                  <div className="text-3xl font-bold text-blue-400">{totalProductsLaunched}</div>
+                  <div className="text-sm text-gray-300 mt-1">Products Launched</div>
                 </div>
-                <div className="text-sm opacity-90">Live Prototypes</div>
-              </div>
-              <div>
-                <div className="text-2xl font-bold">
-                  {tools.filter(t => t.category === 'Production Apps').length}
+                <div>
+                  <div className="text-3xl font-bold text-green-400">{totalArticlesPublished}</div>
+                  <div className="text-sm text-gray-300 mt-1">Articles Published</div>
                 </div>
-                <div className="text-sm opacity-90">Production Apps</div>
-              </div>
-              <div>
-                <div className="text-2xl font-bold">{favorites.length}</div>
-                <div className="text-sm opacity-90">Your Favorites</div>
+                <div>
+                  <div className="text-3xl font-bold text-purple-400">{totalContributingAuthors}</div>
+                  <div className="text-sm text-gray-300 mt-1">Contributing Authors</div>
+                </div>
               </div>
             </div>
           </div>

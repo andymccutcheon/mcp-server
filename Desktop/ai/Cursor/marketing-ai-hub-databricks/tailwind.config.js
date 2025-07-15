@@ -82,6 +82,9 @@ export default {
         'lg': '24px',
         'xl': '32px',
         'xxl': '48px',
+        '3xl': '64px',
+        '4xl': '80px',
+        '5xl': '96px',
       },
       borderRadius: {
         'sm': '4px',
