@@ -1,0 +1,911 @@
+<html lang="en"><plasmo-csui data-dashlane-shadowhost="true"></plasmo-csui><plasmo-csui id="plasmo-inspector" data-dashlane-shadowhost="true"></plasmo-csui><head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>SCOUT 🌍</title>
+    
+    <!-- Favicon using the globe emoji -->
+    <link rel="icon" href="data:image/svg+xml,&lt;svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22&gt;&lt;text x=%2250%%22 y=%2250%%22 style=%22dominant-baseline:central;text-anchor:middle;font-size:90px;%22&gt;🌍&lt;/text&gt;&lt;/svg&gt;">
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+          theme: {
+            extend: {
+              maxWidth: {
+                '8xl': '90rem',
+              },
+            },
+          },
+        }
+    </script>
+    <link href="/static/css/globals.css" rel="stylesheet">
+    
+    <style>
+        /* Apply Square fonts to important elements */
+        h1, h2, h3, h4, h5, h6 {
+            font-family: var(--font-semibold) !important;
+        }
+        
+        p, div, span, li {
+            font-family: var(--font-primary) !important;
+        }
+        
+        button, .btn, [type="button"], [type="submit"] {
+            font-family: var(--font-medium) !important;
+        }
+        
+        input, textarea, select {
+            font-family: var(--font-primary) !important;
+        }
+        
+        #resultContainer {
+            font-family: var(--font-primary) !important;
+            white-space: pre-wrap !important; /* Preserve line breaks but wrap text */
+        }
+        
+        #overlayContent {
+            font-family: var(--font-primary) !important;
+        }
+        
+        #overlayContent h3 {
+            font-family: var(--font-semibold) !important;
+        }
+
+        /* Remove custom textarea styling since we're handling it in globals.css */
+        #sourceTextarea:focus {
+            outline: none;
+        }
+
+        /* Prevent horizontal overflow */
+        body, html {
+            overflow-x: hidden;
+            max-width: 100%;
+        }
+    </style>
+<style>*, ::before, ::after{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgb(59 130 246 / 0.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgb(59 130 246 / 0.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }/* ! tailwindcss v3.4.16 | MIT License | https://tailwindcss.com */*,::after,::before{box-sizing:border-box;border-width:0;border-style:solid;border-color:#e5e7eb}::after,::before{--tw-content:''}:host,html{line-height:1.5;-webkit-text-size-adjust:100%;-moz-tab-size:4;tab-size:4;font-family:ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";font-feature-settings:normal;font-variation-settings:normal;-webkit-tap-highlight-color:transparent}body{margin:0;line-height:inherit}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,pre,samp{font-family:ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;font-feature-settings:normal;font-variation-settings:normal;font-size:1em}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}button,input,optgroup,select,textarea{font-family:inherit;font-feature-settings:inherit;font-variation-settings:inherit;font-size:100%;font-weight:inherit;line-height:inherit;letter-spacing:inherit;color:inherit;margin:0;padding:0}button,select{text-transform:none}button,input:where([type=button]),input:where([type=reset]),input:where([type=submit]){-webkit-appearance:button;background-color:transparent;background-image:none}:-moz-focusring{outline:auto}:-moz-ui-invalid{box-shadow:none}progress{vertical-align:baseline}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}summary{display:list-item}blockquote,dd,dl,figure,h1,h2,h3,h4,h5,h6,hr,p,pre{margin:0}fieldset{margin:0;padding:0}legend{padding:0}menu,ol,ul{list-style:none;margin:0;padding:0}dialog{padding:0}textarea{resize:vertical}input::placeholder,textarea::placeholder{opacity:1;color:#9ca3af}[role=button],button{cursor:pointer}:disabled{cursor:default}audio,canvas,embed,iframe,img,object,svg,video{display:block;vertical-align:middle}img,video{max-width:100%;height:auto}[hidden]:where(:not([hidden=until-found])){display:none}.pointer-events-none{pointer-events:none}.fixed{position:fixed}.absolute{position:absolute}.relative{position:relative}.inset-0{inset:0px}.inset-y-0{top:0px;bottom:0px}.right-0{right:0px}.z-50{z-index:50}.mx-4{margin-left:1rem;margin-right:1rem}.mx-auto{margin-left:auto;margin-right:auto}.mb-1{margin-bottom:0.25rem}.mb-16{margin-bottom:4rem}.mb-2{margin-bottom:0.5rem}.mb-3{margin-bottom:0.75rem}.mb-4{margin-bottom:1rem}.mt-1{margin-top:0.25rem}.mt-2{margin-top:0.5rem}.mt-4{margin-top:1rem}.mt-6{margin-top:1.5rem}.mt-auto{margin-top:auto}.block{display:block}.flex{display:flex}.grid{display:grid}.hidden{display:none}.h-4{height:1rem}.h-5{height:1.25rem}.h-6{height:1.5rem}.h-8{height:2rem}.h-\[180px\]{height:180px}.h-full{height:100%}.max-h-\[70vh\]{max-height:70vh}.min-h-screen{min-height:100vh}.w-4{width:1rem}.w-5{width:1.25rem}.w-6{width:1.5rem}.w-8{width:2rem}.w-full{width:100%}.max-w-3xl{max-width:48rem}.max-w-\[900px\]{max-width:900px}.flex-shrink-0{flex-shrink:0}.transform{transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}@keyframes spin{to{transform:rotate(360deg)}}.animate-spin{animation:spin 1s linear infinite}.cursor-not-allowed{cursor:not-allowed}.list-decimal{list-style-type:decimal}.list-disc{list-style-type:disc}.appearance-none{-webkit-appearance:none;appearance:none}.grid-cols-1{grid-template-columns:repeat(1, minmax(0, 1fr))}.flex-col{flex-direction:column}.items-start{align-items:flex-start}.items-center{align-items:center}.justify-start{justify-content:flex-start}.justify-end{justify-content:flex-end}.justify-center{justify-content:center}.justify-between{justify-content:space-between}.gap-2{gap:0.5rem}.gap-3{gap:0.75rem}.gap-4{gap:1rem}.space-y-1 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.25rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.25rem * var(--tw-space-y-reverse))}.space-y-2 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.5rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.5rem * var(--tw-space-y-reverse))}.space-y-3 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.75rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.75rem * var(--tw-space-y-reverse))}.space-y-4 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1rem * var(--tw-space-y-reverse))}.space-y-6 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1.5rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1.5rem * var(--tw-space-y-reverse))}.overflow-hidden{overflow:hidden}.overflow-y-auto{overflow-y:auto}.rounded-2xl{border-radius:1rem}.rounded-full{border-radius:9999px}.rounded-lg{border-radius:0.5rem}.rounded-none{border-radius:0px}.rounded-xl{border-radius:0.75rem}.border{border-width:1px}.border-2{border-width:2px}.border-b{border-bottom-width:1px}.border-t{border-top-width:1px}.border-\[rgba\(59\2c 130\2c 246\2c 0\.2\)\]{border-color:rgba(59,130,246,0.2)}.border-\[rgba\(59\2c 130\2c 246\2c 0\.3\)\]{border-color:rgba(59,130,246,0.3)}.border-gray-100{--tw-border-opacity:1;border-color:rgb(243 244 246 / var(--tw-border-opacity, 1))}.border-gray-300{--tw-border-opacity:1;border-color:rgb(209 213 219 / var(--tw-border-opacity, 1))}.border-gray-700{--tw-border-opacity:1;border-color:rgb(55 65 81 / var(--tw-border-opacity, 1))}.border-white{--tw-border-opacity:1;border-color:rgb(255 255 255 / var(--tw-border-opacity, 1))}.border-t-transparent{border-top-color:transparent}.bg-\[\#0f172a\]{--tw-bg-opacity:1;background-color:rgb(15 23 42 / var(--tw-bg-opacity, 1))}.bg-amber-400\/20{background-color:rgb(251 191 36 / 0.2)}.bg-black\/70{background-color:rgb(0 0 0 / 0.7)}.bg-blue-600{--tw-bg-opacity:1;background-color:rgb(37 99 235 / var(--tw-bg-opacity, 1))}.bg-white{--tw-bg-opacity:1;background-color:rgb(255 255 255 / var(--tw-bg-opacity, 1))}.bg-white\/80{background-color:rgb(255 255 255 / 0.8)}.bg-gradient-to-r{background-image:linear-gradient(to right, var(--tw-gradient-stops))}.from-blue-500{--tw-gradient-from:#3b82f6 var(--tw-gradient-from-position);--tw-gradient-to:rgb(59 130 246 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.from-violet-500{--tw-gradient-from:#8b5cf6 var(--tw-gradient-from-position);--tw-gradient-to:rgb(139 92 246 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.to-indigo-500{--tw-gradient-to:#6366f1 var(--tw-gradient-to-position)}.to-indigo-600{--tw-gradient-to:#4f46e5 var(--tw-gradient-to-position)}.to-purple-500{--tw-gradient-to:#a855f7 var(--tw-gradient-to-position)}.p-0{padding:0px}.p-4{padding:1rem}.p-6{padding:1.5rem}.px-3{padding-left:0.75rem;padding-right:0.75rem}.px-4{padding-left:1rem;padding-right:1rem}.px-8{padding-left:2rem;padding-right:2rem}.py-2{padding-top:0.5rem;padding-bottom:0.5rem}.py-3{padding-top:0.75rem;padding-bottom:0.75rem}.py-8{padding-top:2rem;padding-bottom:2rem}.pb-12{padding-bottom:3rem}.pb-5{padding-bottom:1.25rem}.pl-5{padding-left:1.25rem}.pl-6{padding-left:1.5rem}.pr-10{padding-right:2.5rem}.pt-16{padding-top:4rem}.pt-4{padding-top:1rem}.pt-6{padding-top:1.5rem}.text-center{text-align:center}.text-2xl{font-size:1.5rem;line-height:2rem}.text-5xl{font-size:3rem;line-height:1}.text-lg{font-size:1.125rem;line-height:1.75rem}.text-sm{font-size:0.875rem;line-height:1.25rem}.text-xl{font-size:1.25rem;line-height:1.75rem}.font-bold{font-weight:700}.font-medium{font-weight:500}.font-semibold{font-weight:600}.text-amber-200{--tw-text-opacity:1;color:rgb(253 230 138 / var(--tw-text-opacity, 1))}.text-amber-300{--tw-text-opacity:1;color:rgb(252 211 77 / var(--tw-text-opacity, 1))}.text-amber-400{--tw-text-opacity:1;color:rgb(251 191 36 / var(--tw-text-opacity, 1))}.text-blue-400{--tw-text-opacity:1;color:rgb(96 165 250 / var(--tw-text-opacity, 1))}.text-cyan-300{--tw-text-opacity:1;color:rgb(103 232 249 / var(--tw-text-opacity, 1))}.text-cyan-400{--tw-text-opacity:1;color:rgb(34 211 238 / var(--tw-text-opacity, 1))}.text-gray-300{--tw-text-opacity:1;color:rgb(209 213 219 / var(--tw-text-opacity, 1))}.text-gray-400{--tw-text-opacity:1;color:rgb(156 163 175 / var(--tw-text-opacity, 1))}.text-gray-500{--tw-text-opacity:1;color:rgb(107 114 128 / var(--tw-text-opacity, 1))}.text-gray-700{--tw-text-opacity:1;color:rgb(55 65 81 / var(--tw-text-opacity, 1))}.text-gray-800{--tw-text-opacity:1;color:rgb(31 41 55 / var(--tw-text-opacity, 1))}.text-gray-900{--tw-text-opacity:1;color:rgb(17 24 39 / var(--tw-text-opacity, 1))}.text-green-400{--tw-text-opacity:1;color:rgb(74 222 128 / var(--tw-text-opacity, 1))}.text-white{--tw-text-opacity:1;color:rgb(255 255 255 / var(--tw-text-opacity, 1))}.opacity-50{opacity:0.5}.shadow-2xl{--tw-shadow:0 25px 50px -12px rgb(0 0 0 / 0.25);--tw-shadow-colored:0 25px 50px -12px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-lg{--tw-shadow:0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);--tw-shadow-colored:0 10px 15px -3px var(--tw-shadow-color), 0 4px 6px -4px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.ring-1{--tw-ring-offset-shadow:var(--tw-ring-inset) 0 0 0 var(--tw-ring-offset-width) var(--tw-ring-offset-color);--tw-ring-shadow:var(--tw-ring-inset) 0 0 0 calc(1px + var(--tw-ring-offset-width)) var(--tw-ring-color);box-shadow:var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow, 0 0 #0000)}.ring-gray-200{--tw-ring-opacity:1;--tw-ring-color:rgb(229 231 235 / var(--tw-ring-opacity, 1))}.backdrop-blur-sm{--tw-backdrop-blur:blur(4px);-webkit-backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia);backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia)}.transition-all{transition-property:all;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:150ms}.transition-colors{transition-property:color, background-color, border-color, fill, stroke, -webkit-text-decoration-color;transition-property:color, background-color, border-color, text-decoration-color, fill, stroke;transition-property:color, background-color, border-color, text-decoration-color, fill, stroke, -webkit-text-decoration-color;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:150ms}.transition-transform{transition-property:transform;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:150ms}.duration-200{transition-duration:200ms}.hover\:scale-\[1\.02\]:hover{--tw-scale-x:1.02;--tw-scale-y:1.02;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.hover\:from-blue-600:hover{--tw-gradient-from:#2563eb var(--tw-gradient-from-position);--tw-gradient-to:rgb(37 99 235 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.hover\:to-indigo-700:hover{--tw-gradient-to:#4338ca var(--tw-gradient-to-position)}.hover\:text-blue-300:hover{--tw-text-opacity:1;color:rgb(147 197 253 / var(--tw-text-opacity, 1))}.hover\:text-cyan-200:hover{--tw-text-opacity:1;color:rgb(165 243 252 / var(--tw-text-opacity, 1))}.hover\:text-white:hover{--tw-text-opacity:1;color:rgb(255 255 255 / var(--tw-text-opacity, 1))}.focus\:border-transparent:focus{border-color:transparent}.focus\:outline-none:focus{outline:2px solid transparent;outline-offset:2px}.focus\:ring-2:focus{--tw-ring-offset-shadow:var(--tw-ring-inset) 0 0 0 var(--tw-ring-offset-width) var(--tw-ring-offset-color);--tw-ring-shadow:var(--tw-ring-inset) 0 0 0 calc(2px + var(--tw-ring-offset-width)) var(--tw-ring-color);box-shadow:var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow, 0 0 #0000)}.focus\:ring-blue-500:focus{--tw-ring-opacity:1;--tw-ring-color:rgb(59 130 246 / var(--tw-ring-opacity, 1))}.focus\:ring-offset-2:focus{--tw-ring-offset-width:2px}.disabled\:cursor-not-allowed:disabled{cursor:not-allowed}.disabled\:opacity-50:disabled{opacity:0.5}@media (min-width: 640px){.sm\:px-6{padding-left:1.5rem;padding-right:1.5rem}}@media (min-width: 768px){.md\:gap-6{gap:1.5rem}}@media (min-width: 1024px){.lg\:grid-cols-2{grid-template-columns:repeat(2, minmax(0, 1fr))}.lg\:gap-12{gap:3rem}.lg\:px-8{padding-left:2rem;padding-right:2rem}}</style><style></style></head>
+<body class="min-h-screen text-gray-800">
+
+
+    <!-- Overlay -->
+    <div id="infoOverlay" class="fixed inset-0 bg-black/70 z-50 hidden items-center justify-center backdrop-blur-sm">
+        <div class="bg-[#0f172a] border border-[rgba(59,130,246,0.3)] rounded-lg shadow-2xl w-full max-w-3xl mx-4 overflow-hidden">
+            <div class="flex justify-between items-center p-4 border-b border-[rgba(59,130,246,0.2)]">
+                <h2 class="text-xl font-bold text-white">How Scout Works</h2>
+                <button id="closeOverlay" class="text-gray-400 hover:text-white transition-colors">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+                    </svg>
+                </button>
+            </div>
+            <div id="overlayContent" class="p-6 max-h-[70vh] overflow-y-auto w-full">
+                <!-- Content provided by user -->
+                <div class="space-y-6">
+                    <div>
+                        <p class="text-gray-300">
+                            Scout is grounded in real, high-quality data. To build the localization guidance it uses, we paired Square's existing Localization Guidelines with a large-scale analysis of over 3,400 marketing assets from 10 global markets—including 2,800+ Townsquare articles and 600+ web pages. This analysis surfaced consistent language patterns, tone preferences, and culturally relevant terms actually used in the field.
+                        </p>
+                        <p class="text-gray-300 mt-4">
+                            Scout uses these insights—combined with formal localization standards—to produce accurate, context-aware content. Each locale-specific guide informs how Scout localizes your text, with special attention to tone, terminology, and market context. It also returns a transparent checklist and rationale with every output, so you can see exactly how decisions were made.
+                        </p>
+                    </div>
+                    
+                    <div>
+                        <h3 class="text-lg font-semibold text-white mb-3">Fun Facts about how Scout was trained:</h3>
+                        <ul class="space-y-2 text-gray-300">
+                            <li>🇦🇺 Australian English: 1,373 Townsquare articles</li>
+                            <li>🇪🇸 Catalan: 603 web pages + 102 Townsquare articles</li>
+                            <li>🇫🇷 French (France): 254 Townsquare articles</li>
+                            <li>🇨🇦 Canadian French: 200 Townsquare articles</li>
+                            <li>🇯🇵 Japanese: 200 Townsquare articles</li>
+                            <li>🇨🇦 Canadian English: 199 Townsquare articles</li>
+                            <li>🇺🇸 US Spanish: 199 Townsquare articles</li>
+                            <li>🇮🇪 Irish English: 174 Townsquare articles</li>
+                            <li>🇪🇸 Spanish (Spain): 135 Townsquare articles</li>
+                        </ul>
+                    </div>
+                    
+                    <div>
+                        <h3 class="text-lg font-semibold text-white mb-3">🔍 What We Found in the Data</h3>
+                        <ul class="space-y-2 text-gray-300">
+                            <li>🇨🇦 Canadian English: Uses "colour" 10× more than "color"</li>
+                            <li>🇪🇸 Spanish (Spain): "Contactless" appears 77 times—strong adoption</li>
+                            <li>🇯🇵 Japanese: "個人事業主" (individual business owners) is a key audience</li>
+                            <li>🇫🇷 French (France): Restaurant content dominates—571 mentions</li>
+                            <li>🇦🇺 Australian English: Coffee culture is huge—903 mentions across content!</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="mt-6 pt-6 border-t border-gray-700">
+                        <p class="text-sm text-gray-400">Knowledge Base Documents: <a href="https://drive.google.com/drive/folders/1hKQR7zl0OebsM0NbDRAEsOBtEXjQodtI" target="_blank" class="text-blue-400 hover:text-blue-300 transition-colors">go/scoutAiDocs</a></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Quick Start Guide Overlay -->
+    <div id="quickStartGuideOverlay" class="fixed inset-0 bg-black/70 z-50 hidden items-center justify-center backdrop-blur-sm">
+        <div class="bg-[#0f172a] border border-[rgba(59,130,246,0.3)] rounded-lg shadow-2xl w-full max-w-3xl mx-4 overflow-hidden">
+            <div class="flex justify-between items-center p-4 border-b border-[rgba(59,130,246,0.2)]">
+                <h2 class="text-xl font-bold text-white flex items-center gap-2">
+                    <span class="text-cyan-400">🧭</span>
+                    Scout AI: Quick-Start User Guide
+                </h2>
+                <button id="closeQuickStartGuide" class="text-gray-400 hover:text-white transition-colors">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+                    </svg>
+                </button>
+            </div>
+            <div id="quickStartGuideContent" class="p-6 max-h-[70vh] overflow-y-auto w-full">
+                <!-- Quick Start Guide Content -->
+                <div class="space-y-6">
+                    <div>
+                        <p class="text-gray-300">
+                            Your fast path to brand-aligned localization
+                        </p>
+                    </div>
+                    
+                    <div>
+                        <h3 class="text-lg font-semibold text-white mb-3 flex items-center gap-2">
+                            <span class="text-cyan-400">💡</span>
+                            How to Use Scout
+                        </h3>
+                        <ol class="space-y-4 text-gray-300 list-decimal pl-5">
+                            <li>Start with your original English-language content.
+                                <p class="text-gray-400 text-sm mt-1">Example: Email copy, landing page text, product announcement, etc.</p>
+                            </li>
+                            <li>Open Scout and paste your content into the Source Text field.</li>
+                            <li>Select your target locale (e.g. 🇫🇷 Fr-Fr).
+                                <p class="text-gray-400 text-sm mt-1">Note: Scout supports one locale at a time.</p>
+                            </li>
+                            <li>Click "Localize Content" to generate a high-quality, brand-aligned translation.</li>
+                            <li>Review the output.
+                                <p class="text-gray-400 text-sm mt-1">Scout provides:</p>
+                                <ul class="list-disc pl-6 space-y-1 mt-2">
+                                    <li>Translated copy</li>
+                                    <li>An example-driven checklist (how key phrases were localized)</li>
+                                    <li>A validation checklist (brand voice, legal, grammar, etc.)</li>
+                                    <li>A final rationale (why this version is ready for review)</li>
+                                </ul>
+                            </li>
+                        </ol>
+                    </div>
+                    
+                    <div>
+                        <h3 class="text-lg font-semibold text-white mb-3 flex items-center gap-2">
+                            <span class="text-amber-400">⚠️</span>
+                            Guardrails to Keep in Mind
+                        </h3>
+                        <ul class="space-y-3 text-gray-300">
+                            <li class="flex items-start gap-2">
+                                <div class="flex-shrink-0 h-6 w-6 flex items-center justify-center rounded-full bg-amber-400/20 text-amber-300">1</div>
+                                <div>
+                                    <span class="font-medium text-amber-200">Scout is a first pass, not a final publish.</span>
+                                    <p class="text-gray-400 mt-1">Always adhere to proper reivew and approval processes for content</p>
+                                </div>
+                            </li>
+                            <li class="flex items-start gap-2">
+                                <div class="flex-shrink-0 h-6 w-6 flex items-center justify-center rounded-full bg-amber-400/20 text-amber-300">2</div>
+                                <div>
+                                    <span class="font-medium text-amber-200">Only one locale at a time is supported.</span>
+                                    <p class="text-gray-400 mt-1">If you need multiple languages, repeat the process per locale.</p>
+                                </div>
+                            </li>
+                            <li class="flex items-start gap-2">
+                                <div class="flex-shrink-0 h-6 w-6 flex items-center justify-center rounded-full bg-amber-400/20 text-amber-300">3</div>
+                                <div>
+                                    <span class="font-medium text-amber-200">Avoid pasting heavily formatted content.</span>
+                                    <p class="text-gray-400 mt-1">Scout works best with clean, plain text.</p>
+                                </div>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Quality Validation Report Overlay -->
+    <div id="qualityOverlay" class="fixed inset-0 bg-black/70 z-50 hidden items-center justify-center backdrop-blur-sm">
+        <div class="bg-[#0f172a] border border-[rgba(59,130,246,0.3)] rounded-lg shadow-2xl w-full max-w-3xl mx-4 overflow-hidden">
+            <div class="flex justify-between items-center p-4 border-b border-[rgba(59,130,246,0.2)]">
+                <h2 class="text-xl font-bold text-white flex items-center gap-2">
+                    <span class="text-green-400">🛡️</span>
+                    Quality Validation Report
+                </h2>
+                <button id="closeQualityOverlay" class="text-gray-400 hover:text-white transition-colors">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+                    </svg>
+                </button>
+            </div>
+            <div id="qualityContent" class="p-6 max-h-[70vh] overflow-y-auto w-full">
+                <!-- Content populated by JavaScript -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Container -->
+    <div class="w-full mx-auto px-4 sm:px-6 lg:px-8" style="display: flex; flex-direction: column; justify-content: space-between; height: 100vh; max-width: 100%; width: 100%;">
+        <!-- Header -->
+        <header class="text-center py-8 max-w-[900px] mx-auto" style="padding-top: 3.5rem;display: flex; flex-direction: column; justify-content: space-between; padding-bottom: 0 !important; margin-bottom: 32px !important;">
+            <h1 class="text-5xl font-bold text-gray-900 mb-4">
+                Welcome to Scout 🌏
+            </h1>
+            <p class="text-md text-white mb-1 pt-4">Scout is an AI-powered localization tool built for Square's marketing team. It helps you quickly adapt content for international audiences with translations that are brand-aligned, culturally relevant, and prepared for final stakeholder review before publishing.</p>
+            <p class="text-md text-white mb-1 pt-4"><button id="quickStartGuideBtn" class="text-cyan-300 hover:text-cyan-200 transition-colors font-medium">Quick Start Guide</button> —&nbsp;<button id="howItWorksBtn" class="text-cyan-300 hover:text-cyan-200 transition-colors font-medium">How Scout works</button></p>
+        </header>
+
+        <!-- Main Content Grid -->
+        <div class="grid grid-cols-1 gap-4 md:gap-6 mb-16" style="width: 100%; width: 100%;max-width: 66%;margin: 0 auto;">
+            <!-- Source Text and Results Container for Better Mobile Layout -->
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-4 md:gap-6 lg:gap-12" style="width: 100%; max-width: 1800px; margin: 0 auto;">
+                <!-- Source Text Input -->
+                <div class="glass-container rounded-2xl shadow-2xl ring-1 ring-gray-200 p-0 overflow-hidden" style="width: 100%;">
+                    <!-- Header Section with Background -->
+                    <div class="p-6 pb-5 border-b border-gray-100 flex flex-col h-[180px]">
+                        <div>
+                            <h2 class="text-2xl font-bold text-gray-800 mb-2 flex items-center gap-3">
+                                <div class="w-8 h-8 bg-gradient-to-r from-blue-500 to-indigo-500 rounded-lg flex items-center justify-center">
+                                    <svg class="w-4 h-4 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"></path>
+                                    </svg>
+                                </div>
+                                Source Text
+                            </h2>
+                        </div>
+                        
+                        <!-- Target Language Selection -->
+                        <div class="mt-auto">
+                            <label for="language-select" class="block text-sm font-semibold text-gray-700 mb-2">
+                                Target Locale
+                            </label>
+                            <div class="relative">
+                                <select id="language-select" class="w-full border border-gray-300 rounded-none focus:ring-2 focus:ring-blue-500 focus:border-transparent bg-white/80 backdrop-blur-sm transition-all duration-200 appearance-none pr-10 py-2"><option value="">Select target language...</option><option value="es-us" data-locale="es-us">🇺🇸 ES-US</option><option value="en-au" data-locale="en-au">🇦🇺 EN-AU</option><option value="en-ca" data-locale="en-ca">🇨🇦 EN-CA</option><option value="fr-ca" data-locale="fr-ca">🇨🇦 FR-CA</option><option value="en-gb" data-locale="en-gb">🇬🇧 EN-GB</option><option value="en-ie" data-locale="en-ie">🇮🇪 EN-IE</option><option value="ja-jp" data-locale="ja-jp">🇯🇵 JA-JP</option><option value="es-es" data-locale="es-es">🇪🇸 ES-ES</option><option value="fr-fr" data-locale="fr-fr">🇫🇷 FR-FR</option><option value="ca-es" data-locale="ca-es">🇪🇸 CA-ES</option></select>
+                                <div class="pointer-events-none absolute inset-y-0 right-0 flex items-center px-3 text-gray-500">
+                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+                                    </svg>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Content Section -->
+                    <div class="p-6">
+                        <form id="chatForm" class="space-y-6" data-dashlane-rid="825ca2f7fb825507">
+                            <div>
+                                <textarea id="sourceTextarea" name="message" placeholder="Enter text to localize..." class="w-full border border-gray-300 rounded-xl bg-white p-4" style="min-height: 400px; resize: vertical; overflow-y: auto;" data-dashlane-rid="852bd3d6f39df418"></textarea>
+                            </div>
+                            
+                            <!-- Button aligned to the right -->
+                            <div class="flex justify-end">
+                                <button type="submit" id="submitButton" class="px-8 py-3 bg-gradient-to-r from-blue-500 to-indigo-600 text-white font-semibold shadow-lg hover:from-blue-600 hover:to-indigo-700 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 transform hover:scale-[1.02] transition-all duration-200 disabled:opacity-50 disabled:cursor-not-allowed" style="border-radius: 3px;" data-dashlane-label="true" data-dashlane-rid="fcd66bc56c5fc5e5">
+                                    <span class="flex items-center gap-2">
+                                        <span>Localize Content</span>
+                                        <div id="loadingSpinner" class="hidden w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin"></div>
+                                    </span>
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+
+                <!-- Results Section -->
+                <div class="glass-container rounded-2xl shadow-2xl ring-1 ring-gray-200 p-0 overflow-hidden" style="width: 100%;">
+                    <!-- Header Section with Background -->
+                    <div class="p-6 pb-5 border-b border-gray-100 flex flex-col h-[180px]">
+                        <!-- Header at the top -->
+                        <div>
+                            <h2 class="text-2xl font-bold text-gray-800 mb-2 flex items-center gap-3">
+                                <div class="w-8 h-8 bg-gradient-to-r from-violet-500 to-purple-500 rounded-lg flex items-center justify-center">
+                                    <svg class="w-4 h-4 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3c2.755 0 5.455.232 8.083.678.533.09.917.556.917 1.096v1.044a2.25 2.25 0 01-.659 1.591l-5.432 5.432a2.25 2.25 0 00-.659 1.591v2.927a2.25 2.25 0 01-1.244 2.013L9.75 21v-6.568a2.25 2.25 0 00-.659-1.591L3.659 7.409A2.25 2.25 0 013 5.818V4.774c0-.54.384-1.006.917-1.096A48.32 48.32 0 0112 3z"></path>
+                                    </svg>
+                                </div>
+                                Localized Content
+                            </h2>
+                        </div>
+                        
+                        <!-- Button Group at the bottom -->
+                        <div class="flex items-center justify-between w-full mt-auto pt-4">
+                            <!-- Quality Dropdown -->
+                            <div class="relative">
+                                <button id="qualityDropdown" class="px-4 py-2 bg-blue-600 text-white font-medium shadow-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 transition-all duration-200 opacity-50 cursor-not-allowed relative" style="border-radius: 3px; height: 44px;" disabled="">
+                                    <span class="flex items-center gap-2">
+                                        <span class="text-sm">🛡️</span>
+                                        <span class="text-white">Quality Validation Report</span>
+                                        <svg id="qualityArrow" class="w-4 h-4 text-white transition-transform duration-200" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+                                        </svg>
+                                    </span>
+                                </button>
+                            </div>
+                            
+                            <!-- Copy Button -->
+                            <button id="copyButton" class="px-4 py-2 bg-blue-600 text-white font-medium shadow-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 transition-all duration-200 opacity-50 cursor-not-allowed" style="border-radius: 3px; height: 44px;" disabled="">
+                                <span class="flex items-center gap-2">
+                                    <svg class="w-4 h-4 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"></path>
+                                    </svg>
+                                    <span class="text-white">Copy</span>
+                                </span>
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <!-- Content Section -->
+                    <div class="p-6">
+                        <div class="w-full h-full flex flex-col justify-start">
+                            <div id="resultContainer" class="w-full border border-gray-300 rounded-xl bg-white p-4 text-gray-900" style="min-height: 400px; resize: vertical; overflow-y: auto;">
+                            
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <footer class="text-center pt-16 pb-12 text-sm text-gray-500">
+            <p class="text-md text-white mb-1">A Square Marketing AI Product by <a class="text-cyan-300 hover:text-cyan-200 transition-colors" href="https://square.enterprise.slack.com/team/U03KBTPMMB6">@amccutcheon</a> — Powered by OpenAI —&nbsp;Connect at <a class="text-cyan-300 hover:text-cyan-200 transition-colors" href="https://square.enterprise.slack.com/archives/C0953S30ZTL">#scout-ai-users</a></p></footer>p&gt;
+        
+    </div>
+
+    <script>
+    // Overlay functionality
+    document.addEventListener('DOMContentLoaded', function() {
+        const howItWorksBtn = document.getElementById('howItWorksBtn');
+        const infoOverlay = document.getElementById('infoOverlay');
+        const closeOverlay = document.getElementById('closeOverlay');
+        
+        // Quick Guide toggle functionality
+        const quickStartGuideBtn = document.getElementById('quickStartGuideBtn');
+        const quickStartGuideOverlay = document.getElementById('quickStartGuideOverlay');
+        const closeQuickStartGuide = document.getElementById('closeQuickStartGuide');
+        
+        if (quickStartGuideBtn && quickStartGuideOverlay && closeQuickStartGuide) {
+            quickStartGuideBtn.addEventListener('click', function() {
+                quickStartGuideOverlay.classList.remove('hidden');
+                quickStartGuideOverlay.classList.add('flex');
+                document.body.style.overflow = 'hidden'; // Prevent scrolling behind overlay
+            });
+            closeQuickStartGuide.addEventListener('click', function() {
+                quickStartGuideOverlay.classList.add('hidden');
+                quickStartGuideOverlay.classList.remove('flex');
+                document.body.style.overflow = ''; // Restore scrolling
+            });
+            quickStartGuideOverlay.addEventListener('click', function(e) {
+                if (e.target === quickStartGuideOverlay) {
+                    quickStartGuideOverlay.classList.add('hidden');
+                    quickStartGuideOverlay.classList.remove('flex');
+                    document.body.style.overflow = '';
+                }
+            });
+        }
+        
+        // Open overlay
+        howItWorksBtn.addEventListener('click', function() {
+            infoOverlay.classList.remove('hidden');
+            infoOverlay.classList.add('flex');
+            document.body.style.overflow = 'hidden'; // Prevent scrolling behind overlay
+        });
+        
+        // Close overlay
+        closeOverlay.addEventListener('click', function() {
+            infoOverlay.classList.add('hidden');
+            infoOverlay.classList.remove('flex');
+            document.body.style.overflow = ''; // Restore scrolling
+        });
+        
+        // Close when clicking outside the content
+        infoOverlay.addEventListener('click', function(e) {
+            if (e.target === infoOverlay) {
+                infoOverlay.classList.add('hidden');
+                infoOverlay.classList.remove('flex');
+                document.body.style.overflow = '';
+            }
+        });
+        
+        // Close on ESC key
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape') {
+                if (!infoOverlay.classList.contains('hidden')) {
+                    infoOverlay.classList.add('hidden');
+                    infoOverlay.classList.remove('flex');
+                    document.body.style.overflow = '';
+                }
+                
+                if (!quickStartGuideOverlay.classList.contains('hidden')) {
+                    quickStartGuideOverlay.classList.add('hidden');
+                    quickStartGuideOverlay.classList.remove('flex');
+                    document.body.style.overflow = '';
+                }
+                
+                if (!document.getElementById('qualityOverlay').classList.contains('hidden')) {
+                    document.getElementById('qualityOverlay').classList.add('hidden');
+                    document.body.style.overflow = '';
+                }
+            }
+        });
+    });
+
+    // Populate language dropdown
+    async function loadLanguages() {
+        console.log('Starting to load languages...');
+        
+        try {
+            const select = document.getElementById('language-select');
+            if (!select) {
+                console.error('Select element with id "language-select" not found!');
+                return;
+            }
+            
+            console.log('Found select element, fetching languages...');
+            
+            const response = await fetch('/api/languages');
+            if (!response.ok) {
+                console.error('Failed to fetch languages:', response.status, response.statusText);
+                return;
+            }
+            
+            const languages = await response.json();
+            console.log('Languages fetched:', languages);
+            
+            // Filter out German, Italian and Dutch
+            const filteredLanguages = languages.filter(lang => {
+                return !['de-de', 'it-it', 'nl-nl'].includes(lang.code);
+            });
+            console.log('Filtered languages:', filteredLanguages);
+            
+            select.innerHTML = '<option value="">Select target language...</option>';
+            
+            filteredLanguages.forEach((lang, index) => {
+                console.log(`Adding language ${index + 1}:`, lang);
+                const option = document.createElement('option');
+                option.value = lang.code;
+                option.textContent = `${lang.flag} ${lang.name}`;
+                option.setAttribute('data-locale', lang.locale);
+                select.appendChild(option);
+            });
+            
+            console.log('Successfully loaded', languages.length, 'languages');
+            
+        } catch (error) {
+            console.error('Error loading languages:', error);
+        }
+    }
+
+    // Generate quality dropdown HTML
+    function generateQualityHTML(validationData) {
+        // Parse the validation data (assuming it comes as an object with the 3 sections)
+        const { localizationChecklist, styleValidation, finalRationale } = validationData;
+        
+        return `
+            <div class="space-y-6">
+                <!-- Section 1: Locale Verification -->
+                <div>
+                    <h3 class="text-lg font-semibold text-white mb-3 flex items-center gap-2">
+                        <span class="text-blue-400">📋</span>
+                        Locale Verification
+                    </h3>
+                    <div class="space-y-4">
+                        ${parseLocalizationChecklist(localizationChecklist)}
+                    </div>
+                </div>
+                
+                <!-- Section 2: Square Global Style & Tone Validation -->
+                <div>
+                    <h3 class="text-lg font-semibold text-white mb-3 flex items-center gap-2">
+                        <span class="text-purple-400">✅</span>
+                        Voice & Tone Guide
+                    </h3>
+                    <div class="space-y-2">
+                        ${parseStyleValidation(styleValidation)}
+                    </div>
+                </div>
+                
+                <!-- Section 3: Final Summary -->
+                <div>
+                    <h3 class="text-lg font-semibold text-white mb-3 flex items-center gap-2">
+                        <span class="text-orange-400">💡</span>
+                        Localization Guide
+                    </h3>
+                    <p class="text-gray-300 leading-relaxed">
+                        ${finalRationale}
+                    </p>
+                </div>
+                
+                <!-- Market confirmation -->
+                <div class="border-t border-gray-700 pt-4 mt-4">
+                    <p class="text-sm text-gray-400">✅ Target market confirmed</p>
+                </div>
+            </div>
+        `;
+    }
+
+    // Parse localization checklist into HTML
+    function parseLocalizationChecklist(checklist) {
+        // Handle the new format: array of strings with "Original: 'x' → Localized: 'y' (Guide reference)"
+        if (Array.isArray(checklist)) {
+            // It's an array of pre-formatted strings
+            return checklist.map(item => {
+                // Parse the format: "Original: 'text' → Localized: 'text' (Guide reference)"
+                const match = item.match(/Original:\s*'([^']+)'\s*→\s*Localized:\s*'([^']+)'\s*\(([^)]+)\)/);
+                
+                if (match) {
+                    const [, original, localized, guide] = match;
+                    return `
+                        <div class="border-b border-gray-700 pb-3 mb-3">
+                            <div>
+                                <div class="font-medium text-white mb-2">${original}</div>
+                                <div class="text-gray-300 mb-1">→ ${localized}</div>
+                                <div class="text-gray-400 text-sm">${guide}</div>
+                            </div>
+                        </div>
+                    `;
+                } else {
+                    // Fallback: display the raw item if parsing fails
+                    return `
+                        <div class="border-b border-gray-700 pb-3 mb-3">
+                            <div class="text-gray-300">${item}</div>
+                        </div>
+                    `;
+                }
+            }).join('');
+        } else if (typeof checklist === 'string') {
+            // Handle the old format (split by entries)
+            const entries = checklist.split('\n\n').filter(entry => entry.trim());
+            return entries.map(entry => {
+                const lines = entry.split('\n');
+                const originalLine = lines.find(line => line.includes('Original term'));
+                const localizedLine = lines.find(line => line.includes('Localized result'));
+                const guideLine = lines.find(line => line.includes('Guide reference'));
+                
+                const original = originalLine ? originalLine.split(': ')[1]?.replace(/"/g, '') : '';
+                const localized = localizedLine ? localizedLine.split(': ')[1]?.replace(/"/g, '') : '';
+                const guide = guideLine ? guideLine.split(': ')[1] : '';
+                
+                return `
+                    <div class="border-b border-gray-700 pb-3 mb-3">
+                        <div>
+                            <div class="font-medium text-white mb-2">${original}</div>
+                            <div class="text-gray-300 mb-1">→ ${localized}</div>
+                            <div class="text-gray-400 text-sm">${guide}</div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+        
+        return '<div class="text-gray-400">No localization examples available</div>';
+    }
+
+    // Parse style validation into HTML
+    function parseStyleValidation(validation) {
+        const items = validation.split('\n').filter(item => item.trim() && !item.includes('Based on'));
+        return items.map(item => `
+            <div class="flex items-center gap-3 py-1">
+                <span class="text-green-400">✓</span>
+                <span class="text-gray-300">${item.trim()}</span>
+            </div>
+        `).join('');
+    }
+
+    // Enable quality dropdown after successful localization
+    function enableQualityDropdown(validationData) {
+        const qualityButton = document.getElementById('qualityDropdown');
+        const qualityContent = document.getElementById('qualityContent');
+        
+        // Enable and style the button
+        qualityButton.disabled = false;
+        qualityButton.classList.remove('opacity-50', 'cursor-not-allowed', 'bg-gray-400');
+        qualityButton.classList.add('bg-blue-600', 'hover:bg-blue-700');
+        
+        // Populate dropdown content
+        qualityContent.innerHTML = generateQualityHTML(validationData);
+        
+        // Add notification badge
+        if (!qualityButton.querySelector('.notification-badge')) {
+            const badge = document.createElement('span');
+            badge.className = 'notification-badge absolute -top-1 -right-1 w-3 h-3 bg-red-500 rounded-full animate-pulse';
+            qualityButton.appendChild(badge);
+        }
+    }
+
+    // Quality button click handler
+    document.getElementById('qualityDropdown').addEventListener('click', function(e) {
+        e.stopPropagation();
+        
+        if (this.disabled) return;
+        
+        const qualityOverlay = document.getElementById('qualityOverlay');
+        qualityOverlay.classList.remove('hidden');
+        qualityOverlay.classList.add('flex');
+        document.body.style.overflow = 'hidden'; // Prevent scrolling behind overlay
+        
+        // Remove notification badge when opened
+        const badge = this.querySelector('.notification-badge');
+        if (badge) {
+            badge.remove();
+        }
+    });
+    
+    // Close quality overlay
+    document.getElementById('closeQualityOverlay').addEventListener('click', function() {
+        const qualityOverlay = document.getElementById('qualityOverlay');
+        qualityOverlay.classList.add('hidden');
+        qualityOverlay.classList.remove('flex');
+        document.body.style.overflow = ''; // Restore scrolling
+    });
+    
+    // Close quality overlay on outside click
+    document.getElementById('qualityOverlay').addEventListener('click', function(e) {
+        if (e.target === this) {
+            this.classList.add('hidden');
+            this.classList.remove('flex');
+            document.body.style.overflow = '';
+        }
+    });
+    
+    // Close quality overlay on ESC key
+    document.addEventListener('keydown', function(e) {
+        if (e.key === 'Escape') {
+            const qualityOverlay = document.getElementById('qualityOverlay');
+            if (!qualityOverlay.classList.contains('hidden')) {
+                qualityOverlay.classList.add('hidden');
+                qualityOverlay.classList.remove('flex');
+                document.body.style.overflow = '';
+            }
+        }
+    });
+
+    // Handle form submission for localization
+    document.getElementById('chatForm').addEventListener('submit', async function(e) {
+        e.preventDefault();
+        
+        const sourceTextarea = document.getElementById('sourceTextarea');
+        const languageSelect = document.getElementById('language-select');
+        const submitButton = document.getElementById('submitButton');
+        const loadingSpinner = document.getElementById('loadingSpinner');
+        const resultContainer = document.getElementById('resultContainer');
+        const copyButton = document.getElementById('copyButton');
+        const qualityButton = document.getElementById('qualityDropdown');
+        
+        const message = sourceTextarea.value.trim();
+        const selectedLanguage = languageSelect.value;
+        const selectedOption = languageSelect.selectedOptions[0];
+        const targetLanguage = selectedLanguage;  // Send the short code (e.g., "es-us")
+        const locale = selectedOption ? selectedOption.getAttribute('data-locale') : '';
+        
+        if (!message) {
+            alert('Please enter some text to localize.');
+            return;
+        }
+        
+        if (!selectedLanguage) {
+            alert('Please select a target language.');
+            return;
+        }
+        
+        // Array of engaging status messages
+        const statusMessages = [
+            "Taking a look at the content...",
+            "Consulting localization guidelines...", 
+            "Analyzing cultural context...",
+            "Checking brand voice alignment...",
+            "Reviewing regional preferences...",
+            "Making necessary adjustments...",
+            "Finalizing recommendations...",
+            "Preparing quality validation...",
+            "Almost ready..."
+        ];
+        
+        let currentMessageIndex = 0;
+        let statusInterval = null;
+        let isProcessing = false; // Flag to track if we're still processing
+        
+        // Function to update status message (only if still processing)
+        function updateStatusMessage() {
+            if (isProcessing) { // Only update if we're still processing
+                const message = statusMessages[currentMessageIndex];
+                resultContainer.innerHTML = `<div class="flex items-center justify-center"><div class="animate-spin rounded-full h-8 w-8 border-b-2 border-blue-500"></div><span class="ml-3 text-gray-600">${message}</span></div>`;
+                currentMessageIndex = (currentMessageIndex + 1) % statusMessages.length;
+            }
+        }
+        
+        // Set processing flag and show initial loading state
+        isProcessing = true;
+        submitButton.disabled = true;
+        loadingSpinner.classList.remove('hidden');
+        updateStatusMessage();
+        
+        // Start cycling through status messages every 3 seconds
+        statusInterval = setInterval(updateStatusMessage, 3000);
+        
+        // Reset buttons
+        copyButton.disabled = true;
+        copyButton.classList.add('opacity-50', 'cursor-not-allowed');
+        copyButton.classList.remove('bg-blue-600', 'hover:bg-blue-700');
+        copyButton.classList.add('bg-gray-400');
+        
+        qualityButton.disabled = true;
+        qualityButton.classList.add('opacity-50', 'cursor-not-allowed');
+        qualityButton.classList.remove('bg-green-500', 'hover:bg-green-600');
+        qualityButton.classList.add('bg-gray-400');
+        
+        try {
+            // Add timeout to the fetch request
+            const controller = new AbortController();
+            const timeoutId = setTimeout(() => controller.abort(), 180000); // 3 minutes frontend timeout
+            
+            const response = await fetch('/api/chat', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify({
+                    message: message,
+                    target_language: targetLanguage,
+                    locale: locale,
+                    streaming: true
+                }),
+                signal: controller.signal
+            });
+            
+            clearTimeout(timeoutId); // Clear timeout if request completes normally
+            
+            if (!response.ok) {
+                throw new Error(`HTTP error! status: ${response.status}`);
+            }
+            
+            const reader = response.body.getReader();
+            const decoder = new TextDecoder();
+            let buffer = '';
+            let fullContent = '';
+            let validationData = null;
+            
+            resultContainer.innerHTML = '';
+            
+            while (true) {
+                const { done, value } = await reader.read();
+                
+                if (done) break;
+                
+                buffer += decoder.decode(value, { stream: true });
+                const lines = buffer.split('\n');
+                buffer = lines.pop();
+                
+                for (const line of lines) {
+                    if (line.startsWith('data: ')) {
+                        try {
+                            const data = JSON.parse(line.slice(6));
+                            
+                            if (data.content) {
+                                fullContent = data.content;
+                                // Don't update the container here - keep the spinner visible
+                                // Make sure we're still showing status if no other updates happened
+                                if (isProcessing && !resultContainer.innerHTML.includes('animate-spin')) {
+                                    updateStatusMessage();
+                                }
+                            }
+                            
+                            // Handle validation data
+                            if (data.validation) {
+                                validationData = data.validation;
+                            }
+                            
+                            // Handle any debug data without overriding status
+                            if (data.debug) {
+                                console.log('Debug data received:', data.debug);
+                                // Don't update the UI for debug data
+                            }
+                            
+                            // Handle status updates from backend (if any)
+                            if (data.status) {
+                                console.log('Backend status:', data.status);
+                                // Don't override our frontend status messages
+                            }
+                            
+                            if (data.done) {
+                                // Stop processing and clear interval
+                                isProcessing = false;
+                                if (statusInterval) {
+                                    clearInterval(statusInterval);
+                                    statusInterval = null;
+                                }
+                                
+                                // NOW display the content when everything is complete
+                                if (fullContent) {
+                                    let cleanContent = fullContent.trim();
+                                    if ((cleanContent.startsWith('"') && cleanContent.endsWith('"')) ||
+                                        (cleanContent.startsWith("'") && cleanContent.endsWith("'"))) {
+                                        cleanContent = cleanContent.slice(1, -1);
+                                    }
+                                    resultContainer.innerText = cleanContent;
+                                }
+                                
+                                                                    // Enable copy button
+                                    copyButton.disabled = false;
+                                    copyButton.classList.remove('opacity-50', 'cursor-not-allowed', 'bg-gray-400');
+                                    copyButton.classList.add('bg-blue-600', 'hover:bg-blue-700');
+                                
+                                // Enable quality dropdown if validation data is available
+                                if (validationData) {
+                                    enableQualityDropdown(validationData);
+                                }
+                                break;
+                            }
+                            
+                            if (data.error) {
+                                // Stop processing and clear interval on error
+                                isProcessing = false;
+                                if (statusInterval) {
+                                    clearInterval(statusInterval);
+                                    statusInterval = null;
+                                }
+                                resultContainer.innerHTML = `<div class="text-red-600">Error: ${data.error}</div>`;
+                                break;
+                            }
+                        } catch (parseError) {
+                            console.error('Error parsing SSE data:', parseError);
+                        }
+                    }
+                }
+            }
+            
+        } catch (error) {
+            console.error('Error:', error);
+            if (error.name === 'AbortError') {
+                resultContainer.innerHTML = `<div class="text-red-600">Request timed out. Please try again with shorter content.</div>`;
+            } else {
+                resultContainer.innerHTML = `<div class="text-red-600">Error: ${error.message}</div>`;
+            }
+        } finally {
+            // Clean up status cycling
+            isProcessing = false;
+            if (statusInterval) {
+                clearInterval(statusInterval);
+                statusInterval = null;
+            }
+            
+            submitButton.disabled = false;
+            loadingSpinner.classList.add('hidden');
+        }
+    });
+
+    // Copy functionality
+    document.getElementById('copyButton').addEventListener('click', function() {
+        const resultContainer = document.getElementById('resultContainer');
+        const textContent = resultContainer.textContent || resultContainer.innerText;
+        
+        if (textContent) {
+            navigator.clipboard.writeText(textContent).then(function() {
+                const originalText = this.textContent;
+                const originalClasses = this.className;
+                
+                this.textContent = 'Copied!';
+                this.classList.remove('bg-blue-600', 'hover:bg-blue-700');
+                this.classList.add('bg-green-500', 'hover:bg-green-600');
+                
+                setTimeout(() => {
+                    this.textContent = originalText;
+                    this.className = originalClasses;
+                }, 2000);
+            }.bind(this)).catch(function(err) {
+                console.error('Could not copy text: ', err);
+                alert('Failed to copy to clipboard');
+            });
+        }
+    });
+
+    // Load languages when page loads
+    if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', loadLanguages);
+    } else {
+        loadLanguages();
+    }
+    setTimeout(loadLanguages, 100);
+    </script>
+
+ <div id="give-freely-root-mbnbehikldjhnfehhnaidhjhoofhpehk" class="give-freely-root" data-extension-id="mbnbehikldjhnfehhnaidhjhoofhpehk" data-extension-name="CSS Peeper" style="display: block;"></div></body></html>

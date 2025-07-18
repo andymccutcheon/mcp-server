@@ -1,0 +1,15 @@
+# app.yaml for Scout AI Flask app
+launcher:
+  command:
+    - python
+    - app.py
+  port: $PORT
+  timeout_seconds: 120
+
+health_check_path: "/health"
+
+python:
+  package_manager: pip
+  python_version: "3.11"
+
+display_name: "Scout AI"
